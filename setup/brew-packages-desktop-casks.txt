@@ -13,9 +13,9 @@ blackhole-2ch  # to create multi-output sound device to shazam songs from shows 
 blurred  # dims background apps to let you focus on the in-focus window
 ccmenu
 #claude-code  # use native installer which auto-updates: curl -fsSL https://claude.ai/install.sh | bash
-chatgpt
-claude-code
-cursor
+chatgpt  # OpenAI
+claude-code  # Anthropic
+cursor  # AI
 codeship/taps/jet
 docker
 flux-app
