@@ -15,6 +15,7 @@ ccmenu
 #claude-code  # use native installer which auto-updates: curl -fsSL https://claude.ai/install.sh | bash
 chatgpt
 claude-code
+cursor
 codeship/taps/jet
 docker
 flux-app
