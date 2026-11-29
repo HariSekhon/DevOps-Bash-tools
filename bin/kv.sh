@@ -36,11 +36,11 @@ Uses the adjacent scripts:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<get|set|rm> <key> <value>"
+usage_args="<get|set|rm|list> <key> <value>"
 
 help_usage "$@"
 
-min_args 2 "$@"
+min_args 1 "$@"
 max_args 3 "$@"
 
 DB=~/data/kv.sqlite3
@@ -48,7 +48,7 @@ DB=~/data/kv.sqlite3
 mkdir -p -v "$(dirname "$DB")"
 
 action="$1"
-key="$2"
+key="${2:-}"
 value="${3:-}"
 
 if ! [ -f "$DB" ]; then
@@ -56,14 +56,18 @@ if ! [ -f "$DB" ]; then
 fi
 
 case "$action" in
-    get)    max_args 2 "$@"
+    get)    num_args 2 "$@"
             sqlite_cache_get.sh "$DB" "$key"
             ;;
-    set)    [ "$value" = "" ] && usage "No value provided to set. Use delete action if you intend for there to be no value"
+    set)    num_args 3 "$@"
+            [ "$value" = "" ] && usage "No value provided to set. Use delete action if you intend for there to be no value"
             sqlite_cache_set.sh "$DB" "$key" "$value"
             ;;
-    rm|del|delete) max_args 2 "$@"
+    rm|del|delete) num_args 2 "$@"
             sqlite_cache_delete.sh "$DB" "$key"
+            ;;
+    list)   max_args 1 "$@"
+            sqlite_cache_list.sh "$DB"
             ;;
     *)      usage "Invalid action: $action"
             ;;
