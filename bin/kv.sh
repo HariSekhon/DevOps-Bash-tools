@@ -36,7 +36,7 @@ Uses the adjacent scripts:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<get|set|delete> <key> <value>"
+usage_args="<get|set|rm> <key> <value>"
 
 help_usage "$@"
 
@@ -62,7 +62,7 @@ case "$action" in
     set)    [ "$value" = "" ] && usage "No value provided to set. Use delete action if you intend for there to be no value"
             sqlite_cache_set.sh "$DB" "$key" "$value"
             ;;
-    delete) max_args 2 "$@"
+    rm|del|delete) max_args 2 "$@"
             sqlite_cache_delete.sh "$DB" "$key"
             ;;
     *)      usage "Invalid action: $action"
