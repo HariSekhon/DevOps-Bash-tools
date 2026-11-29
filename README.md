@@ -360,7 +360,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `http_duplicate_urls.sh` - find duplicate URLs in a given web page
 - `htmldecode.sh` - decodes HTML encoding. Detects available tools such as Perl, Python or xmlstarlet and uses whatever is available
 - `html_hrefs.sh` - parses href links out of an HTML page given as a file or read from stdin. See also `urlextract.sh` for a simpler pure bash HTTP(s) URL onlyonly  string extractor
-- `kv.sh` - persistent local Key Value store for usage in scripts - local, cheap and fast with no setup required. Creates and reuses a local optimized SQLite DB in `$HOME/data/kv.sqlite3`. Uses the adjacent `sqlite*_cache_*.sh` scripts
+- `kv.sh` - persistent local Key Value store for usage in scripts - local, cheap and fast with no setup required. Creates and reuses a local optimized SQLite DB in `$HOME/data/kv.sqlite3`. Uses the adjacent `sqlite_cache_*.sh` scripts
 - `ldapsearch.sh` - shortens `ldapsearch` command by inferring switches from environment variables
 - `ldap_user_recurse.sh` / `ldap_group_recurse.sh` - recurse Active Directory LDAP users upwards to find all parent groups, or groups downwards to find all nested users (useful for debugging LDAP integration and group-based permissions)
 - `linux_distro_versions.sh` - quickly returns the list of major versions for a given Linux distro
@@ -500,7 +500,7 @@ Prometheus, OpenTSDB, InfluxDB etc.
   - `sqlite_cache_set.sh` - creates a sqlite db key cache table entry for a given key with upsert behaviour
   - `sqlite_cache_get.sh` - searches a sqlite db key cache table for a given key
   - `sqlite_cache_delete.sh` - deletes a sqlite db key cache table entry for a given key
-- `kv.sh` - persistent local Key Value store for usage in scripts - local, cheap and fast with no setup required. Creates and reuses a local optimized SQLite DB in `$HOME/data/kv.sqlite3`. Uses the adjacent `sqlite*_cache_*.sh` scripts
+- `kv.sh` - persistent local Key Value store for usage in scripts - local, cheap and fast with no setup required. Creates and reuses a local optimized SQLite DB in `$HOME/data/kv.sqlite3`. Uses the adjacent `sqlite_cache_*.sh` scripts
 - `mysql*.sh` - [MySQL](https://www.mysql.com/) scripts:
   - `mysql.sh` - shortens `mysql` command to connect to [MySQL](https://www.mysql.com/) by auto-populating switches from both standard environment variables like `$MYSQL_TCP_PORT`, `$DBI_USER`, `$MYSQL_PWD` (see [doc](https://dev.mysql.com/doc/refman/8.0/en/environment-variables.html)) and other common environment variables like `$MYSQL_HOST` / `$HOST`, `$MYSQL_USER` / `$USER`, `$MYSQL_PASSWORD` / `$PASSWORD`, `$MYSQL_DATABASE` / `$DATABASE`
   - `mysql_foreach_table.sh` - executes a SQL query against every table, replacing `{db}` and `{table}` in each iteration eg. `select count(*) from {table}`
