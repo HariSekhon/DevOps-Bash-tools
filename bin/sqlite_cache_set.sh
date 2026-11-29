@@ -64,6 +64,7 @@ fi
 # Actually more accurate to just avoid using <<< which adds the newlines, higher fidelity approach:
 key_hex="$(printf "%s" "$key" | LC_ALL=C od -An -v -tx1 | tr -d '[:space:]')"
 value_hex="$(printf "%s" "$value" | LC_ALL=C od -An -v -tx1 | tr -d '[:space:]')"
+# tr removes spacing between hex pairs to avoid CAST error in SQL
 
 # pass key and value as hexadecimal to safely handle newlines,
 # tabs and other special characters
