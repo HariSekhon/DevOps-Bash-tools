@@ -36,7 +36,7 @@ Uses the adjacent scripts:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<get|set|rm|list> <key> <value>"
+usage_args="<get|set|rm|has|list|clear> <key> <value>"
 
 help_usage "$@"
 
@@ -56,6 +56,9 @@ if ! [ -f "$DB" ]; then
 fi
 
 case "$action" in
+    has)    num_args 2 "$@"
+            sqlite_cache_has.sh "$DB" "$key"
+            ;;
     get)    num_args 2 "$@"
             sqlite_cache_get.sh "$DB" "$key"
             ;;
@@ -71,6 +74,9 @@ case "$action" in
             ;;
     list)   max_args 1 "$@"
             sqlite_cache_list.sh "$DB"
+            ;;
+    clear)  max_args 1 "$@"
+            sqlite_cache_clear.sh "$DB"
             ;;
     *)      usage "Invalid action: $action"
             ;;
