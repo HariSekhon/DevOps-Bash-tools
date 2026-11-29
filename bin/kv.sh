@@ -65,7 +65,8 @@ case "$action" in
             fi
             sqlite_cache_set.sh "$DB" "$key" "$value"
             ;;
-    rm|del|delete) num_args 2 "$@"
+    rm|del|delete)
+            num_args 2 "$@"
             sqlite_cache_delete.sh "$DB" "$key"
             ;;
     list)   max_args 1 "$@"
