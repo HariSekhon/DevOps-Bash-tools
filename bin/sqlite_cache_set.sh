@@ -58,8 +58,8 @@ if ! [ -f "$db" ]; then
 fi
 
 #key_escaped="${key//\'/\'\'}"
-key_hex="$(LC_ALL=C od -An -v -tx1 <<< "$key" | tr -d ' \n')"
-value_hex="$(LC_ALL=C od -An -v -tx1 <<< "$value" | tr -d ' \n')"
+key_hex="$(tr -d ' \n' <<< "$key" | LC_ALL=C od -An -v -tx1 | tr -d ' \n')"
+value_hex="$(tr -d ' \n' <<< "$value" | LC_ALL=C od -An -v -tx1 | tr -d ' \n')"
 
 # pass key and value as hexadecimal to safely handle newlines,
 # tabs and other special characters
