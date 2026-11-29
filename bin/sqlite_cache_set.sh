@@ -58,8 +58,14 @@ if ! [ -f "$db" ]; then
 fi
 
 #key_escaped="${key//\'/\'\'}"
-key_hex="$(tr -d ' \n' <<< "$key" | LC_ALL=C od -An -v -tx1 | tr -d ' \n')"
-value_hex="$(tr -d ' \n' <<< "$value" | LC_ALL=C od -An -v -tx1 | tr -d ' \n')"
+#key_hex="$(tr -d ' \n' <<< "$key" | LC_ALL=C od -An -v -tx1 | tr -d ' \n')"
+#value_hex="$(tr -d ' \n' <<< "$value" | LC_ALL=C od -An -v -tx1 | tr -d ' \n')"
+# RTRIM trailing newlines and carriage returns in SQL now
+#key_hex="$(LC_ALL=C od -An -v -tx1 <<< "$key" | tr -d '[:space:]')"
+#value_hex="$(LC_ALL=C od -An -v -tx1 <<< "$value" | tr -d '[:space:]')"
+# Actually more accurate to just avoid using <<< which adds the newlines, higher fidelity approach:
+key_hex="$(printf "%s" "$key" | LC_ALL=C od -An -v -tx1 | tr -d '[:space:]')"
+value_hex="$(printf "%s" "$value" | LC_ALL=C od -An -v -tx1 | tr -d '[:space:]')"
 
 # pass key and value as hexadecimal to safely handle newlines,
 # tabs and other special characters
@@ -70,8 +76,14 @@ sqlite3 -init /dev/null \
     "
         INSERT INTO key_cache (key, value)
         VALUES (
-            CAST(X'$key_hex' AS TEXT),
-            CAST(X'$value_hex' AS TEXT)
+            --RTRIM(
+                CAST(X'$key_hex' AS TEXT),
+            --    char(10) || char(13)
+            --)
+            --RTRIM(
+                CAST(X'$value_hex' AS TEXT)
+            --    char(10) || char(13)
+            --)
         )
         ON CONFLICT(key) DO UPDATE SET
             value = excluded.value;
