@@ -58,7 +58,7 @@ fi
 case "$action" in
     has|key)
             num_args 2 "$@"
-            sqlite_cache_has.sh "$DB" "$key"
+            sqlite_cache_has_key.sh "$DB" "$key"
             ;;
     get)    num_args 2 "$@"
             sqlite_cache_get.sh "$DB" "$key"
