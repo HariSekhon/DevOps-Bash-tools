@@ -52,7 +52,7 @@ if ! [ -f "$db" ]; then
     die "DB file not found: $db"
 fi
 
-key_hex="$(LC_ALL=C od -An -v -tx1 <<< "$key" | tr -d ' \n')"
+key_hex="$(printf "%s" "$key" | LC_ALL=C od -An -v -tx1 | tr -d '[:space:]')"
 
 # pass key as hexadecimal to safely handle newlines,
 # tabs and other special characters
