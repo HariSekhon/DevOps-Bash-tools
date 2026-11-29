@@ -60,7 +60,7 @@ case "$action" in
             sqlite_cache_get.sh "$DB" "$key"
             ;;
     set)    num_args 3 "$@"
-            if [ "$value" = "" ]; then
+            if is_blank "$value"; then
                 usage "No value provided to set. Use delete action if you intend for there to be no value"
             fi
             sqlite_cache_set.sh "$DB" "$key" "$value"
