@@ -22,7 +22,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Clears all key cache table entries in the given sqlite3 db key cache table
+Clears all entries in the given sqlite3 db key cache table
 
 Uses a single table called 'key_cache' which should be pre-existing and
 initialized by the adjacent script sqlite_cache_initialize.sh and
