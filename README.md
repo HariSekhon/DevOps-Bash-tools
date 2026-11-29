@@ -500,6 +500,7 @@ Prometheus, OpenTSDB, InfluxDB etc.
   - `sqlite_cache_set.sh` - creates a sqlite db key cache table entry for a given key with upsert behaviour
   - `sqlite_cache_get.sh` - searches a sqlite db key cache table for a given key
   - `sqlite_cache_delete.sh` - deletes a sqlite db key cache table entry for a given key
+  - `sqlite_cache_has_key.sh` - searches a sqlite3 db key cache table for a given key and returns 'true' if it exists or 'false' otherwise
   - `sqlite_cache_list.sh` - lists all keys and values in a sqlite3 db key cache table
 - `kv.sh` - persistent local Key Value store for usage in scripts - local, cheap and fast with no setup required. Creates and reuses a local optimized SQLite DB in `$HOME/data/kv.sqlite3`. Uses the adjacent `sqlite_cache_*.sh` scripts
 - `mysql*.sh` - [MySQL](https://www.mysql.com/) scripts:
