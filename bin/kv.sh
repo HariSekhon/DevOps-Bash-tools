@@ -36,7 +36,7 @@ Uses the adjacent scripts:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<get|set|rm|has|list|clear> <key> <value>"
+usage_args="<get|set|delete|del|rm|has|list|clear> <key> <value>"
 
 help_usage "$@"
 
