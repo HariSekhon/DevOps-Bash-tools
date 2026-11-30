@@ -32,6 +32,9 @@ Uses the adjacent scripts:
     sqlite_cache_set.sh
     sqlite_cache_get.sh
     sqlite_cache_delete.sh
+    sqlite_cache_has_key.sh
+    sqlite_cache_list.sh
+    sqlite_cache_clear.sh
 "
 
 # used by usage() in lib/utils.sh
