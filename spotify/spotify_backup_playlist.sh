@@ -207,13 +207,22 @@ get_path_mapping_subdir(){
             return 0
         fi
     done
+
+    # record the regex miss permanently to avoid doing all this expensive code iterations for every playlist
+    # as there is an amplication effect here when run over my 400+ public playlists that I want to speed up
+    # - the trade off is that if you introduce a playlist without the path mapping first then you'll need to run:
+    #
+    #   sqlite_cache_delete.sh .spotify_metadata/playlist_path_mappings_cache.sqlite3 "$PLAYLIST_NAME"
+    #
+    # but this is worth it because it saves me so much time on a daily basis and I'll rarely need to do this
+    playlist_path_cache_set "$playlist_name" "."  # no mapping means current dir '.'
 }
 export -f get_path_mapping_subdir
 
 apply_path_mapping(){
     local playlist_name="$1"
     path_mapping_subdir="$(get_path_mapping_subdir "$playlist_name")"
-    if [ -n "$path_mapping_subdir" ]; then
+    if [ -n "$path_mapping_subdir" ] && [ "$path_mapping_subdir" != "." ]; then
         backup_dir="$backup_dir_base/$path_mapping_subdir"
         backup_dir_spotify="$backup_dir_base/spotify/$path_mapping_subdir"
     else
