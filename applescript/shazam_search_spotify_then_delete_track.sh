@@ -26,12 +26,14 @@ usage_description="
 Dumps the local Mac Shazam app's tracks one at a time, searches the Spotify app for each one,
 and then deletes it from the Shazam local sqlite DB upon an Enter key press to proceed to the next one
 
-Shazam to Spotify apps workaround to Apple removing Spotify integration from Shazam
+This is a Shazam to Spotify apps workaround to Apple removing Spotify integration from Shazam
 
 Can optionally specify a number of tracks to stop after as an arg,
 or a timeframe today/yesterday/week/YYYY-MM-DD,
 
-You can set this args as an environment variable \$SHAZAM_APP_DUMP_NUM_TRACKS - the arg takes precedence though
+You can set this first arg as an environment variable \$SHAZAM_APP_DUMP_NUM_TRACKS - the arg takes precedence though
+
+Uses adjacent script shazam_search_spotify.sh
 "
 
 # used by usage() in lib/utils.sh
