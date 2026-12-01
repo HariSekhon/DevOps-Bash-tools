@@ -76,7 +76,8 @@ export -f relaunch_shazam
 trap_cmd 'relaunch_shazam'
 
 while IFS=$'\t' read -r artist _ track; do
-    "$srcdir/spotify_app_search.sh" "artist: $artist track: $track"
+    # Spotify search doesn't work as well if there is a space between the artist: and the name
+    "$srcdir/spotify_app_search.sh" "artist:$artist track:$track"
     if [ "${SHAZAM_APP_DELETE_TRACK_AFTER_SEARCH:-}" = 1 ]; then
         timestamp "Press enter to delete this track from the Shazam DB: $artist - $track"
         read -r < /dev/tty
