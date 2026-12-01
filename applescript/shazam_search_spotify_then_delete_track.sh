@@ -26,7 +26,7 @@ usage_description="
 Dumps the local Mac Shazam app's tracks one at a time, searches the Spotify app for each one,
 and then deletes it from the Shazam local sqlite DB upon an Enter key press to proceed to the next one
 
-This is a Shazam to Spotify apps workaround to Apple removing Spotify integration from Shazam
+This is a Shazam-to-Spotify apps workaround to Apple removing Spotify integration from Shazam
 
 Can optionally specify a number of tracks to stop after as an arg,
 or a timeframe today/yesterday/week/YYYY-MM-DD,
