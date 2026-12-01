@@ -96,17 +96,20 @@ fi
 backup_dir_base="$backup_dir"
 backup_dir_spotify_base="$backup_dir/spotify"
 backup_dir_metadata="$backup_dir/.spotify_metadata"
+mappings_file="$backup_dir_base/.path_mappings.txt"
 path_mappings_cache="$backup_dir_metadata/playlist_path_mappings_cache.sqlite3"
 unchanged_playlist=0
 
-mkdir -vp "$backup_dir_base"
-mkdir -vp "$backup_dir_spotify_base"
-mkdir -vp "$backup_dir_metadata"
+mkdir -pv "$backup_dir_base"
+mkdir -pv "$backup_dir_spotify_base"
+mkdir -pv "$backup_dir_metadata"
 
-# load mappings once
 load_path_mappings(){
-    local base_dir="$1"
-    local mappings_file="$backup_dir_base/.path_mappings.txt"
+    # load mappings once since this function is expensive
+    # (beware this trick won't work if you call this from subshells as it'll lose the path_map_dirs_loaded variable)
+    if [ -z "${path_map_dirs_loaded:-}" ]; then
+        path_map_dirs_loaded=1
+    fi
 
     # can't make this an associative array because we want to support multiple rules per dir path
     dirs=()
@@ -157,8 +160,7 @@ playlist_path_cache_get(){
 }
 
 get_path_mapping_subdir(){
-    local base_dir="$1"
-    local playlist_name="$2"
+    local playlist_name="$1"
     local playlist_path
     local debug_mappings="${DEBUG_MAPPINGS:-}"
 
@@ -169,10 +171,8 @@ get_path_mapping_subdir(){
         return 0
     fi
 
-    if [ -z "${path_map_dirs_loaded:-}" ]; then
-        load_path_mappings "$base_dir"
-        path_map_dirs_loaded=1
-    fi
+    # only load the path mappings if we don't get a cache hit, which is immensely faster
+    load_path_mappings "$backup_dir_base"
 
     local i
 
@@ -212,7 +212,7 @@ export -f get_path_mapping_subdir
 
 apply_path_mapping(){
     local playlist_name="$1"
-    path_mapping_subdir="$(get_path_mapping_subdir "$backup_dir_base" "$playlist_name")"
+    path_mapping_subdir="$(get_path_mapping_subdir "$playlist_name")"
     if [ -n "$path_mapping_subdir" ]; then
         backup_dir="$backup_dir_base/$path_mapping_subdir"
         backup_dir_spotify="$backup_dir_base/spotify/$path_mapping_subdir"
