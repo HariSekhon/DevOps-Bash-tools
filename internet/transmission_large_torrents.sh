@@ -22,7 +22,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Find Transmission torrents that will download more than N GB (default 3GB)
+Uses Transmission RPC to find torrents that will download more than N GB (default 3GB)
 
 Runs against localhost RPC as this has no authentication so this is only safe to run locally on your private machine
 "
