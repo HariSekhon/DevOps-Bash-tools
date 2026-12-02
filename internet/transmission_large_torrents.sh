@@ -50,5 +50,6 @@ jq -r --argjson limit "$LIMIT" '
     .arguments.torrents
     | map(select(.totalSize > $limit))
     | sort_by(-.totalSize)[]
-    | "\((.totalSize / 1073741824 * 100 | floor) / 100) GB\t\(.name)"
-'
+    | "\((.totalSize / 1073741824 * 100 | floor) / 100) GB\t\(.id)\t\(.name)"
+' |
+column -t -s $'\t'
