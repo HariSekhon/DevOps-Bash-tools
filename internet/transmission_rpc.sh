@@ -27,7 +27,10 @@ sends a Transmission RPC request after first generating or reusing a session ID 
 
 The first arg must be a complete JSON payload request
 
-Runs against localhost RPC as this has no authentication so this is only safe to run locally on your private machine
+Environment variables:
+
+    TRANSMISSION_HOST (default: http://localhost:9091)
+    TRANSMISSION_RPC_URL (default: \$TRANSMISSION_URL/transmission/rpc)
 "
 
 # used by usage() in lib/utils.sh
