@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Sends a Transmission RPC request after first generating a session ID
+sends a Transmission RPC request after first generating or reusing a session ID via transmission_session_id.sh
 
 The first arg must be a complete JSON payload request
 
