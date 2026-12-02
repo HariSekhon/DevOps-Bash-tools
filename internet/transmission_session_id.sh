@@ -45,6 +45,7 @@ TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
 TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
 
 generate_session_id(){
+    log "Sending Transmission RPC request to generate Session ID"
     response="$(
         command curl -sS \
                      -D - \
@@ -70,8 +71,10 @@ is_transmission_session_id() {
 
 if ! is_blank "${TRANSMISSION_SESSION_ID:-}"; then
     session_id="$TRANSMISSION_SESSION_ID"
+    log "Reusing existing Transmission Session ID from environment: $session_id"
 else
     session_id="$(generate_session_id)"
+    log "New Transmission Session ID: $session_id"
 fi
 
 if ! is_transmission_session_id "$session_id"; then
