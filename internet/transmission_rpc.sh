@@ -49,6 +49,9 @@ export TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmiss
 
 session_id="$("$srcdir/transmission_session_id.sh")"
 
+log "Transmission URL: $TRANSMISSION_URL"
+log "Transmission RPC URL: $TRANSMISSION_RPC_URL"
+log "Sending Transmission RPC payload: $json_payload"
 command curl -sSf \
              -H "Content-Type: application/json" \
              -H "X-Transmission-Session-Id: $session_id" \
