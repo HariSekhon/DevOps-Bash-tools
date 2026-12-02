@@ -29,7 +29,7 @@ Runs against localhost RPC as this has no authentication so this is only safe to
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<GB>"
+usage_args="[<GB>]"
 
 help_usage "$@"
 
