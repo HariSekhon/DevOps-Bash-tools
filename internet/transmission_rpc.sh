@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: '{"method":"torrent-get","arguments":{"fields":["id","name","totalSize"]}}' | jq
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-03 02:18:22 +0800 (Thu, 03 Dec 2026)
@@ -43,7 +44,8 @@ json_payload="$1"
 #    usage "Payload must be valid JSON"
 #fi
 
-RPC_URL="http://localhost:9091/transmission/rpc"
+TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
+TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
 
 response="$(
     command curl -sS \
@@ -52,7 +54,7 @@ response="$(
                  -H "Content-Type: application/json" \
                  -d '{"method":"session-get"}' \
                  -w '\n%{http_code}' \
-                 "$RPC_URL"
+                 "$TRANSMISSION_RPC_URL"
 )"
 
 session_id="$(
@@ -68,4 +70,4 @@ command curl -sSf \
              -H "Content-Type: application/json" \
              -H "X-Transmission-Session-Id: $session_id" \
              -d "$json_payload" \
-             "$RPC_URL"
+             "$TRANSMISSION_RPC_URL"
