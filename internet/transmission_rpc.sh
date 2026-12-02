@@ -44,27 +44,10 @@ json_payload="$1"
 #    usage "Payload must be valid JSON"
 #fi
 
-TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
-TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
+export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
+export TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
 
-response="$(
-    command curl -sS \
-                 -D - \
-                 -o /dev/null \
-                 -H "Content-Type: application/json" \
-                 -d '{"method":"session-get"}' \
-                 -w '\n%{http_code}' \
-                 "$TRANSMISSION_RPC_URL"
-)"
-
-session_id="$(
-    printf '%s\n' "$response" |
-    awk 'BEGIN { IGNORECASE=1 } /^X-Transmission-Session-Id:/ {
-        sub(/\r$/, "")
-        sub(/^[^:]*:[[:space:]]*/, "")
-        print
-    }'
-)"
+session_id="$("$srcdir/transmission_session_id.sh")"
 
 command curl -sSf \
              -H "Content-Type: application/json" \
