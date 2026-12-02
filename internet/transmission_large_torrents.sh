@@ -24,6 +24,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Uses Transmission RPC to find torrents that will download more than N GB (default: 3 GB)
 
+Output:
+
+    <NN.NN> GB    <ID>    <NAME>
+
 Uses adjacent script transmission_rpc.sh
 "
 
