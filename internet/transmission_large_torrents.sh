@@ -24,7 +24,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Uses Transmission RPC to find torrents that will download more than N GB (default: 3 GB)
 
-Runs against localhost RPC as this has no authentication so this is only safe to run locally on your private machine
+Uses adjacent script transmission_rpc.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -39,7 +39,8 @@ gb="${1:-3}"
 
 is_int "$gb" || usage "GB arg must be an integer"
 
-RPC_URL="http://localhost:9091/transmission/rpc"
+export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
+export TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
 
 # 3GB
 LIMIT=$((gb * 1024 * 1024 * 1024))
