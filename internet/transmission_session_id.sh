@@ -24,7 +24,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Sends a Transmission RPC request to initate a session and returns a validated session ID to use in subsequent requests
 
-If the environment variable TRANSMISSION_SESSION_ID exists, skips the RPC request and reuses it for efficiency between calls inside the same calling scripts
+If the environment variable TRANSMISSION_SESSION_ID exists, skips the RPC request and
+reuses it for efficiency between subsequent embedded calls inside calling scripts
 
 Environment variables:
 
