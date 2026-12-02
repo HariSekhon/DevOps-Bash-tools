@@ -1497,6 +1497,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `transmission_session_id.sh` - sends a Transmission RPC request to initate a session and returns a validated session ID to use in subsequent requests
 - `tansmission_rpc.sh` - sends a Transmission RPC request after first generating or reusing a session ID via `transmission_session_id.sh`
 - `transmission_large_torrents.sh` - uses Transmission RPC to find torrents that will download more than N GB (default: 3 GB)
+- `transmission_delete_torrents.sh` - deletes given Transmission torrents by their transmission IDs including their data
 - `wordpress.sh` - boots Wordpress in docker with a MySQL backend, and increases the upload_max_filesize to be able to restore a real world sized export backup
 - `wordpress_api.sh` - queries the Wordpress API with authentication
 - `wordpress_posts_without_category_tags.sh` - checks posts (articles) for categories without corresponding tags and prints the posts and their missing tags
