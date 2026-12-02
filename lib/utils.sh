@@ -1342,6 +1342,11 @@ is_regex(){
     [[ "$regex" =~ $regex ]]
 }
 
+is_json() {
+    local arg="$1"
+    jq -e . >/dev/null 2>&1 <<< "$arg"
+}
+
 is_port(){
     local port="$1"
     if ! is_int "$port"; then
