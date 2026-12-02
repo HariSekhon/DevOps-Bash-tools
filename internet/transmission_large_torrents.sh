@@ -28,6 +28,7 @@ Output:
 
     <NN.NN> GB    <ID>    <NAME>
 
+
 Uses adjacent script transmission_rpc.sh
 "
 
