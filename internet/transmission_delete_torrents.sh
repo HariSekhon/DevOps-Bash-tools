@@ -22,7 +22,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Deletes given Transmission torrent(s) by their transmission IDs
+Deletes given Transmission torrent(s) by their transmission IDs including their data
 
 Uses transmission-client
 "
