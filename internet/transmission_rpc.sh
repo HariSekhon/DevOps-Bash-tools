@@ -43,9 +43,9 @@ num_args 1 "$@"
 
 json_payload="$1"
 
-#if ! is_json "$json_payload"; then
-#    usage "Payload must be valid JSON"
-#fi
+if ! is_json "$json_payload"; then
+    usage "Invalid payload given, must be valid JSON"
+fi
 
 export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
 export TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
