@@ -44,28 +44,8 @@ RPC_URL="http://localhost:9091/transmission/rpc"
 # 3GB
 LIMIT=$((gb * 1024 * 1024 * 1024))
 
-rpc() {
-    local response session_id
-
-    response=$(command curl -sS -D - -o /dev/null "$RPC_URL" \
-        -H "Content-Type: application/json" \
-        -d '{"method":"session-get"}' \
-        -w '\n%{http_code}') || return 1
-
-    session_id=$(printf '%s\n' "$response" |
-        awk 'BEGIN { IGNORECASE=1 } /^X-Transmission-Session-Id:/ {
-            sub(/\r$/, "")
-            sub(/^[^:]*:[[:space:]]*/, "")
-            print
-        }')
-
-    command curl -fsS "$RPC_URL" \
-        -H "Content-Type: application/json" \
-        -H "X-Transmission-Session-Id: $session_id" \
-        -d '{"method":"torrent-get","arguments":{"fields":["id","name","totalSize"]}}'
-}
-
-rpc | jq -r --argjson limit "$LIMIT" '
+"$srcdir/transmission_rpc.sh" '{"method":"torrent-get","arguments":{"fields":["id","name","totalSize"]}}' |
+jq -r --argjson limit "$LIMIT" '
     .arguments.torrents
     | map(select(.totalSize > $limit))
     | sort_by(-.totalSize)[]
