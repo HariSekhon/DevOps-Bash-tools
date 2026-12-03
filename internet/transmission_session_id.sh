@@ -62,7 +62,9 @@ else
     log "New Transmission Session ID: $session_id"
 fi
 
-if ! is_transmission_session_id "$session_id"; then
+if is_blank "$session_id"; then
+    die "No Session ID returned, missing credentials?"
+elif ! is_transmission_session_id "$session_id"; then
     die "Invalid Transmission ID returned, verify the code as this format may have changed: $session_id"
 fi
 
