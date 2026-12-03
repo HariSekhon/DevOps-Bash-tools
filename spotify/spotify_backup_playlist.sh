@@ -233,7 +233,9 @@ apply_path_mapping(){
     backup_dir_spotify="$backup_dir_spotify_base"
     # subdirectory mapping will be an unnecessary performance expense for a less advanced user,
     # so don't enable it for other users unless they have specifically requested it
-    [ -n "${SPOTIFY_PLAYLIST_ENABLE_PATH_MAPPINGS:-}" ] || return 0
+    if is_blank "${SPOTIFY_PLAYLIST_ENABLE_PATH_MAPPINGS:-}"; then
+        return 0
+    fi
     path_mapping_subdir="$(get_path_mapping_subdir "$playlist_name")"
     if [ -n "$path_mapping_subdir" ] && [ "$path_mapping_subdir" != "." ]; then
         backup_dir="$backup_dir_base/$path_mapping_subdir"
