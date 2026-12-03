@@ -49,23 +49,23 @@ shift || :
 TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
 TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
 
+log "Transmission URL: $TRANSMISSION_URL"
+log "Transmission RPC URL: $TRANSMISSION_RPC_URL"
+log "Sending Transmission RPC payload: $json_payload"
+
 if ! is_blank "${TRANSMISSION_USERNAME:-}" &&
    ! is_blank "${TRANMISSION_PASSWORD:-}"; then
     log "Sending Transmission RPC request with authentication"
     # not using -f because we get expect the 'HTTP/1.1 409 Conflict' without requesting a
     # valid X-Transmission-Session-Id in the first request ie '{"method":"session-get"}'
     "$srcdir/../bin/curl_auth.sh" -sS \
-                                  -D - \
-                                  -o /dev/null \
                                   -H "Content-Type: application/json" \
                                   -d "$json_payload" \
                                   "$TRANSMISSION_RPC_URL" "$@"
 else
     log "Sending Transmission RPC request without authentication"
     command curl -sS \
-                 -D - \
-                 -o /dev/null \
                  -H "Content-Type: application/json" \
-                 -d '{"method":"session-get"}' \
+                 -d "$json_payload" \
                  "$TRANSMISSION_RPC_URL" "$@"
 fi
