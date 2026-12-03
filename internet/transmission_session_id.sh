@@ -41,7 +41,7 @@ num_args 0 "$@"
 generate_session_id(){
     log "Sending Transmission RPC request to generate Session ID"
 
-    response="$("$srcdir/transmission_rpc_auth.sh" '{"method":"session-get"}')"
+    response="$("$srcdir/transmission_rpc_auth.sh" '{"method":"session-get"}' -D - -o /dev/null)"
 
     awk 'BEGIN { IGNORECASE=1 } /^X-Transmission-Session-Id:/ {
         sub(/\r$/, "")  # required because there is a trailing carriage return otherwise
