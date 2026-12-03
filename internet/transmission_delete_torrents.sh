@@ -45,6 +45,7 @@ fi
 
 for torrent_id; do
     timestamp "Deleting Transmission torrent with ID: $torrent_id"
+    # -n user:pass must come before actions otherwise I got a 401 Unauthorized error
     transmission-remote "$TRANSMISSION_URL" "${transmission_args[@]}" --torrent "$torrent_id" --remove-and-delete
 done
 timestamp "Transmission torrents deleted"
