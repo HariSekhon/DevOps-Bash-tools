@@ -45,6 +45,6 @@ fi
 
 for torrent_id; do
     timestamp "Deleting Transmission torrent with ID: $torrent_id"
-    transmission-remote "$TRANSMISSION_URL" --torrent "$torrent_id" --remove-and-delete "${transmission_args[@]}"
+    transmission-remote "$TRANSMISSION_URL" "${transmission_args[@]}" --torrent "$torrent_id" --remove-and-delete
 done
 timestamp "Transmission torrents deleted"
