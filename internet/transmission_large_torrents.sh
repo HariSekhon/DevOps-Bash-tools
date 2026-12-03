@@ -29,7 +29,10 @@ Output:
     <NN.NN> GB    <ID>    <NAME>
 
 
-Uses adjacent script transmission_rpc.sh
+Uses adjacent scripts;
+
+    transmission_rpc.sh
+    transmission_rpc_auth.sh - see --help for Transmission URL and credentials environment variables
 "
 
 # used by usage() in lib/utils.sh
@@ -43,9 +46,6 @@ max_args 1 "$@"
 gb="${1:-3}"
 
 is_int "$gb" || usage "GB arg must be an integer"
-
-export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
-export TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
 
 # 3GB
 LIMIT=$((gb * 1024 * 1024 * 1024))
