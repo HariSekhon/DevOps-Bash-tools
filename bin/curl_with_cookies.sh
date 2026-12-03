@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Runs curl using a local cookie extracted from Google Chrome or Firefox
+Runs curl using a local cookie extracted from your \$BROWSER (defaults to trying Chrome)
 
 First extracts the cookies for the given URL, then passes this directly to curl along with the rest of the args
 "
@@ -46,7 +46,7 @@ if ! type -P pycookiecheat &>/dev/null; then
     pip install --only-binary :all: pycookiecheat
 fi
 
-cookie="$(pycookiecheat "$url")"
+cookie="$(pycookiecheat ${BROWSER:+-b "$BROWSER"} "$url")"
 
 cookie_header="$(jq -r 'to_entries | map("\(.key)=\(.value)") | join("; ")' <<< "$cookie")"
 
