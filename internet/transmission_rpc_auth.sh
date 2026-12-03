@@ -37,7 +37,7 @@ Other environment variables:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="</path> <json_payload> [<curl_options>]"
+usage_args="<json_payload> [<curl_options>]"
 
 help_usage "$@"
 
