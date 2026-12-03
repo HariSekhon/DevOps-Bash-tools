@@ -27,10 +27,7 @@ Sends a Transmission RPC request to initate a session and returns a validated se
 If the environment variable TRANSMISSION_SESSION_ID exists, skips the RPC request and
 reuses it for efficiency between subsequent embedded calls inside calling scripts
 
-Environment variables:
-
-    TRANSMISSION_HOST (default: http://localhost:9091)
-    TRANSMISSION_RPC_URL (default: \$TRANSMISSION_URL/transmission/rpc)
+Uses the adjacent script transmission_rpc_auth.sh which handles Transmission URL and credentials environment variables
 "
 
 # used by usage() in lib/utils.sh
@@ -41,27 +38,15 @@ help_usage "$@"
 
 num_args 0 "$@"
 
-TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091}"
-TRANSMISSION_RPC_URL="${TRANSMISSION_RPC_URL:-$TRANSMISSION_URL/transmission/rpc}"
-
 generate_session_id(){
     log "Sending Transmission RPC request to generate Session ID"
-    response="$(
-        command curl -sS \
-                     -D - \
-                     -o /dev/null \
-                     -H "Content-Type: application/json" \
-                     -d '{"method":"session-get"}' \
-                     -w '\n%{http_code}' \
-                     "$TRANSMISSION_RPC_URL"
-    )"
 
-    printf '%s\n' "$response" |
+    response="$("$srcdir/transmission_rpc_auth.sh" '{"method":"session-get"}')"
+
     awk 'BEGIN { IGNORECASE=1 } /^X-Transmission-Session-Id:/ {
-        sub(/\r$/, "")
-        sub(/^[^:]*:[[:space:]]*/, "")
-        print
-    }'
+        sub(/\r$/, "")  # required because there is a trailing carriage return otherwise
+        print $2
+    }' <<< "$response"
 }
 
 is_transmission_session_id() {
