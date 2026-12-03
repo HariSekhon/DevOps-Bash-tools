@@ -55,7 +55,7 @@ If SPOTIFY_PLAYLIST_ENABLE_PATH_MAPPINGS is set to any non-blank value, checks f
 playlists to given sub directories to organize them.
 This is a workaround to the Spotify API not exposing the folder structure for me to mimic in downloads.
 Accepts regexes to reduce the config. See HariSekhon/Spotify-Playlists repo's .path_mappings.txt file for the real
-life example of me using this.
+life example of me using this
 
 
 $usage_playlist_help
