@@ -31,7 +31,7 @@ if the following authentication variables are setto any non-blank value
 
 Other environment variables:
 
-    TRANSMISSION_HOST (default: http://localhost:9091)
+    TRANSMISSION_URL (default: http://localhost:9091)
     TRANSMISSION_RPC_URL (default: \$TRANSMISSION_URL/transmission/rpc)
 "
 
