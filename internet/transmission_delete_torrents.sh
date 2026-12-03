@@ -37,8 +37,14 @@ min_args 1 "$@"
 
 export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091/transmission}"
 
+transmission_args=()
+if ! is_blank "${TRANSMISSION_USERNAME:-}" &&
+   ! is_blank "${TRANSMISSION_PASSWORD:-}"; then
+    transmission_args+=(-n "$TRANSMISSION_USERNAME:$TRANSMISSION_PASSWORD")
+fi
+
 for torrent_id; do
     timestamp "Deleting Transmission torrent with ID: $torrent_id"
-    transmission-remote "$TRANSMISSION_URL" --torrent "$torrent_id" --remove-and-delete
+    transmission-remote "$TRANSMISSION_URL" --torrent "$torrent_id" --remove-and-delete "${transmission_args[@]}"
 done
 timestamp "Transmission torrents deleted"
