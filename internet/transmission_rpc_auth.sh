@@ -54,7 +54,9 @@ log "Transmission RPC URL: $TRANSMISSION_RPC_URL"
 log "Sending Transmission RPC payload: $json_payload"
 
 if ! is_blank "${TRANSMISSION_USERNAME:-}" &&
-   ! is_blank "${TRANMISSION_PASSWORD:-}"; then
+   ! is_blank "${TRANSMISSION_PASSWORD:-}"; then
+    export USERNAME="$TRANSMISSION_USERNAME"
+    export PASSWORD="$TRANSMISSION_PASSWORD"
     log "Sending Transmission RPC request with authentication"
     # not using -f because we get expect the 'HTTP/1.1 409 Conflict' without requesting a
     # valid X-Transmission-Session-Id in the first request ie '{"method":"session-get"}'
