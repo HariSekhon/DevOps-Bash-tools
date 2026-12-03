@@ -51,6 +51,13 @@ If the playlist name has changed Detects the playlist file is committed to Git, 
 to rename the corresponding playlist, spotify and description files to match the current name and then restore the
 changes on top of the rename so you can then git diff to see what has changed if anything aside from the rename itself
 
+If SPOTIFY_PLAYLIST_ENABLE_PATH_MAPPINGS is set to any non-blank value, checks for a .path_mappings.txt to download
+playlists to given sub directories to organize them.
+This is a workaround to the Spotify API not exposing the folder structure for me to mimic in downloads.
+Accepts regexes to reduce the config. See HariSekhon/Spotify-Playlists repo's .path_mappings.txt file for the real
+life example of me using this.
+
+
 $usage_playlist_help
 
 $usage_auth_help
@@ -220,6 +227,9 @@ get_path_mapping_subdir(){
 export -f get_path_mapping_subdir
 
 apply_path_mapping(){
+    # this can be an unneeded performance expense,
+    # so don't enable it for other users unless they have specifically requested it
+    [ -n "${SPOTIFY_PLAYLIST_ENABLE_PATH_MAPPINGS:-}" ] || return
     local playlist_name="$1"
     path_mapping_subdir="$(get_path_mapping_subdir "$playlist_name")"
     if [ -n "$path_mapping_subdir" ] && [ "$path_mapping_subdir" != "." ]; then
