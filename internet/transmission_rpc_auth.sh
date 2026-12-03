@@ -24,7 +24,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Sends a Transmission RPC request, adding basic HTTP authentication
-if the following authentication variables are setto any non-blank value
+if the following authentication variables are set to any non-blank value
 
     TRANSMISSION_USERNAME
     TRANSMISSION_PASSWORD
