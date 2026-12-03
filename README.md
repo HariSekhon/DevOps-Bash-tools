@@ -1496,7 +1496,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `terraform_cloud_ip_ranges.sh` - returns the list of IP ranges for [Terraform Cloud](https://www.terraform.io/cloud) via the API, or optionally one or more of the ranges used by different functions
 - `transmission_session_id.sh` - sends a Transmission RPC request to initate a session and returns a validated session ID to use in subsequent requests
 - `tansmission_rpc.sh` - sends a Transmission RPC request after first generating or reusing a session ID via `transmission_session_id.sh`
-- `transmission_rpc_auth.sh` - sends a Transmission RPC request, adding basic HTTP authentication if auth creds environment variables are set
+- `transmission_rpc_auth.sh` - sends a Transmission RPC request, adding basic HTTP authentication if authentication credential environment variables are set
 - `transmission_large_torrents.sh` - uses Transmission RPC to find torrents that will download more than N GB (default: 3 GB)
 - `transmission_delete_torrents.sh` - deletes given Transmission torrents by their transmission IDs including their data
 - `wordpress.sh` - boots Wordpress in docker with a MySQL backend, and increases the upload_max_filesize to be able to restore a real world sized export backup
