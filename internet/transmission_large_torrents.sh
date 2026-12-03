@@ -24,6 +24,9 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Uses Transmission RPC to find torrents that will download more than N GB (default: 3 GB)
 
+Useful to find big torrents you'd rather delete than waste disk space on. You can then use
+the adjacent script on transmission_delete_torrents.sh on those torrents
+
 Output:
 
     <NN.NN> GB    <ID>    <NAME>
