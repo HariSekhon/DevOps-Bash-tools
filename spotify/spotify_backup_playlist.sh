@@ -227,17 +227,17 @@ get_path_mapping_subdir(){
 export -f get_path_mapping_subdir
 
 apply_path_mapping(){
-    # this can be an unneeded performance expense,
+    local playlist_name="$1"
+    # default: no sub directory mapping
+    backup_dir="$backup_dir_base"
+    backup_dir_spotify="$backup_dir_spotify_base"
+    # subdirectory mapping will be an unnecessary performance expense for a less advanced user,
     # so don't enable it for other users unless they have specifically requested it
     [ -n "${SPOTIFY_PLAYLIST_ENABLE_PATH_MAPPINGS:-}" ] || return
-    local playlist_name="$1"
     path_mapping_subdir="$(get_path_mapping_subdir "$playlist_name")"
     if [ -n "$path_mapping_subdir" ] && [ "$path_mapping_subdir" != "." ]; then
         backup_dir="$backup_dir_base/$path_mapping_subdir"
         backup_dir_spotify="$backup_dir_base/spotify/$path_mapping_subdir"
-    else
-        backup_dir="$backup_dir_base"
-        backup_dir_spotify="$backup_dir_spotify_base"
     fi
     mkdir -vp "$backup_dir"
     mkdir -vp "$backup_dir_spotify"
