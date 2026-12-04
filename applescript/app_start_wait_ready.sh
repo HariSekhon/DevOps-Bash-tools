@@ -45,26 +45,42 @@ if ! pgrep -x "$app" >/dev/null; then
     open -a "$app"
 fi
 
-SECONDS=0
-timestamp "Waiting for up to 30 secs for '$app' app to become ready"
-while [ "$SECONDS" -lt 30 ]; do
-    # sends a command to system events to check if a process exists called Spotify and only matches if the process isn't background-only
-    # ie. it must have an open GUI
-    #
-    # silencing stderr so the terminal doesn't have this output repeated 3 times a second:
-    #
-    #   36:91: execution error: System Events got an error: Can’t get process "Spotify" whose background only = false. (-1728)
-    #
-    if osascript -e "tell application \"System Events\" to (exists (process \"$app\")) and (background only of process \"$app\" is false)" 2> >(
-        stderr="$(cat)"
-        if [ -n "$stderr" ]; then
-            timestamp "$stderr"
-        fi
-       ) | grep -q true; then
-        timestamp "App '$app' is ready"
-        exit 0
-    fi
-    sleep 0.3
-done
-timestamp "App '$app' failed to become ready after $SECONDS seconds"
-exit 1
+# function doesn't work - it appears there is no generic way to do this in AppleScript
+# while accurately testing if the UI has become available yet
+app_ready() {
+
+    # returns 'true' too quickly before the UI has finished initializing
+    osascript -e 'tell application "System Events" to exists process "Spotify"'
+
+    # returns 'false' too quickly before the UI has finished initializing
+    #osascript -e 'tell application "System Events" to get background only of process "Spotify"'
+
+    # complicated and still doesn't work - returns too quickly also
+#    osascript - "$1" <<'APPLESCRIPT'
+#on run argv
+#    set appName to item 1 of argv
+#
+#    tell application "System Events"
+#        if not (exists application process appName) then return false
+#
+#        tell application process appName
+#            if background only then return false
+#            if (count of windows) is 0 then return false
+#            return true
+#        end tell
+#    end tell
+#end run
+#APPLESCRIPT
+}
+
+#SECONDS=0
+#timestamp "Waiting for up to 30 secs for '$app' app to become ready"
+#while [ "$SECONDS" -lt 30 ]; do
+#    if app_ready "$app"; then
+#        timestamp "App '$app' is ready"
+#        exit 0
+#    fi
+#    sleep 0.3
+#done
+#timestamp "App '$app' failed to become ready after $SECONDS seconds"
+#exit 1
