@@ -43,7 +43,9 @@ app="$1"
 
 app="${app%.app}"
 
-if ! pgrep -x "$app" >/dev/null; then
+if pgrep -x "$app" >/dev/null; then
+    timestamp "'$app' app is already running..."
+else
     timestamp "Starting '$app' app since it isn't already running..."
     open -a "$app"
 fi
