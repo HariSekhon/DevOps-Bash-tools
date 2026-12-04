@@ -43,11 +43,18 @@ query="$*"
 
 query="${query//\"/\\\"}"
 
-"$srcdir/app_start_wait_ready.sh" Spotify
+app="Spotify"
+
+if ! pgrep -x "$app" >/dev/null; then
+    timestamp "Starting '$app' app since it isn't already running..."
+    open -a "$app"
+    timestamp "Waiting for 10 seconds for $app app to initialize before sending keystrokes"
+    sleep 10
+fi
 
 timestamp "Telling Spotify app to search for: $query"
 osascript \
-        -e 'tell application "Spotify" to activate' \
+        -e "tell application \"$app\" to activate" \
         -e 'tell application "System Events" to keystroke "l" using {command down}' \
         -e 'delay 0.2' \
         -e "tell application \"System Events\" to keystroke \"$query\" & return"
