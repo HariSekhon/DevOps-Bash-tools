@@ -23,9 +23,12 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Checks if an application is running and if not then starts it and waits up to 15 seconds for its GUI to become available
+Checks if an application is running and if not then starts it
 
 ApplicationName should match what you see under /Applications/NAME.app without the .app extension
+
+I tried to add a function to check if the UI was ready for sending keystrokes
+but it appears there is no reliable way to do this in AppleScript
 "
 
 # used by usage() in lib/utils.sh
