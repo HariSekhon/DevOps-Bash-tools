@@ -55,7 +55,12 @@ while [ "$SECONDS" -lt 30 ]; do
     #
     #   36:91: execution error: System Events got an error: Can’t get process "Spotify" whose background only = false. (-1728)
     #
-    if osascript -e 'tell application "System Events" to exists (application processes whose name is "Spotify" and background only is false)' 2> >(timestamp "$(cat)") | grep -q true; then
+    if osascript -e 'tell application "System Events" to exists (application processes whose name is "Spotify" and background only is false)' 2> >(
+        stderr="$(cat)"
+        if [ -n "$stderr" ]; then
+            timestamp "$stderr"
+        fi
+       ) | grep -q true; then
         timestamp "App '$app' is ready"
         exit 0
     fi
