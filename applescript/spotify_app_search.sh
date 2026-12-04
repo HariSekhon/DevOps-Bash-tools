@@ -24,6 +24,9 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Runs a search in the Spotify App on Mac using Applescript
+
+Detects if the Spotify app isn't open and if not,
+opens it and then waits for up to 15 secs the app to become ready
 "
 
 # used by usage() in lib/utils.sh
@@ -49,7 +52,7 @@ timestamp "Waiting for up to 15 secs for Spotify app to become ready"
 for ((i=0; i<50; i++)); do
     # sends a command to system events to check if a process exists called Spotify and only matches if the process isn't background-only
     # ie. it must have an open GUI
-    if osascript -e 'tell application "System Events" to exists process "Spotify" whose background only is false' | grep -q true; then
+    if osascript -e 'tell application "System Events" to exists process "Spotify" whose background only is false' 2>/dev/null | grep -q true; then
         break
     fi
     sleep 0.3
