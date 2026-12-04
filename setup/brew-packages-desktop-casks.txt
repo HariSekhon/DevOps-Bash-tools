@@ -5,6 +5,7 @@
 
 # run: CASK=1 ../packages/brew_install_packages.sh brew-packages-desktop-casks.txt
 
+#airstats
 alfred
 anaconda
 atom
@@ -14,6 +15,7 @@ blurred  # dims background apps to let you focus on the in-focus window
 ccmenu
 #claude-code  # use native installer which auto-updates: curl -fsSL https://claude.ai/install.sh | bash
 chatgpt  # OpenAI
+claude
 claude-code  # Anthropic
 cursor  # AI
 codeship/taps/jet
