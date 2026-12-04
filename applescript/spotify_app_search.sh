@@ -40,8 +40,22 @@ query="$*"
 
 query="${query//\"/\\\"}"
 
-timestamp "Telling Spotify app to search for: $query"
+if ! pgrep -x Spotify >/dev/null; then
+    timestamp "Starting Spotify app since it isn't already running..."
+    open -a 'Spotify'
+fi
 
+timestamp "Waiting for up to 15 secs for Spotify app to become ready"
+for ((i=0; i<50; i++)); do
+    # sends a command to system events to check if a process exists called Spotify and only matches if the process isn't background-only
+    # ie. it must have an open GUI
+    if osascript -e 'tell application "System Events" to exists process "Spotify" whose background only is false' | grep -q true; then
+        break
+    fi
+    sleep 0.3
+done
+
+timestamp "Telling Spotify app to search for: $query"
 osascript \
         -e 'tell application "Spotify" to activate' \
         -e 'tell application "System Events" to keystroke "l" using {command down}' \
