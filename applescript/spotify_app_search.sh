@@ -52,6 +52,11 @@ timestamp "Waiting for up to 15 secs for Spotify app to become ready"
 for ((i=0; i<50; i++)); do
     # sends a command to system events to check if a process exists called Spotify and only matches if the process isn't background-only
     # ie. it must have an open GUI
+    #
+    # silencing stderr so the terminal doesn't have this output repeated 3 times a second:
+    #
+    #   36:91: execution error: System Events got an error: Can’t get process "Spotify" whose background only = false. (-1728)
+    #
     if osascript -e 'tell application "System Events" to exists process "Spotify" whose background only is false' 2>/dev/null | grep -q true; then
         break
     fi
