@@ -43,9 +43,9 @@ app="${app%.app}"
 if ! pgrep -x "$app" >/dev/null; then
     timestamp "Starting '$app' app since it isn't already running..."
     open -a "$app"
-    SECONDS=0
 fi
 
+SECONDS=0
 timestamp "Waiting for up to 30 secs for '$app' app to become ready"
 while [ "$SECONDS" -lt 30 ]; do
     # sends a command to system events to check if a process exists called Spotify and only matches if the process isn't background-only
