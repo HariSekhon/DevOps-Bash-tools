@@ -36,6 +36,7 @@ aws/.aws_customize_environment
 configs/.aider.conf.yml
 configs/.Codefresh/cli-config/config.yaml
 configs/.codex/config.toml
+configs/.codex/ollama-launch.config.toml
 configs/.config/flake8
 configs/.config/htop/htoprc
 configs/.config/pycodestyle
