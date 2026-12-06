@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: "echo test"
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-07 01:30:07 +0700 (Mon, 07 Dec 2026)
@@ -61,7 +62,7 @@ if is_blank "$model"; then
     fi
 fi
 
-"$srcdir/ollama_api.sh" @- <<EOF | jq .
+"$srcdir/ollama_api.sh" /chat @- <<EOF | jq .
 {
     "model": "$model",
     "messages": [
