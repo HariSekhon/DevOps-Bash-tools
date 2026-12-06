@@ -233,7 +233,7 @@ nss
 #openjpeg
 openai-whisper
 opencode  # AI agent
-openclaw  # AI agent
+openclaw-cli  # AI agent
 #osxfuse  # required to be installed before 'ext4fuse' package
 p7zip
 packer-completion
