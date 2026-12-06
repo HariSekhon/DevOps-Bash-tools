@@ -32,17 +32,20 @@ Environment Variables:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<json_payload>"
+usage_args="</path> <json_payload>"
 
 help_usage "$@"
 
-num_args 1 "$@"
+num_args 2 "$@"
 
 OLLAMA_URL="${OLLAMA_URL:-http://localhost:11434}"
 
-json_payload="$1"
+path="$1"
+json_payload="$2"
+
+path="${##/path}"
 
 curl -sSf \
      -H 'Content-Type: application/json' \
-     "$OLLAMA_URL/api/chat" \
+     "$OLLAMA_URL/api/$path" \
      -d "$json_payload"
