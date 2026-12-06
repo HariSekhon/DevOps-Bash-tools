@@ -61,7 +61,7 @@ if is_blank "$model"; then
     fi
 fi
 
-json_payload="$(jq -c <<EOF
+json_payload="$(jq -c . <<EOF
 {
     "model": "$model",
     "messages": [
