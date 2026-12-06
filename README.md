@@ -246,7 +246,7 @@ export DEBUG=1
   - Azure DevOps Pipelines, GitHub Actions Workflows, GitLab CI, BitBucket Pipelines, AppVeyor, BuildKite, Travis CI, Circle CI, Codefresh, CodeShip, Drone.io, Semaphore CI, Shippable ...
   - Terraform Cloud, Octopus Deploy
   - Checkov / Bridgecrew Cloud
-- [AI & IPaaS](#ai--ipaas) - OpenAI (ChatGPT), Make.com
+- [AI & IPaaS](#ai--ipaas) - OpenAI (ChatGPT), Ollama, Make.com
 - [Internet Services](#internet-services) - Google Maps, Cloudflare, DataDog, Digital Ocean, Kong API Gateway, GitGuardian, Jira, NGrok, Traefik, Pingdom, Wordpress and various pastebins and file upload sites
 - [Java](#java) - Java utilies to debug running Java programs or decompile Java JAR code for deeper debugging
 - [Python](#python) - Python utilities & library management
@@ -1430,6 +1430,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 `ai/` and `ipaas/` directories:
 
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
+- `ollama_api.sh - submits a JSON query to the Ollama API
 - `make_api.sh` - queries the [Make.com](https://www.make.com) API with authentication
 
 ### Internet Services
