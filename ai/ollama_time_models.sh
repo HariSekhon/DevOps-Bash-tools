@@ -25,6 +25,10 @@ usage_description="
 Submits the same prompt given against all installed Ollama models in serial using the Ollama API
 and returns each model's timings in a columnar table to compare their performance, sorted by
 total time ascending and with breakdowns of input/outputs token totals and tokens per second
+
+Uses adajacent script:
+
+    ollama_prompt.sh
 "
 
 # used by usage() in lib/utils.sh
