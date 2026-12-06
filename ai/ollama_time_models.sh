@@ -66,6 +66,7 @@ timestamp "Testing $num_models models"
                 (.load_duration / 1000000000)
             ] | @tsv'
     done <<< "$models"
+    echo >&2
 } |
 column -t -s "$(printf '\t')" |
 sort -k6n
