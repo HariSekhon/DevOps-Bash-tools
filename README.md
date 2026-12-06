@@ -1430,7 +1430,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 `ai/` and `ipaas/` directories:
 
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
-- `ollama_api.sh - submits a JSON query to the Ollama API
+- `ollama_api.sh - queries the [Ollama](https://ollama.com/) API
 - `make_api.sh` - queries the [Make.com](https://www.make.com) API with authentication
 
 ### Internet Services
