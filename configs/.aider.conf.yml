@@ -24,5 +24,6 @@
 #   - Ollama
 
 ---
+# Qwen was faster in my testing
 model: ollama_chat/qwen4:35b-a3b-nvfp4
 #model: ollama_chat/gemma4:31b-mlx
