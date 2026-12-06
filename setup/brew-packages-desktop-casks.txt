@@ -19,6 +19,7 @@ claude       # Anthropic AI Desktop
 claude-code  # Anthropic AI Agent
 cursor  # AI
 codeship/taps/jet
+codex  # OpenAI terminal AI coding agent
 docker
 flux-app
 #insomnia  # Kong Rest API testing client desktop app
