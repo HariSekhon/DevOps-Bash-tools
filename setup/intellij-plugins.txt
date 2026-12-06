@@ -58,6 +58,9 @@ com.ypwang.plugin.go-linter
 #        C o r e   E d i t i n g ,   G i t   &   F i l e   F o r m a t s
 # ============================================================================ #
 
+# Proxy AI - integrate to local Ollama for free - see HariSekhon/Knowledge-Base pages on AI and Ollama
+ee.carlrobert.chatgpt
+
 # .ignore - https://plugins.jetbrains.com/plugin/7495--ignore  - supports various `.ignore` files for different technologies
 mobi.hsz.idea.gitignore
 
