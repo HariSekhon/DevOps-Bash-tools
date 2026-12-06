@@ -25,4 +25,4 @@
 
 ---
 model: ollama_chat/qwen4:35b-a3b-nvfp4
-#model: gemma4:31b-mlx
+#model: ollama_chat/gemma4:31b-mlx
