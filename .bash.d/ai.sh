@@ -1,0 +1,21 @@
+#
+#  Author: Hari Sekhon
+#  Date: 2026-12-07 03:56:08 +0700 (Mon, 07 Dec 2026)
+#
+#  vim:ts=4:sts=4:sw=4:et
+#
+#  https///github.com/HariSekhon/DevOps-Bash-tools
+#
+#  License: see accompanying Hari Sekhon LICENSE file
+#
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
+#
+#  https://www.linkedin.com/in/HariSekhon
+#
+
+# ============================================================================ #
+#                 A r t i f i c i a l   I n t e l l i g e n c e
+# ============================================================================ #
+
+export OLLAMA_API_BASE="http://localhost:11434"
