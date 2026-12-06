@@ -46,7 +46,7 @@ json_payload="${2:-}"
 
 path="${path##/}"
 
-curl -sSf \
+command curl -sSf \
      -H 'Content-Type: application/json' \
      "$OLLAMA_URL/api/$path" \
      ${json_payload:+ -d "$json_payload" } |
