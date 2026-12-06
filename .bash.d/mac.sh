@@ -61,7 +61,10 @@ if ! type tac &>/dev/null; then
 fi
 
 clearspace(){
+    df -h .
+    echo
     emptytrash.sh &&
+    echo &&
     mac_delete_local_snapshots.sh
 }
 alias clsp=clearspace
