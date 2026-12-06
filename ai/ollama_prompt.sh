@@ -29,6 +29,10 @@ Submits a prompt to Ollama API without having to specify model or JSON boilerpla
 Environment Variables:
 
     AI_MODEL    format should be <name>[:<version>] - attempts to infer the first available model if this is not set
+
+Uses adjacent script:
+
+    ollama_api.sh
 "
 
 # used by usage() in lib/utils.sh
