@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: /tags
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-07 01:15:51 +0700 (Mon, 07 Dec 2026)
