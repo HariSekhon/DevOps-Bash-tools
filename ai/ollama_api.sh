@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#  vim:ts=4:sts=4:sw=4:et
+#
+#  Author: Hari Sekhon
+#  Date: 2026-12-07 01:15:51 +0700 (Mon, 07 Dec 2026)
+#
+#  https///github.com/HariSekhon/DevOps-Bash-tools
+#
+#  License: see accompanying Hari Sekhon LICENSE file
+#
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
+#
+#  https://www.linkedin.com/in/HariSekhon
+#
+
+set -euo pipefail
+[ -n "${DEBUG:-}" ] && set -x
+srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck disable=SC1090,SC1091
+. "$srcdir/lib/utils.sh"
+
+# shellcheck disable=SC2034,SC2154
+usage_description="
+Submits a JSON query to the Ollama API
+
+Environment Variables:
+
+    OLLAMA_URL  (default: http://localhost:11434)
+"
+
+# used by usage() in lib/utils.sh
+# shellcheck disable=SC2034
+usage_args="<json_payload>"
+
+help_usage "$@"
+
+num_args 1 "$@"
+
+OLLAMA_URL="${OLLAMA_URL:-http://localhost:11434}"
+
+json_payload="$1"
+
+curl -sSf \
+     -H 'Content-Type: application/json' \
+     "$OLLAMA_URL/api/chat" \
+     -d "$json_payload"
