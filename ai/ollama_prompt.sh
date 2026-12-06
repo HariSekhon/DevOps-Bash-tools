@@ -61,8 +61,7 @@ if is_blank "$model"; then
     fi
 fi
 
-# 'stream: false' prevents all the intermediate stuff from polluting the output
-"$srcdir/ollama_api.sh" /chat @- <<EOF | jq .
+json_payload="$(jq -c <<EOF
 {
     "model": "$model",
     "messages": [
@@ -74,5 +73,9 @@ fi
     "stream": false
 }
 EOF
+)"
+
+# 'stream: false' prevents all the intermediate stuff from polluting the output
+"$srcdir/ollama_api.sh" /chat "$json_payload" | jq .
 
 echo
