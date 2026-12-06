@@ -232,7 +232,8 @@ nss
 #oniguruma  # regex library
 #openjpeg
 openai-whisper
-opencode  # AI
+opencode  # AI agent
+openclaw  # AI agent
 #osxfuse  # required to be installed before 'ext4fuse' package
 p7zip
 packer-completion
