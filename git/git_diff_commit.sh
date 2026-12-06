@@ -89,7 +89,7 @@ git_diff_commit(){
             is_blank "$added_filename" && continue
             no_changes="false"
             basename="${added_filename##*/}"
-            git add "$basename"
+            git add "$filename"
             diff="$(git diff --color=always -- "$added_filename"
                     git diff --cached --color=always -- "$added_filename")"
             echo "$diff" | less -FR
