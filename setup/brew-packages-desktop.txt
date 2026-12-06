@@ -147,6 +147,7 @@ gtop
 hadolint
 haproxy
 helm
+hermes-agent  # AI
 hexyl  # hex command line viewer - https://github.com/sharkdp/hexyl
 htop
 httping  # ping-like tool for HTTP requests
