@@ -18,7 +18,10 @@
 #                            A i d e r   C o n f i g
 # ============================================================================ #
 
-# See HariSekhon/Knowledge-Base page on Aider for how to set this up quickly
+# See the HariSekhon/Knowledge-Base pages for how to quickly set up free local AI:
+#
+#   - Aider
+#   - Ollama
 
 ---
 model: ollama_chat/qwen4:35b-a3b-nvfp4
