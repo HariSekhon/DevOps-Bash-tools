@@ -29,4 +29,4 @@ model: ollama_chat/qwen4:35b-a3b-nvfp4
 #model: ollama_chat/gemma4:31b-mlx
 
 # added to global ~/.gitignore, stop bugging me in every repo
-no-gitignore: true
+gitignore: false
