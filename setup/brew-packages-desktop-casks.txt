@@ -42,6 +42,7 @@ minishift
 multipass  # instant Ubuntu VMs
 #omnidisksweeper  # GUI disk space analysis
 #only-switch
+openclaw  # AI agent
 podman
 postman
 powershell
