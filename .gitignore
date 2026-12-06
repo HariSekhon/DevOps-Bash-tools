@@ -56,6 +56,7 @@
 *.mp4
 *.mpeg
 *.mpg
+*.nocommit
 *.o
 *.orig
 *.out
