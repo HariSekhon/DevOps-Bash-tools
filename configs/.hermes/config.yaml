@@ -1,0 +1,40 @@
+#
+#  Author: Hari Sekhon
+#  Date: 2026-12-07 05:38:22 +0700 (Mon, 07 Dec 2026)
+#
+#  vim:ts=2:sts=2:sw=2:et
+#
+#  https///github.com/HariSekhon/DevOps-Bash-tools
+#
+#  License: see accompanying Hari Sekhon LICENSE file
+#
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
+#
+#  https://www.linkedin.com/in/HariSekhon
+#
+
+
+# ============================================================================ #
+#                        H e r m e s   A I   C o n f i g
+# ============================================================================ #
+
+---
+model:
+  provider: ollama-launch
+  default:
+  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+
+providers:
+  ollama-launch:
+    name: Ollama
+    api: http://127.0.0.1:11434/v1
+    #default_model: gemma4:31b-mlx
+    default_model: qwen4:35b-a3b-nvfp4
+    models:
+      - qwen4:35b-a3b-nvfp4
+      - gemma4:31b-mlx
+
+toolsets:
+  - web
