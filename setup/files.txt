@@ -43,6 +43,7 @@ configs/.config/yamllint/config
 configs/.gemrc
 configs/.grype.yaml
 #configs/.hammerspoon  # moved to its own repo
+configs/.hermes/config.yaml
 configs/.inputrc
 configs/.luacheckrc
 configs/.my.cnf
