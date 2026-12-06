@@ -61,6 +61,7 @@ if is_blank "$model"; then
     fi
 fi
 
+# 'stream: false' prevents all the intermediate stuff from polluting the output
 "$srcdir/ollama_api.sh" /chat @- <<EOF | jq .
 {
     "model": "$model",
