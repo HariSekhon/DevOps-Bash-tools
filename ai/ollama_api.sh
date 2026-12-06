@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Submits a JSON query to the Ollama API
+Submits a JSON query to the Ollama API and pretty prints the JSON response
 
 Environment Variables:
 
@@ -36,16 +36,18 @@ usage_args="</path> <json_payload>"
 
 help_usage "$@"
 
-num_args 2 "$@"
+min_args 1 "$@"
+max_args 2 "$@"
 
 OLLAMA_URL="${OLLAMA_URL:-http://localhost:11434}"
 
 path="$1"
-json_payload="$2"
+json_payload="${2:-}"
 
-path="${##/path}"
+path="${path##/}"
 
 curl -sSf \
      -H 'Content-Type: application/json' \
      "$OLLAMA_URL/api/$path" \
-     -d "$json_payload"
+     ${json_payload:+ -d "$json_payload" } |
+jq .
