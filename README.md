@@ -1432,6 +1432,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
 - `ollama_api.sh - queries the [Ollama](https://ollama.com/) API and pretty prints the JSON response
 - `ollama_prompt.sh` - submits a prompt to Ollama API without having to specify model or JSON boilerplate. Can use an environment variable for the model or just infer the first model available
+- `ollama_time_models.sh` - submits the same prompt given against all installed Ollama models in serial using the Ollama API and returns each model's timings in a columnar table to compare their performance, sorted by total time ascending and with breakdowns of input/outputs token totals and tokens per second
 - `make_api.sh` - queries the [Make.com](https://www.make.com) API with authentication
 
 ### Internet Services
