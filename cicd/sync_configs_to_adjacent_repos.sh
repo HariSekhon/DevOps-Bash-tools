@@ -35,17 +35,11 @@ usage_args="[<files_to_sync>]"
 
 help_usage "$@"
 
-num_args 0 "$@"
-
 cd "$srcdir/.."
 
 tmpfile="$(mktemp)"
 
-if [ -n "$*" ]; then
-    echo "$@"
-else
-    sed 's/#.*//; s/:/ /' "$srcdir/../setup/repos.txt"
-fi |
+sed 's/#.*//; s/:/ /' "$srcdir/../setup/repos.txt" |
 grep -vi -e bash-tools \
          -e playlist \
          -e '^[[:space:]]*$' |
