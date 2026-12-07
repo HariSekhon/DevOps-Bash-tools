@@ -66,7 +66,6 @@ num_models="$(
     sed 's/[[:space:]]//g'
 )"
 
-
 timestamp "Testing $num_models models"
 
 {
