@@ -25,11 +25,11 @@ prompt="For these files how many input, thinking and output tokens are there, gi
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Submits given prompt arg and/or file(s) to all installed Ollama models in serial using the Ollama API and
-returns each model's token count in a table to compare how their tokenize and get a good estimate of how much
+Submits given prompt arg and/or file(s) against installed Ollama models in serial using the Ollama API
+and returns each model's token count in a table to compare how their tokenize and get a good estimate of how much
 submitting a given input will cost in output tokens
 
-Caveat: doesn't currently handle thinking tokens
+Caveat: doesn't currently handle thinking tokens as the Ollama API only returns Thinking Characters
 
 Environment Variables:
 
@@ -57,7 +57,7 @@ for arg; do
     fi
 done
 
-models="${OLLAMA_MODELS:-$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')}"
+models="${OLLAMA_AI_MODELS:-$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')}"
 
 num_models="$(
     tr '[:space:]' '\n' <<< "$models" |
@@ -69,7 +69,7 @@ num_models="$(
 timestamp "Testing $num_models models"
 
 {
-    tr ' ' '\t' <<< 'Model Input_Tokens Output_Tokens'
+    tr ' ' '\t' <<< 'Model Input_Tokens Output_Tokens Thinking_Characters'
 
     while read -r model; do
         is_blank "$model" && continue
@@ -80,7 +80,8 @@ timestamp "Testing $num_models models"
         jq -r '[
             .model,
             .prompt_eval_count,
-            .eval_count
+            .eval_count,
+            (.thinking // "" | length)
         ] | @tsv'
     done <<< "$models"
     echo >&2
