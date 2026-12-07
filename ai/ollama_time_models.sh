@@ -26,6 +26,12 @@ Submits the same given prompt and/or files against installed Ollama models in se
 and returns each model's timings in a columnar table to compare their performance, sorted by
 total time ascending and with breakdowns of input/outputs token totals and tokens per second
 
+Environment Variables:
+
+    OLLAMA_AI_MODELS   Uses this space separated list of models instead of all detected models
+                       This is different from the official Ollama env var OLLAMA_MODELS
+                       which is to the models storage path so we cannot use that
+
 Uses adajacent script:
 
     ollama_prompt.sh
@@ -50,9 +56,14 @@ for arg; do
     fi
 done
 
-models="$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')"
+models="${OLLAMA_AI_MODELS:-$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')}"
 
-num_models="$(printf "%s" "$models" | wc -l | sed 's/[[:space:]]//g')"
+num_models="$(
+    tr '[:space:]' '\n' <<< "$models" |
+    sed '/^[[:space:]]*$/d' |
+    wc -l |
+    sed 's/[[:space:]]//g'
+)"
 
 timestamp "Testing $num_models models"
 
