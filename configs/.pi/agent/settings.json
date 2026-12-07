@@ -1,0 +1,8 @@
+{
+  "defaultModel": "qwen4:35b-a3b-nvfp4",
+  "defaultProvider": "ollama",
+  "packages": [
+    "npm:@ollama/pi-web-search"
+  ],
+  "lastChangelogVersion": "1.8.0"
+}
