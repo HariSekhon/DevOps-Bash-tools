@@ -1,6 +1,6 @@
 {
   "autoUpdateEnabled": true,
-  "telemetryOptOut": false,
+  "telemetryOptOut": true,
   "tools": {
     "web_search": {
       "enabled": true
