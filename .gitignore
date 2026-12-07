@@ -125,6 +125,7 @@
 .Codefresh/agent/
 .compiz
 .conda/
+.copilot/
 #.config
 # contains repo_token / COVERALLS_REPO_TOKEN
 .coveralls.yml
