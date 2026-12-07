@@ -87,4 +87,4 @@ timestamp "Testing $num_models models"
     echo >&2
 } |
 column -t -s $'\t' |
-sort -t $'\t' -k3,3n -k2,2n
+sort -k3,3n -k2,2n
