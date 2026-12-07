@@ -23,7 +23,8 @@ codex  # OpenAI terminal AI coding agent
 copilot-cli  # GitHub CoPilot AI coding agent
 #cursor  # AI Coding agent
 docker
-#droid  # AI Coding agent
+deepseek-harness  # AI Coding Agent
+#droid  # AI Coding Agent - requires a Factory.ai login just to use Ollama, urgh
 flux-app
 #insomnia  # Kong Rest API testing client desktop app
 #iterm2
