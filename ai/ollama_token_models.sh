@@ -26,8 +26,8 @@ prompt="For these files how many input, thinking and output tokens are there, gi
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Submits given prompt arg and/or file(s) against installed Ollama models in serial using the Ollama API
-and returns each model's token count in a table to compare how their tokenize and get a good estimate of how much
-submitting a given input will cost in output tokens
+and returns each model's token count in a table, sorted by output tokens and then input tokens ascending,
+to compare how their tokenize and get a good estimate of how much submitting a given input will cost in output tokens
 
 Caveat: doesn't currently include thinking tokens as the Ollama API doesn't return them
 
@@ -86,4 +86,5 @@ timestamp "Testing $num_models models"
     done <<< "$models"
     echo >&2
 } |
-column -t -s $'\t'
+column -t -s $'\t' |
+sort -t $'\t' -k3,3n -k2,2n
