@@ -14,7 +14,7 @@ warrensbox/tap          tgswitch
 
 coder/coder             coder
 
-can1357/tap             omp
+can1357/tap             omp  # Oh-My-Pi AI coding agent
 
 ariga/tap               atlas
 
