@@ -44,6 +44,7 @@ keka
 minikube
 minishift
 multipass  # instant Ubuntu VMs
+ollama-app
 #omnidisksweeper  # GUI disk space analysis
 #only-switch
 openclaw  # AI agent
