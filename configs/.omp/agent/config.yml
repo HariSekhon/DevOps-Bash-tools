@@ -1,0 +1,26 @@
+#
+#  Author: Hari Sekhon
+#  Date: 2026-12-07 13:19:25 +0700 (Mon, 07 Dec 2026)
+#
+#  vim:ts=2:sts=2:sw=2:et
+#
+#  https///github.com/HariSekhon/DevOps-Bash-tools
+#
+#  License: see accompanying Hari Sekhon LICENSE file
+#
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
+#
+#  https://www.linkedin.com/in/HariSekhon
+#
+
+# ============================================================================ #
+#                   O h - M y - P i   A g e n t   C o n f i g
+# ============================================================================ #
+
+---
+setupVersion: 3
+composer:
+  shape: band
+update:
+  auto: false
