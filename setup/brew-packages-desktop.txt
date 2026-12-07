@@ -246,6 +246,7 @@ parquet-tools
 perltidy
 pgcli
 pgformatter
+pi-coding-agent  # AI coding agent
 pigz  # parallel gzip
 pinentry
 pinentry-mac
