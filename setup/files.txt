@@ -53,6 +53,8 @@ configs/.hermes/config.yaml
 configs/.inputrc
 configs/.luacheckrc
 configs/.my.cnf
+configs/.ollama/launch/dsh/ollama.cordis.yml
+configs/.ollama/launch/dsh/settings.yaml
 configs/.omp/agent/config.yml
 configs/.omp/agent/models.yml
 configs/.perlcriticrc
