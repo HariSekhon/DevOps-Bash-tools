@@ -58,12 +58,14 @@ done
 
 models="${OLLAMA_AI_MODELS:-$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')}"
 
+models="$(tr '[:space:]' '\n' <<< "$models")"
+
 num_models="$(
-    tr '[:space:]' '\n' <<< "$models" |
-    sed '/^[[:space:]]*$/d' |
+    sed '/^[[:space:]]*$/d' <<< "$models" |
     wc -l |
     sed 's/[[:space:]]//g'
 )"
+
 
 timestamp "Testing $num_models models"
 
