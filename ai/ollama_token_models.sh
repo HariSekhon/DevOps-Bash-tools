@@ -25,7 +25,7 @@ prompt="For these files how many input, thinking and output tokens are there, gi
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Submits given prompt arg and/or file(s) against installed Ollama models in serial using the Ollama API
+Submits the same given prompt arg and/or file(s) against installed Ollama models in serial using the Ollama API
 and returns each model's token count in a table, sorted by output tokens and then input tokens ascending,
 to compare how their tokenize and get a good estimate of how much submitting a given input will cost in output tokens
 
