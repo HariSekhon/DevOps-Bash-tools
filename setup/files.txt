@@ -34,6 +34,9 @@ configs/.athenacli/athenaclirc
 configs/.aws/shell/awsshellrc
 aws/.aws_customize_environment
 configs/.aider.conf.yml
+configs/.cline/data/settings/cli-notices.json
+configs/.cline/data/settings/global-settings.json
+#configs/.cline/data/settings/providers.json  # cannot commit in case it has API credentials
 configs/.Codefresh/cli-config/config.yaml
 configs/.codex/config.toml
 configs/.codex/ollama-launch.config.toml
