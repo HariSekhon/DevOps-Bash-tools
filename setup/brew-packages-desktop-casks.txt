@@ -21,9 +21,9 @@ claude-code  # Anthropic AI Agent
 codeship/taps/jet
 codex  # OpenAI terminal AI coding agent
 copilot-cli  # GitHub CoPilot AI coding agent
-cursor  # AI Coding agent
+#cursor  # AI Coding agent
 docker
-droid  # AI Coding agent
+#droid  # AI Coding agent
 flux-app
 #insomnia  # Kong Rest API testing client desktop app
 #iterm2
