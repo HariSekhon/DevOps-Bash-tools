@@ -49,6 +49,7 @@ configs/.hermes/config.yaml
 configs/.inputrc
 configs/.luacheckrc
 configs/.my.cnf
+configs/.omp/agent/config.yml
 configs/.perlcriticrc
 configs/.perlcritic_forbidden_modules
 configs/.psqlrc
