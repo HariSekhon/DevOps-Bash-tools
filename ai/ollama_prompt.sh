@@ -65,21 +65,24 @@ if is_blank "$model"; then
     fi
 fi
 
-json_payload="$(jq -c . <<EOF
-{
-    "model": "$model",
-    "messages": [
-        {
-            "role": "user",
-            "content": "$prompt"
-        }
-    ],
-    "stream": false
-}
-EOF
+json_payload="$(jq -cn \
+    --arg model  "$model" \
+    --arg prompt "$prompt" \
+    '{
+        "model": $model,
+        "messages": [
+            {
+                "role": "user",
+                "content": $prompt
+            }
+        ],
+        "stream": false
+    }'
 )"
 
 # 'stream: false' prevents all the intermediate stuff from polluting the output
-"$srcdir/ollama_api.sh" /chat "$json_payload" | jq .
+"$srcdir/ollama_api.sh" /chat "$json_payload" |
+jq_debug_pipe_dump |
+jq .
 
 echo
