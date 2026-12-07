@@ -42,6 +42,7 @@ configs/.config/htop/htoprc
 configs/.config/pycodestyle
 configs/.config/terminalizer/config.yml
 configs/.config/yamllint/config
+configs/.copilot/settings.json
 configs/.gemrc
 configs/.grype.yaml
 #configs/.hammerspoon  # moved to its own repo
