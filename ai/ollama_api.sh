@@ -42,7 +42,7 @@ min_args 1 "$@"
 max_args 2 "$@"
 
 OLLAMA_URL="${OLLAMA_URL:-http://localhost:11434}"
-OLLAMA_API_BASE="${OLLAMA_API_BASE:-$OLLAMA_URL/api}"
+OLLAMA_API_BASE="${OLLAMA_API_BASE:-$OLLAMA_URL}/api"
 
 path="$1"
 json_payload="${2:-}"
