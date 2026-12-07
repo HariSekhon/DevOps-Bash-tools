@@ -33,17 +33,26 @@ Uses adajacent script:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<prompt>"
+usage_args="<prompt_or_files>"
 
 help_usage "$@"
 
 num_args 1 "$@"
 
-prompt="$1"
+prompt=""
+
+for arg; do
+    if [ -f "$arg" ]; then
+        timestamp "Reading file contents into prompt: $arg"
+        prompt+="$(cat "$arg") "
+    else
+        prompt+="$arg "
+    fi
+done
 
 models="$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')"
 
-num_models="$(echo "$models" | wc -l | sed 's/[[:space:]]//g')"
+num_models="$(printf "%s" "$models" | wc -l | sed 's/[[:space:]]//g')"
 
 timestamp "Testing $num_models models"
 
