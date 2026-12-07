@@ -17,7 +17,7 @@ ccmenu
 chatgpt  # OpenAI Desktop
 claude       # Anthropic AI Desktop
 claude-code  # Anthropic AI Agent
-#cline-app  # AIc Cding agent
+#cline-app  # AI Coding agent
 codeship/taps/jet
 codex  # OpenAI terminal AI coding agent
 copilot-cli  # GitHub CoPilot AI coding agent
