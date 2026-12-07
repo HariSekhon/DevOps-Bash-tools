@@ -29,7 +29,7 @@ Submits given prompt arg and/or file(s) against installed Ollama models in seria
 and returns each model's token count in a table to compare how their tokenize and get a good estimate of how much
 submitting a given input will cost in output tokens
 
-Caveat: doesn't currently handle thinking tokens as the Ollama API only returns Thinking Characters
+Caveat: doesn't currently include thinking tokens as the Ollama API doesn't return them
 
 Environment Variables:
 
@@ -80,8 +80,7 @@ timestamp "Testing $num_models models"
         jq -r '[
             .model,
             .prompt_eval_count,
-            .eval_count,
-            (.thinking // "" | length)
+            .eval_count
         ] | @tsv'
     done <<< "$models"
     echo >&2
