@@ -50,6 +50,7 @@ configs/.inputrc
 configs/.luacheckrc
 configs/.my.cnf
 configs/.omp/agent/config.yml
+configs/.omp/agent/models.yml
 configs/.perlcriticrc
 configs/.perlcritic_forbidden_modules
 configs/.psqlrc
