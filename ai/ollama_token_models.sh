@@ -69,7 +69,7 @@ num_models="$(
 timestamp "Testing $num_models models"
 
 {
-    tr ' ' '\t' <<< 'Model Input_Tokens Output_Tokens Thinking_Characters'
+    tr ' ' '\t' <<< 'Model Input_Tokens Output_Tokens'
 
     while read -r model; do
         is_blank "$model" && continue
