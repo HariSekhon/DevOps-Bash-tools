@@ -56,15 +56,15 @@ timestamp "Testing $num_models models"
         timestamp "Testing model: $model"
 
         "$srcdir/ollama_prompt.sh" "$model" "$prompt" |
-            jq -r '[
-                .model,
-                .prompt_eval_count,
-                .eval_count,
-                (.prompt_eval_count / .prompt_eval_duration * 1000000000),
-                (.eval_count / .eval_duration * 1000000000),
-                (.total_duration / 1000000000),
-                (.load_duration / 1000000000)
-            ] | @tsv'
+        jq -r '[
+            .model,
+            .prompt_eval_count,
+            .eval_count,
+            (.prompt_eval_count / .prompt_eval_duration * 1000000000),
+            (.eval_count / .eval_duration * 1000000000),
+            (.total_duration / 1000000000),
+            (.load_duration / 1000000000)
+        ] | @tsv'
     done <<< "$models"
     echo >&2
 } |
