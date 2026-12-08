@@ -58,7 +58,7 @@ else
     echo >&2
 fi
 
-screen -X writebuf "$tmpfile"
+screen -X writebuf "$tmpfile" "$@"
 
 cat "$tmpfile" |
 "$srcdir/anonymize.sh"
