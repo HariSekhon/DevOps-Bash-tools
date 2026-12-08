@@ -20,6 +20,9 @@
 # quickly open new screen terminal in the same $PWD
 alias scbash="screen bash"
 
+# for fast capture of a new debug screen terminal to clipboard to copy back to AI
+alias ssc="screen_terminal_to_clipboard.sh"
+
 sc(){
     checkprog screen || return 1
     isscreen && { echo "I am already in a screen, aborting"; return 1; }
