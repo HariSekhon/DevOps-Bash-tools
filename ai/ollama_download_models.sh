@@ -90,7 +90,7 @@ if [ $# -gt 0 ]; then
         models["$model"]="$model"
     done
     download_models
-    eexit 0
+    exit 0
 fi
 
 markdown_tmp="$(mktemp)"
