@@ -21,7 +21,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/utils.sh"
 
-# My preferred integration order, based off registry/display order
+# AI Agents in my priority order
 #
 # See HariSekhon/Knowledge-Base pages on AI and Ollama for reasons
 #
