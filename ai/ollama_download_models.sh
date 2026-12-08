@@ -61,103 +61,109 @@ bash4_required
 
 declare -A models
 
+download_models(){
+    if [[ ${#models[@]} -eq 0 ]]; then
+        die "ERROR: No models extracted"
+    fi
+
+    timestamp "Total Models selected: ${#models[@]}"
+    timestamp "Models to be installed:
+    "
+
+    tr '[:space:]' '\n' <<< "${models[@]}" |
+    sed '/^[[:space:]]*$/d'
+
+    echo
+
+    for model in "${models[@]}"; do
+        timestamp "Pulling model: $model"
+        echo ollama pull "$model"
+        echo
+    done
+
+    timestamp "All AI Model Downloads Completed"
+}
+
 if [ $# -gt 0 ]; then
     # build an associative array the same as the markdown load for compatibility
     for model; do
         models["$model"]="$model"
     done
+    download_models
+    eexit 0
+fi
+
+markdown_tmp="$(mktemp)"
+if [ -f "$local_page" ]; then
+    timestamp "Using local markdown page: $local_page"
+    cp "$local_page" "$markdown_tmp"
 else
-    markdown_tmp="$(mktemp)"
-    if [ -f "$local_page" ]; then
-        timestamp "Using local markdown page: $local_page"
-        cp "$local_page" "$markdown_tmp"
-    else
-        timestamp "Fetching latest list of top free models published at: $kb_page"
-        raw_url="$("$srcdir/../github/github_url_to_raw.sh" "$kb_page")"
-        timestamp "Using raw page: $raw_url"
-        curl -fsSL "$raw_url" -o "$markdown_tmp"
-    fi
-
-    models_default_tmp="$(mktemp)"
-    models_mlx_tmp="$(mktemp)"
-    trap_cmd "rm -f '$markdown_tmp' '$models_default_tmp' '$models_mlx_tmp'"
-
-    timestamp "Parsing Markdown Notes for Models"
-    "$srcdir/../markdown/markdown_extract_block.sh" 9 shell "$markdown_tmp" |
-    "$srcdir/../bin/decomment.sh" |
-    #tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_default_tmp" || :
-    tee "$models_default_tmp" ||
-    die "Parse Failure on Models"
-
-    if ! [ -s "$models_default_tmp" ]; then
-        die "ERROR: Failed to extract default model definition block from markdown"
-    fi
-
-    timestamp "Parsing Markdown Notes for MLX Models"
-    "$srcdir/../markdown/markdown_extract_block.sh" 10 shell "$markdown_tmp" |
-    "$srcdir/../bin/decomment.sh" |
-    #tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_mlx_tmp" || :
-    tee "$models_mlx_tmp" ||
-    die "Parse Failure on Models MLX"
-
-    if ! [ -s "$models_mlx_tmp" ]; then
-        die "ERROR: Failed to extract MLX model definition block from markdown"
-    fi
-
-    upsert_model(){
-        line="$1"
-        env_var="${line%%=*}"
-        value="${line#*=}"
-        value="${value##\"}"
-        value="${value%%\"}"
-        value="${value##\'}"
-        value="${value%%\'}"
-        if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
-            die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
-        fi
-        if ! [[ "$value" =~ ^[[:alnum:][:space:]:.-]+$ ]]; then
-            die "Invalid Model Value '$value' Detected in line: $line"
-        fi
-        models["$env_var"]="$value"
-    }
-
-    while read -r line; do
-        if [[ "$line" =~ _MODELS=\"[[:space:]]*$ ]]; then
-            while read -r line2; do
-                if [[ "$line2" =~ ^[[:space:]]*\"[[:space:]]*$ ]]; then
-                    break
-                fi
-                line+="$line2 "
-            done
-        fi
-        upsert_model "$line"
-    done < "$models_default_tmp"
-
-    if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
-        timestamp "Apple Silicon detected - applying MLX overrides"
-        while read -r model; do
-            upsert_model "$model"
-        done < <(grep "_MODEL_MLX$" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/MODEL=/' || :)
-    fi
+    timestamp "Fetching latest list of top free models published at: $kb_page"
+    raw_url="$("$srcdir/../github/github_url_to_raw.sh" "$kb_page")"
+    timestamp "Using raw page: $raw_url"
+    curl -fsSL "$raw_url" -o "$markdown_tmp"
 fi
 
-if [[ ${#models[@]} -eq 0 ]]; then
-    die "ERROR: No models extracted"
+models_default_tmp="$(mktemp)"
+models_mlx_tmp="$(mktemp)"
+trap_cmd "rm -f '$markdown_tmp' '$models_default_tmp' '$models_mlx_tmp'"
+
+timestamp "Parsing Markdown Notes for Models"
+"$srcdir/../markdown/markdown_extract_block.sh" 9 shell "$markdown_tmp" |
+"$srcdir/../bin/decomment.sh" |
+#tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_default_tmp" || :
+tee "$models_default_tmp" ||
+die "Parse Failure on Models"
+
+if ! [ -s "$models_default_tmp" ]; then
+    die "ERROR: Failed to extract default model definition block from markdown"
 fi
 
-timestamp "Total Models selected: ${#models[@]}"
-timestamp "Models to be installed:
-"
+timestamp "Parsing Markdown Notes for MLX Models"
+"$srcdir/../markdown/markdown_extract_block.sh" 10 shell "$markdown_tmp" |
+"$srcdir/../bin/decomment.sh" |
+#tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_mlx_tmp" || :
+tee "$models_mlx_tmp" ||
+die "Parse Failure on Models MLX"
 
-tr '[:space:]' '\n' <<< "${models[@]}" |
-sed '/^[[:space:]]*$/d'
+if ! [ -s "$models_mlx_tmp" ]; then
+    die "ERROR: Failed to extract MLX model definition block from markdown"
+fi
 
-echo
+upsert_model(){
+    line="$1"
+    env_var="${line%%=*}"
+    value="${line#*=}"
+    value="${value##\"}"
+    value="${value%%\"}"
+    value="${value##\'}"
+    value="${value%%\'}"
+    if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
+        die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
+    fi
+    if ! [[ "$value" =~ ^[[:alnum:][:space:]:.-]+$ ]]; then
+        die "Invalid Model Value '$value' Detected in line: $line"
+    fi
+    models["$env_var"]="$value"
+}
 
-for model in "${models[@]}"; do
-    timestamp "Pulling model: $model"
-    echo ollama pull "$model"
-    echo
-done
+while read -r line; do
+    if [[ "$line" =~ _MODELS=\"[[:space:]]*$ ]]; then
+        while read -r line2; do
+            if [[ "$line2" =~ ^[[:space:]]*\"[[:space:]]*$ ]]; then
+                break
+            fi
+            line+="$line2 "
+        done
+    fi
+    upsert_model "$line"
+done < "$models_default_tmp"
 
-timestamp "All AI Model Downloads Completed"
+if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
+    timestamp "Apple Silicon detected - applying MLX overrides"
+    while read -r model; do
+        upsert_model "$model"
+    done < <(grep "_MODEL_MLX$" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/MODEL=/' || :)
+fi
+
+download_models
