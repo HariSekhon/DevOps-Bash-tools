@@ -39,7 +39,7 @@ to avoid exposing credentials when pasting somewhere
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args=""
+usage_args="[<screen_options>]"
 
 help_usage "$@"
 
