@@ -74,6 +74,7 @@ url_regex='https?://[[:alnum:]@%\._\+~#?&/=-]+'  # TODO: improve
 
 wrong_port=1111
 
+# specify this in any script that uses declare -A for associative arrays
 bash4_required(){
     if (( BASH_VERSINFO[0] < 4 )); then
         die "bash >= 4 required"
