@@ -24,10 +24,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Copies a GitHub file URL's contents to the system clipboard,
+Copies a GitHub URL file's contents to the system clipboard,
 converting the URL to a raw GitHub content URL where necessary
 
-If a local file is passed then extracts the first GitHub file URL from its contents
+If a local filename is passed then extracts the first GitHub file URL from its contents
 
 Designed to quickly and easily copy link content into HariSekhon/Knowledge-Base repo
 eg. for HariSekhon/SQL-scripts references to be easily copyable code blocks without having to follow links
