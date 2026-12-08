@@ -68,13 +68,4 @@ fi
 screen -X hardcopy -h "$tmpfile" "$@"
 
 cat "$tmpfile" |
-if type -P anonymize.pl &>/dev/null; then
-    anonymize.pl --all
-else
-    cat
-fi |
-if type -P anonymize.py &>/dev/null; then
-    anonymize.py --all
-else
-    cat
-fi |
+"$srcdir/anonymize.sh"
