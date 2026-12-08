@@ -65,6 +65,6 @@ if [ "$clipboard" = 1 ]; then
 else
     cat
 fi
-if is_interactive; then
+if has_terminal; then
     echo >&2
 fi
