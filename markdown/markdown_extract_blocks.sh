@@ -48,10 +48,21 @@ help_usage "$@"
 
 max_args 2 "$@"
 
+if [ $# -eq 2 ]; then
+    block_type="$1"
+    markdown="$2"
+elif [ $# -eq 1 ]; then
+    block_type=""
+    markdown="$1"
+else
+    usage "Wrong number of args given"
+fi
+
+
 # assume I never write any markdown page with more than 1000 blocks
 # basic sanity check on the code and my documentation writing abilities :-)
 for ((i=1; i<1000; i++)); do
-    output="$("$srcdir/markdown_extract_block.sh" "$i" "$@")"
+    output="$("$srcdir/markdown_extract_block.sh" "$i" "$block_type" "$markdown")"
     # assumes I never write an empty documentation block
     if is_blank "$output"; then
         break
