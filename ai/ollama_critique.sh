@@ -25,7 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Launches a local AI Agent to critique gives files, which can be supplied as args or stdin
 
-Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass it untrusted filenames that may trigger the AI to do something catastrophic like deleing your files
+Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass it untrusted
+filenames that may trigger the AI to do something catastrophic like deleing your files
 
 Uses Ollama and the following environment variables:
 
