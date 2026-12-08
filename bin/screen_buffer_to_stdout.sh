@@ -56,4 +56,5 @@ fi
 
 screen -X writebuf "$tmpfile"
 
-cat "$tmpfile"
+cat "$tmpfile" |
+"$srcdir/anonymize.sh"
