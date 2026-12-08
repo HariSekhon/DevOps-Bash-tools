@@ -28,14 +28,20 @@ Launches a local AI Agent to critique given files, which can be supplied as args
 Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass it untrusted
 filenames that may trigger the AI to do something catastrophic like deleing your files
 
-Uses Ollama and the following environment variables:
+Uses adjacent script:
+
+    ollama_launch.sh
+
+which uses Ollama and the following environment variables:
 
     AI_AGENT - should be set to one of the Ollama supported AI agents
-    AI_MODEL
+    AI_MODEL - inherited by
     AI_MODEL_NAME
     AI_MODEL_VERSION
 
 See the HariSekhon/Knowledge-Base page on Ollama:
+
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
 
 "
 
