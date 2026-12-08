@@ -68,7 +68,7 @@ download_models(){
     models_ordered="$(
         tr '[:space:]' '\n' <<< "${models[@]}" |
         sed '/^[[:space:]]*$/d' |
-        sort -f
+        sort -fu
     )"
 
     timestamp "Total Models selected: ${#models[@]}"
