@@ -44,7 +44,7 @@ usage_args="<block_number> [<block_type>] [<file_or_url>]"
 
 help_usage "$@"
 
-min_args 2 "$@"
+min_args 1 "$@"
 max_args 3 "$@"
 
 block_number="$1"
