@@ -43,6 +43,7 @@ See the HariSekhon/Knowledge-Base page on Ollama:
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
 
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
 "
 
 # used by usage() in lib/utils.sh
