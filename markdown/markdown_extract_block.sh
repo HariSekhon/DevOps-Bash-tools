@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: 1 shell ../../knowledge/ai.md
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 17:10:27 +0700 (Tue, 08 Dec 2026)
@@ -49,6 +50,10 @@ block_type="$2"
 
 if ! is_int "$block_number"; then
     usage "invalid first arg passed to ${0##*/}, wanted integer, got: $block_number"
+fi
+
+if ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
+    usage "Invalid block type specified"
 fi
 
 if [ $# -eq 3 ]; then
