@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: kb_oneliner.sh
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 20:33:02 +0700 (Tue, 08 Dec 2026)
