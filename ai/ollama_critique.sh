@@ -66,6 +66,8 @@ fi
 
 export AI_AGENT="${AI_AGENT:-opencode}"
 
+# Currently doing this in ollama_launch.sh
+#
 #if is_blank "${AI_MODEL:-}"; then
 #    timestamp "No AI model specified, will pick first available model"
 #    AI_MODEL="$("$srcdir/ollama_ai_models_installed_with_tooling.sh" | head -n 1)"
