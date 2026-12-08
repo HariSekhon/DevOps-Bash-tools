@@ -113,7 +113,7 @@ upsert_model(){
     value="${value%%\"}"
     value="${value##\'}"
     value="${value%%\'}"
-    if ! [[ "$env_var" =~ ^[[:alnum:]]+_MODELS?$ ]]; then
+    if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
         die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
     fi
     if ! [[ "$value" =~ ^[[:alnum:][:space:]:.-]+$ ]]; then
