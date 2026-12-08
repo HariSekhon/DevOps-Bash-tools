@@ -26,7 +26,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Submits a prompt to Ollama API without having to specify model or JSON boilerplate
 
-Returns the full JSON result for programmatic parsing
+Returns the full JSON result for programmatic parsing of both the content result and the metadata of tokens and timings
 
 Environment Variables:
 
