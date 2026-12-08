@@ -243,6 +243,7 @@ whichall(){
     while read -r bin; do
         echo -n "$bin: "
         "$bin" "$@"
+        echo
     done
 }
 
