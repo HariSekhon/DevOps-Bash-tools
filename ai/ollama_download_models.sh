@@ -57,9 +57,7 @@ check_bin curl
 check_bin awk
 check_bin ollama
 
-if (( BASH_VERSINFO[0] < 4 )); then
-    die "bash >= 4 required"
-fi
+bash4_required
 
 declare -A models
 
