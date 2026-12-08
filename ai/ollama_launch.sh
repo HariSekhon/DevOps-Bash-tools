@@ -63,6 +63,14 @@ max_args 3 "$@"
 
 agent="${AI_AGENT:-}"
 model="${AI_MODEL:-}"
+if is_blank "$model"; then
+    if ! is_blank "${AI_MODEL_NAME:-}"; then
+        model="$AI_MODEL_NAME"
+        if ! is_blank "${AI_MODEL_VERSION:-}"; then
+            model+=":$AI_MODEL_VERSION"
+        fi
+    fi
+fi
 
 if [ $# -eq 3 ]; then
     # not testing if the agent or models are installed,
@@ -84,10 +92,11 @@ if is_blank "$agent"; then
     timestamp "No AI agent specified, will pick first available agent"
     agent="$(
         "$srcdir/ollama_ai_agents_installed.sh" |
-        grep -e 'claude' \
-             -e 'codex' \
-             -e 'opencode' |
-        head -n1 || :
+        #grep \
+        #     -e 'claude' \
+        #     -e 'codex' \
+        #     -e 'opencode' |
+        head -n 1 || :
     )"
     if is_blank "$agent"; then
         die "No installed AI agents detected! Is your Ollama setup incomplete?"
