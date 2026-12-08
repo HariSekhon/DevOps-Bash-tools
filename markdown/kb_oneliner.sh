@@ -46,21 +46,24 @@ num_args 1 "$@"
 
 script="$1"
 
-if ! [ -x "$script" ]; then
-    die "Not executable: '$script'"
+if ! [ -x "$script" ] && ! type -P "$script"; then
+    die "Not executable: $script"
 fi
 
-# script name
-echo -n "\`${script##*/}\` - "
+# capture the prefix of the script name in a code block with a - separate too for streaming into clipboard at the end
+{
 
-# description extracted from --help
-"$script" --help 2>&1 |
-# Perl -0777 is a common idiom trick which sets the byte input separator to a unicode codepoint above the ASCII byte range while unix stdin is a byte stream so it'll never match this unicode char, causing Perl to slurp the entire stdin into one big string to detect double spacelines and delete everything after that for more concise one line descriptions
-perl -0777 -pe 's/\n\n\n.*//s' |
-"$srcdir/../bin/oneline.sh" |
-sed 's/^[[:upper:]]/\L&/' |
+    # script name
+    echo -n "\`${script##*/}\` - "
+
+    # description extracted from --help and exit code ignored because --help usually returns non-zero exit codes and we don't want this pipe to not each the final echo
+    { "$script" --help 2>&1 || : ; } |
+    # Perl -0777 is a common idiom trick to slurp the entire stdin as one string, so I can discard all lines after 2 blank lines
+    # It works by setting the byte input separator to a unicode codepoint above the ASCII byte range while unix stdin is a byte stream
+    # so it'll never match this unicode char
+    perl -0777 -pe 's/\n\n\n.*//s' |
+    "$srcdir/../bin/oneline.sh" |
+    sed 's/^[[:upper:]]/\L&/'
+} |
 tee >("$srcdir/../bin/copy_to_clipboard.sh")
-
-if has_terminal; then
-    echo >&2
-fi
+echo
