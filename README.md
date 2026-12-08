@@ -1437,6 +1437,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
 - `ollama_ai_agents_installed.sh` - lists all installed AI Agents supported by Ollama. Returns the names that can be used by the Ollama launch command. Written to make it easy to pick an available one if the user doesn't specify which agent to use in adjacent scripts
+- `ollama_ai_models_installed_with_tooling.sh` - lists all AI Models available in Ollama that have tooling support. Returns the names that can be used by Ollama, one per line. Written to make it easy to pick an available one if the user doesn't specify which model to use in adjacent scripts
 - `ollama_api.sh - queries the [Ollama](https://ollama.com/) API and pretty prints the JSON response
 - `ollama_prompt.sh` - submits a prompt to Ollama API without having to specify model or JSON boilerplate. Can use an environment variable for the model or just infer the first model available. Returns the full JSON result for programmatic parsing of both content and metadata of tokens and timings
 - `ollama_time_models.sh` - submits the same given prompt args and/or files against installed Ollama models in serial using the Ollama API and returns each model's timings in a columnar table to compare their performance, sorted by total time ascending and with breakdowns of input/outputs token totals and tokens per second
