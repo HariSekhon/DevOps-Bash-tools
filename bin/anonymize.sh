@@ -59,14 +59,17 @@ if [ "$anonymize_perl_found" != 1 ] &&
 fi
 
 if [ "$anonymize_perl_found" = 1 ]; then
-    anonymize_perl_found=1
     anonymize.pl --all
 else
     cat
 fi |
 if [ "$anonymize_python_found" = 1 ]; then
-    anonymize_python_found=1
-    anonymize.py --all
+    # required pip modules are usually available in the local repo's virtualenv so source it first for dependencies
+    sh -c '
+        cd "$(dirname "$(which anonymize.py)")" &&
+        . ./.envrc-python >/dev/null
+        ./anonymize.py --all
+    '
 else
     cat
 fi
