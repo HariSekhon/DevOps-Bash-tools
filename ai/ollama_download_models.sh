@@ -34,13 +34,12 @@ Automatically switches to the MLX optimized models if running on Apple Silicon h
 
 Can override which models to download by supplying your own list of models as arguments
 
-See:
+
+See Also:
 
     https://github.com/HariSekhon/Knowledge-Base
 
     $kb_page
-
-See Also:
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
 "
