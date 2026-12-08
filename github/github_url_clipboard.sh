@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: https://github.com/HariSekhon/Knowledge-Base/blob/main/documentation.md
 #
 #  Author: Hari Sekhon
 #  Date: 2024-10-25 02:27:53 +0200 (Fri, 25 Oct 2024)
@@ -45,22 +46,13 @@ max_args 1 "$@"
 
 url="$("$srcdir/../bin/urlextract.sh" "$@" | head -n1)"
 
-if ! [[ "$url" =~ ^https://(github\.com|raw.githubusercontent.com)/ ]]; then
-    usage "Non-GitHub URL passed as first argument, must start with https://github.com or https://raw.githubusercontent.com/"
-fi
+timestamp "Converting URL: $url"
 
-if [[ "$url" =~ github\.com ]]; then
-    url_orig="$url"
-    url="${url//github.com/raw.githubusercontent.com}"
-    # need more advanced replace
-    # shellcheck disable=SC2001
-    #url="$(sed 's|/blob/[^/]*/||' <<< "$url")"
-    url="${url//\/blob\//\/}"
-    log "Converted '$url_orig'
-                            to '$url'"
-fi
+raw_url="$("$srcdir/github_url_to_raw_url.sh" "$url")"
 
-curl -sSf "$url" |
+timestamp "Pulling Raw URL: $raw_url"
+
+curl -sSf "$raw_url" |
 "$srcdir/../bin/copy_to_clipboard.sh"
 
 bytes="$("$srcdir/../bin/paste_from_clipboard.sh" | wc -c | sed 's/[[:space:]]//g')"
