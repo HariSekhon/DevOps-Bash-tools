@@ -54,14 +54,14 @@ usage_args="[<screen_options>]"
 help_usage "$@"
 
 # indicate to screen_terminal_to_stdout.sh not to remove the term
-export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
+#export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
 
 tmpfile="$(mktemp)"
 
 if is_blank "${SCREEN_TERMINAL_NO_DELETE_TEMPFILE:-}"; then
     trap_cmd "rm -f '$tmpfile'"
 else
-    timestamp "Dumping GNU Screen terminal contents to tempfile: $tmpfile"
+    warn "dumping GNU Screen terminal contents to persisting tempfile: $tmpfile"
     echo >&2
 fi
 
