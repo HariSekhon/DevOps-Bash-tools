@@ -66,23 +66,26 @@ download_models(){
         die "ERROR: No models extracted"
     fi
 
+    models_ordered="$(
+        tr '[:space:]' '\n' <<< "${models[@]}" |
+        sed '/^[[:space:]]*$/d' |
+        sort -f
+    )"
+
     timestamp "Total Models selected: ${#models[@]}"
     timestamp "Models to be installed:
     "
-
-    tr '[:space:]' '\n' <<< "${models[@]}" |
-    sed '/^[[:space:]]*$/d'
-
+    echo "$models_ordered"
     echo
 
     # want splitting because we take multi-model environment variables
     # and models never have spaces in the names
     # shellcheck disable=SC2068
-    for model in ${models[@]}; do
+    while read -r model; do
         timestamp "Pulling model: $model"
         echo ollama pull "$model"
         echo
-    done
+    done <<< "$models_ordered"
 
     timestamp "All AI Model Downloads Completed"
 }
