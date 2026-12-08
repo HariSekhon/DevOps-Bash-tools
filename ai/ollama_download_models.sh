@@ -161,6 +161,7 @@ done < "$models_default_tmp"
 
 if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
     timestamp "Apple Silicon detected - applying MLX overrides"
+    echo >&2
     while read -r model; do
         upsert_model "$model"
     done < <(grep "_MODEL_MLX$" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/MODEL=/' || :)
