@@ -30,18 +30,18 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 #   https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
 #
 agent_order=(
-    codex
-    opencode
-    chatgpt
     openclaw
+    chatgpt
+    opencode
+    codex
+    copilot
+    claude
     dsh
     hermes  # has successive startup problems documented on the hermes.md page in Knowledge-Base so demoted it
     qwen
-    copilot
     omp
     cline
     droid
-    claude
     #kimi  # doesn't have native Ollama integration as of Dec 2026
     muse
     pi
