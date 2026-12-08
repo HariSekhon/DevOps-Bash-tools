@@ -82,7 +82,7 @@ download_models(){
     # shellcheck disable=SC2068
     while read -r model; do
         timestamp "Pulling model: $model"
-        echo ollama pull "$model"
+        ollama pull "$model"
         echo
     done <<< "$models_ordered"
 
@@ -105,7 +105,7 @@ if [ -f "$local_page" ]; then
     cp "$local_page" "$markdown_tmp"
 else
     timestamp "Fetching latest list of top free models published at: $kb_page"
-    raw_url="$("$srcdir/../github/github_url_to_raw.sh" "$kb_page")"
+    raw_url="$("$srcdir/../github/github_url_to_raw_url.sh" "$kb_page")"
     timestamp "Using raw page: $raw_url"
     curl -fsSL "$raw_url" -o "$markdown_tmp"
 fi
