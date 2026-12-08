@@ -32,10 +32,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 agent_order=(
     codex
     opencode
-    hermes
     chatgpt
     openclaw
     dsh
+    hermes  # has successive startup problems documented on the hermes.md page in Knowledge-Base so demoted it
     qwen
     copilot
     omp
