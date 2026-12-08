@@ -63,6 +63,7 @@ else
     fi
     timestamp "Reading file list from stdin"
     while read -r filename || [ -n "$filename" ]; do
+        filename="${filename%$'\r'}"
         if ! [ -f "$filename" ]; then
             die "File not found: $filename"
         fi
@@ -74,7 +75,7 @@ if [ "${#files[@]}" -eq 0 ]; then
     usage "No files given (as args or on stdin)"
 fi
 
-export AI_AGENT="${AI_AGENT:-opencode}"
+#export AI_AGENT="${AI_AGENT:-opencode}"
 
 # Currently doing this in ollama_launch.sh
 #
