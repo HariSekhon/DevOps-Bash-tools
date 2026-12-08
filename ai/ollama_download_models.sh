@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+#  vim:ts=4:sts=4:sw=4:et
+#
+#  Author: Hari Sekhon
+#  Date: 2026-12-08 16:36:55 +0700 (Tue, 08 Dec 2026)
+#
+#  https///github.com/HariSekhon/DevOps-Bash-tools
+#
+#  License: see accompanying Hari Sekhon LICENSE file
+#
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
+#
+#  https://www.linkedin.com/in/HariSekhon
+#
+
+set -euo pipefail
+[ -n "${DEBUG:-}" ] && set -x
+srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# shellcheck disable=SC1090,SC1091
+. "$srcdir/lib/github.sh"
+
+kb_page="https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md"
+local_page="$srcdir/../../knowledge/ollama.md"
+
+# shellcheck disable=SC2034,SC2154
+usage_description="
+Downloads the best free models in Ollama
+
+By default uses the list in my HariSekhon/Knowledge-Base Ollama documentation page
+
+Automatically switches to the MLX optimized models if running on Apple Silicon hardware
+
+Can override which models to download by supplying arg list of models
+
+See:
+
+    https://github.com/HariSekhon/Knowledge-Base
+
+    $kb_page
+
+See Also:
+
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
+"
+
+# used by usage() in lib/utils.sh
+# shellcheck disable=SC2034
+usage_args="<models>"
+
+help_usage "$@"
+
+#min_args 1 "$@"
+
+check_bin curl
+check_bin awk
+check_bin ollama
+
+if [ $# -gt 0 ]; then
+    models="$*"
+else
+    markdown_tmp="$(mktemp)"
+    if [ -f "$local_page" ]; then
+        timestamp "Using local markdown page: $local_page"
+        cp "$local_page" "$markdown_tmp"
+    else
+        timestamp "Fetching latest list of top free models published at: $kb_page"
+        raw_url="$("$srcdir/../github/github_url_to_raw.sh" "$kb_page")"
+        timestamp "Using raw page: $raw_url"
+        curl -fsSL "$raw_url" -o "$markdown_tmp"
+    fi
+fi
+
+models_default_tmp="$(mktemp)"
+
+models_mlx_tmp="$(mktemp)"
+
+timestamp "Parsing Markdown Notes for Models"
+"$srcdir/../markdown/markdown_extract_block.sh" 9 shell "$markdown_tmp" |
+"$srcdir/../bin/decomment.sh" |
+#tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_default_tmp" || :
+tee "$models_default_tmp"
+
+if ! [ -s "$models_default_tmp" ]; then
+    die "ERROR: Failed to extract default model definition block from markdown"
+fi
+
+timestamp "Parsing Markdown Notes for MLX Models"
+"$srcdir/../markdown/markdown_extract_block.sh" 10 shell "$markdown_tmp" |
+"$srcdir/../bin/decomment.sh" |
+#tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_mlx_tmp" || :
+tee "$models_mlx_tmp"
+
+if ! [ -s "$models_mlx_tmp" ]; then
+    die "ERROR: Failed to extract MLX model definition block from markdown"
+fi
+
+declare -A models
+
+upsert_model(){
+    line="$1"
+    env_var="${line%%=*}"
+    value="${line#*=}"
+    value="${value##\"}"
+    value="${value%%\"}"
+    value="${value##\'}"
+    value="${value%%\'}"
+    if ! [[ "$env_var" =~ ^[[:alnum:]]+_MODELS?$ ]]; then
+        die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
+    fi
+    if ! [[ "$value" =~ ^[[:alnum:][:space:]:.-]+$ ]]; then
+        die "Invalid Model Value '$value' Detected in line: $line"
+    fi
+    models["$env_var"]="$value"
+}
+
+while read -r line; do
+    if [[ "$line" =~ _MODELS=\"[[:space:]]*$ ]]; then
+        while read -r line2; do
+            if [[ "$line2" =~ ^[[:space:]]*\"[[:space:]]*$ ]]; then
+                break
+            fi
+            line+="$line2 "
+        done
+    fi
+    upsert_model "$line"
+done < "$models_default_tmp"
+
+if sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
+    timestamp "Apple Silicon detected - applying MLX overrides"
+    while read -r model; do
+        upsert_model "$model"
+    done < <(grep "_MODEL_MLX$" "$models_default_tmp" | sed 's/_MODEL_MLX=/MODEL=/' || :)
+fi
+
+if [[ ${#models[@]} -eq 0 ]]; then
+    die "ERROR: No models extracted"
+fi
+
+timestamp "Total Models selected: ${#models[@]}"
+timestamp "Models to be installed:
+"
+
+tr '[:space:]' '\n' <<< "${models[@]}"
+
+echo
+
+printf '%s\n' "${models[@]}"
+
+for model in "${models[@]}"; do
+    timestamp "Pulling model: $model"
+    echo ollama pull "$model"
+    echo
+done
+
+timestamp "All AI Model Downloads Completed"
