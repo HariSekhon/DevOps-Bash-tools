@@ -26,12 +26,16 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Converts a given GitHub URL to the raw content URL for other scripts to pull the raw code or markdown
 
-Uses adjacent script ../bin/urlextract.sh to ensure we are getting a proper URL
+If a file is passed then extracts the first GitHub URL from its contents
+
+Uses adjacent script:
+
+    ../bin/urlextract.sh
 "
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<github_url> [<branch>]"
+usage_args="<github_url_or_filename> [<branch>]"
 
 help_usage "$@"
 
