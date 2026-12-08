@@ -34,6 +34,10 @@ the latest information from my HariSekhon/Knowledge-Base repo:
 You could also piece together a script by extracting all the code blocks without the surrounding markdown
 
 I can't believe I didn't think to write such a cool program earlier
+
+Uses adjacent script:
+
+    markdown_extract_block.sh
 "
 
 # used by usage() in lib/utils.sh
