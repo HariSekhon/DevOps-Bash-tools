@@ -18,6 +18,4 @@
 #                 A r t i f i c i a l   I n t e l l i g e n c e
 # ============================================================================ #
 
-export OLLAMA_API_BASE="http://localhost:11434"
-
 alias aic="ai_critique.sh"
