@@ -89,6 +89,7 @@ if [ $# -gt 0 ]; then
     for model; do
         models["$model"]="$model"
     done
+    # run the download and quit, thereby avoiding the complexity in the rest of the script
     download_models
     exit 0
 fi
