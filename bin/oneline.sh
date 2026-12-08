@@ -65,3 +65,4 @@ if [ "$clipboard" = 1 ]; then
 else
     cat
 fi
+echo >&2
