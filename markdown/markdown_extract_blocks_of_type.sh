@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
-#  args:
+#  args: shell ../../knowledge/ai.md
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 17:29:12 +0700 (Tue, 08 Dec 2026)
@@ -50,6 +50,10 @@ min_args 1 "$@"
 max_args 2 "$@"
 
 block_type="$1"
+
+if ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
+    usage "Invalid block type specified"
+fi
 
 # assume I never write any markdown page with more than 1000 blocks
 # basic sanity check on the code and my documentation writing abilities :-)
