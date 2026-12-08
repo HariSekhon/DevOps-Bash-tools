@@ -32,7 +32,7 @@ By default uses the list in my HariSekhon/Knowledge-Base Ollama documentation pa
 
 Automatically switches to the MLX optimized models if running on Apple Silicon hardware
 
-Can override which models to download by supplying arg list of models
+Can override which models to download by supplying your own list of models as arguments
 
 See:
 
