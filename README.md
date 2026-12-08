@@ -1183,6 +1183,7 @@ See also [Knowledge Base notes for Git](https://github.com/HariSekhon/Knowledge-
 Maintain your Git `README.md` and similar Markdown documentation well.
 
 - `markdown/*`:
+  - `markdown_extract_block.sh` - extracts the given markdown block number of given type from a markdown file, URL or stdin
   - `markdown_extract_blocks_of_type.sh` - extracts all the blocks of a given type from a given markdown page, URL or stdin. Useful to find the indexes of a given reference block to use in scripts that pull the latest information from my [HariSekhon/Knowledge-Base](https://github.com/HariSekhon/Knowledge-Base) repo, or piece together a script by extracting all the code blocks without the surrounding markdown
   - `markdown_generate_index.sh` - generates a markdown index list from the headings in a given markdown file such as `README.md`
   - `markdown_replace_index.sh` - replaces a markdown index section in a given markdown file using `markdown_generate_index.sh`
