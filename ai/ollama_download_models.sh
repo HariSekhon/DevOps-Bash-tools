@@ -138,7 +138,7 @@ if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null 
     timestamp "Apple Silicon detected - applying MLX overrides"
     while read -r model; do
         upsert_model "$model"
-    done < <(grep "_MODEL_MLX$" "$models_default_tmp" | sed 's/_MODEL_MLX=/MODEL=/' || :)
+    done < <(grep "_MODEL_MLX$" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/MODEL=/' || :)
 fi
 
 if [[ ${#models[@]} -eq 0 ]]; then
