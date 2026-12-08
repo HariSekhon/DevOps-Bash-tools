@@ -28,7 +28,7 @@ local_page="$srcdir/../../knowledge/ollama.md"
 usage_description="
 Downloads the best free models in Ollama
 
-By default dynamically uses the list published in my HariSekhon/Knowledge-Base repo's Ollama doc page
+By default dynamically uses the list published in my HariSekhon/Knowledge-Base repo's Ollama page
 
 Automatically switches to the MLX optimized models if running on Apple Silicon hardware
 
