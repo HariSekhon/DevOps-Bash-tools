@@ -53,7 +53,7 @@ agent_order=(
 usage_description="
 Lists all installed AI Agents supported by Ollama
 
-Returns the names in a format that can be passed directly to Ollama launch
+Returns the Ollama launch names, one per line, so you can pick one to pass directly to the Ollama launch command
 
 Written to make it easy to pick an available one if the user doesn't specify which agent to use in adjacent scripts
 
