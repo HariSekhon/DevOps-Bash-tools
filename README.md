@@ -363,6 +363,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `http_duplicate_urls.sh` - find duplicate URLs in a given web page
 - `htmldecode.sh` - decodes HTML encoding. Detects available tools such as Perl, Python or xmlstarlet and uses whatever is available
 - `html_hrefs.sh` - parses href links out of an HTML page given as a file or read from stdin. See also `urlextract.sh` for a simpler pure bash HTTP(s) URL onlyonly  string extractor
+- `html_extract_between_tags.sh` - extracts a text block between start and end comment tags in an HTML / Markdown file or stdin
 - `kv.sh` - persistent local Key Value store for usage in scripts - local, cheap and fast with no setup required. Creates and reuses a local optimized SQLite DB in `$HOME/data/kv.sqlite3`. Uses the adjacent `sqlite_cache_*.sh` scripts
 - `ldapsearch.sh` - shortens `ldapsearch` command by inferring switches from environment variables
 - `ldap_user_recurse.sh` / `ldap_group_recurse.sh` - recurse Active Directory LDAP users upwards to find all parent groups, or groups downwards to find all nested users (useful for debugging LDAP integration and group-based permissions)
