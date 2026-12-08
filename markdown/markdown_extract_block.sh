@@ -32,9 +32,10 @@ It is the responsibility of the calling code to check this
 
 See Also:
 
-    markdown_extract_blocks_of_type.sh - useful to find the block number of the given type
-                                         that you want to programmatically extract.
-                                         Uses this script with a block iteration
+    markdown_extract_blocks.sh - extracts all blocks.
+                                 Useful to find the block number of the given type
+                                 that you want to programmatically extract.
+                                 Uses this script with a block iteration
 "
 
 # used by usage() in lib/utils.sh
