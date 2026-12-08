@@ -35,16 +35,21 @@ Uses adjacent script:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<github_url_or_filename> [<branch>]"
+usage_args="[<github_url_or_filename> <branch>]"
 
 help_usage "$@"
 
-num_args 1 "$@"
+#num_args 1 "$@"
 
 url="${1:-}"
 
 if ! [[ "$url" =~ ^https?:// ]]; then
-    url="$("$srcdir/../bin/urlextract.sh" "$@" | grep -E -e 'github.com/.+?/.+?/blob/' -e 'raw.githubusercontent.com' | head -n1 || :)"
+    url="$(
+        "$srcdir/../bin/urlextract.sh" "$@" |
+        grep -E -e 'github.com/.+?/.+?/blob/' \
+                -e 'raw.githubusercontent.com' |
+        head -n1 || :
+    )"
     if is_blank "$url"; then
         usage "No URL passed to github_url_to_raw_url.sh and no GitHub file URL found in any file arg or stdin"
     fi
