@@ -1329,6 +1329,11 @@ check_yes(){
     fi
 }
 
+is_alnum(){
+    local arg="$1"
+    [[ "$arg" =~ ^[[:alnum:]_]+$ ]]
+}
+
 is_int(){
     local arg="$1"
     [[ "$arg" =~ ^[[:digit:]]+$ ]]
