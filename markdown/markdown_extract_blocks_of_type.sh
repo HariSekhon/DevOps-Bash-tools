@@ -24,7 +24,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Extracts all the blocks of a given type from a given markdown page or URL or stdin
+Extracts all the blocks of a given type from a given markdown page, URL or stdin
 
 Useful to find the indexes of a given reference block to use in scripts that pull
 the latest information from my HariSekhon/Knowledge-Base repo:
