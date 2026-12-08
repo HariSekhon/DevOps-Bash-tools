@@ -134,7 +134,7 @@ while read -r line; do
     upsert_model "$line"
 done < "$models_default_tmp"
 
-if sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
+if type -P sysctl && sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
     timestamp "Apple Silicon detected - applying MLX overrides"
     while read -r model; do
         upsert_model "$model"
