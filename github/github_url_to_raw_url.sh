@@ -26,7 +26,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Converts a given GitHub URL to the raw content URL for other scripts to pull the raw code or markdown
 
-If a file is passed then extracts the first GitHub URL from its contents
+If a file is passed then extracts the first GitHub file URL from its contents
 
 Uses adjacent script:
 
