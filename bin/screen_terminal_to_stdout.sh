@@ -58,8 +58,8 @@ export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
 
 tmpfile="$(mktemp)"
 
-if [ -z "${SCREEN_TERMINAL_NO_DELETE_TEMPFILE:-}" ]; then
-    trap_cmd "rm -f \"$tmpfile\""
+if is_blank "${SCREEN_TERMINAL_NO_DELETE_TEMPFILE:-}"; then
+    trap_cmd "rm -f '$tmpfile'"
 else
     timestamp "Dumping GNU Screen terminal contents to tempfile: $tmpfile"
     echo >&2
