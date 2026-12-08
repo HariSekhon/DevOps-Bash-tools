@@ -106,7 +106,7 @@ fi
 
 if is_blank "$model"; then
     timestamp "No AI model specified, will pick first available model"
-    model="$("$srcdir/ollama_ai_models_installed_with_tooling.sh" | head -n 1)"
+    model="$("$srcdir/ollama_ai_models_installed_with_tooling.sh" | head -n 1 || :)"
     if is_blank "$model"; then
         usage "No downloaded AI models found! Is your Ollama setup incomplete?"
     fi
@@ -118,8 +118,9 @@ declare -A agent_prompt_args=(
     [opencode]="-p"
     [codex]="exec"
     [gemini]="-p"
+    [hermes]="chat --query"
 )
 
 timestamp "Launching Ollama AI Agent '$agent' with model '$model' and prompt: $prompt"
 set -x
-ollama launch "$agent" --model "$model" -- ${agent_prompt_args[$agent]:+"${agent_prompt_args[$agent]}"} "$prompt"
+ollama launch "$agent" --model "$model" -- ${agent_prompt_args[$agent]:+${agent_prompt_args[$agent]}} "$prompt"
