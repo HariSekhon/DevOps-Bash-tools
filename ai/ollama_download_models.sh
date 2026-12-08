@@ -85,7 +85,8 @@ timestamp "Parsing Markdown Notes for Models"
 "$srcdir/../markdown/markdown_extract_block.sh" 9 shell "$markdown_tmp" |
 "$srcdir/../bin/decomment.sh" |
 #tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_default_tmp" || :
-tee "$models_default_tmp"
+tee "$models_default_tmp" ||
+die "Parse Failure on Models"
 
 if ! [ -s "$models_default_tmp" ]; then
     die "ERROR: Failed to extract default model definition block from markdown"
@@ -95,7 +96,8 @@ timestamp "Parsing Markdown Notes for MLX Models"
 "$srcdir/../markdown/markdown_extract_block.sh" 10 shell "$markdown_tmp" |
 "$srcdir/../bin/decomment.sh" |
 #tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_mlx_tmp" || :
-tee "$models_mlx_tmp"
+tee "$models_mlx_tmp" ||
+die "Parse Failure on Models MLX"
 
 if ! [ -s "$models_mlx_tmp" ]; then
     die "ERROR: Failed to extract MLX model definition block from markdown"
