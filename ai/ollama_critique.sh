@@ -57,7 +57,7 @@ AI_AGENT="${AI_AGENT:-opencode}"
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 PROMPT="
 
-Please read the file located at $filename from disk, analyze its dependencies, and provide a professional code review.
+Please read the file located at \"$filename\" from disk, analyze its dependencies, and provide a professional code review.
 
 Focus on:
 
