@@ -80,6 +80,9 @@ if [ $# -eq 3 ]; then
 elif [ $# -eq 2 ]; then
     # use standard input to act like a standard unix filter program for versatility
     markdown="/dev/stdin"
+elif [ $# -eq 1 ]; then
+    # use standard input to act like a standard unix filter program for versatility
+    markdown="/dev/stdin"
 else
     usage "Wrong number of args given"
 fi
