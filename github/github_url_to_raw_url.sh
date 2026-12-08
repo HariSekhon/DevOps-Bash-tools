@@ -44,14 +44,14 @@ num_args 1 "$@"
 url="${1:-}"
 
 if ! [[ "$url" =~ ^https?:// ]]; then
-    url="$("$srcdir/../bin/urlextract.sh" "$@" | grep -F -e 'github.com' -e 'raw.githubusercontent.com' | head -n1 || :)"
+    url="$("$srcdir/../bin/urlextract.sh" "$@" | grep -E 'github.com/.+?/.+?/blob/' -e 'raw.githubusercontent.com' | head -n1 || :)"
     if is_blank "$url"; then
-        usage "No URL passed to github_url_to_raw_url.sh and no GitHub URL found in any file arg or stdin"
+        usage "No URL passed to github_url_to_raw_url.sh and no GitHub file URL found in any file arg or stdin"
     fi
 fi
 
-if ! [[ "$url" =~ ^https://(github\.com|raw.githubusercontent.com)/ ]]; then
-    usage "Non-GitHub URL passed as first argument, must start with https://github.com or https://raw.githubusercontent.com/, instead got: $url"
+if ! [[ "$url" =~ ^https://(github\.com/.+/.+/blob|raw.githubusercontent.com)/ ]]; then
+    usage "Non-GitHub URL passed as first argument, must match https://github.com/ORG/REPO/blob/ or https://raw.githubusercontent.com/, instead got: $url"
 fi
 
 #sed -E 's|github\.com/([^/]+)/([^/]+)/blob/([^/]+)/|raw.githubusercontent.com/\1/\2/refs/heads/\3/|' <<< "$url"
