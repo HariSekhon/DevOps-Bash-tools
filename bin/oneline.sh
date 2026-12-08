@@ -65,4 +65,6 @@ if [ "$clipboard" = 1 ]; then
 else
     cat
 fi
-echo >&2
+if is_interactive; then
+    echo >&2
+fi
