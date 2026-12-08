@@ -222,7 +222,8 @@ parse_pull_request_url(){
     die "Failed to parse GitHub pull request URL"
 }
 
-github_url_to_raw(){
-    local url="$1"
-    sed -E 's|github\.com/([^/]+)/([^/]+)/blob/([^/]+)/|raw.githubusercontent.com/\1/\2/refs/heads/\3/|' <<< "$url"
-}
+# migrated to github_url_to_raw_url.sh
+#github_url_to_raw(){
+#    local url="$1"
+#    sed -E 's|github\.com/([^/]+)/([^/]+)/blob/([^/]+)/|raw.githubusercontent.com/\1/\2/refs/heads/\3/|' <<< "$url"
+#}
