@@ -38,7 +38,7 @@ If you want to instead copy GNU Screen's copy buffer contents to the system clip
 
     screen_buffer_to_clipboard.sh
 
-Since your terminal can contain sensitive environment variables,
+Since your terminal can contain sensitive environment variables with API Keys,
 if anonymize.pl or anonymize.py are found in \$PATH from DevOps-Perl-tools or DevOps-Python tools respectively,
 runs all output through them before copying to the clipboard to avoid exposing credentials when pasting somewhere
 "
@@ -53,7 +53,6 @@ help_usage "$@"
 export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
 
 "$srcdir/screen_terminal_to_stdout.sh" "$@" |
-# because environment variables can expose API Keys so if we have an anonymizer in the path use it
 if type -P anonymize.pl &>/dev/null; then
     anonymize.pl --all
 elif type -P anonymize.py &>/dev/null; then
