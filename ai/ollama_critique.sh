@@ -49,6 +49,7 @@ files=()
 
 if [ $# -gt 0 ]; then
     for filename; do
+        filename="${filename%$'\r'}"
         if ! [ -f "$filename" ]; then
             die "File not found: $filename"
         fi
