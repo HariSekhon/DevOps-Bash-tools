@@ -57,8 +57,13 @@ check_bin curl
 check_bin awk
 check_bin ollama
 
+declare -A models
+
 if [ $# -gt 0 ]; then
-    models="$*"
+    # build an associative array the same as the markdown load for compatibility
+    for model; do
+        models["$model"]="$model"
+    done
 else
     markdown_tmp="$(mktemp)"
     if [ -f "$local_page" ]; then
@@ -95,8 +100,6 @@ tee "$models_mlx_tmp"
 if ! [ -s "$models_mlx_tmp" ]; then
     die "ERROR: Failed to extract MLX model definition block from markdown"
 fi
-
-declare -A models
 
 upsert_model(){
     line="$1"
