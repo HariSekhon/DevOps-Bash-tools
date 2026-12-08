@@ -64,8 +64,8 @@ else
     done
 fi
 
-if is_blank "${files[*]}"; then
-    usage "No files given"
+if [ "${#files[@]}" -eq 0 ]; then
+    usage "No files given (as args or on stdin)"
 fi
 
 export AI_AGENT="${AI_AGENT:-opencode}"
