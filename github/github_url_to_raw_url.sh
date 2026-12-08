@@ -40,7 +40,7 @@ num_args 1 "$@"
 url="$("$srcdir/../bin/urlextract.sh" "$@" | head -n1)"
 
 if ! [[ "$url" =~ ^https://(github\.com|raw.githubusercontent.com)/ ]]; then
-    usage "Non-GitHub URL passed as first argument, must start with https://github.com or https://raw.githubusercontent.com/"
+    usage "Non-GitHub URL passed as first argument, must start with https://github.com or https://raw.githubusercontent.com/, instead got: $url"
 fi
 
 #sed -E 's|github\.com/([^/]+)/([^/]+)/blob/([^/]+)/|raw.githubusercontent.com/\1/\2/refs/heads/\3/|' <<< "$url"
