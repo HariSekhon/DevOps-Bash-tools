@@ -24,7 +24,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Copies a GitHub file URL 's contents to the clipboard,
+Copies a GitHub file URL's contents to the system clipboard,
 converting the URL to a raw GitHub content URL where necessary
 
 If a local file is passed then extracts the first GitHub file URL from its contents
