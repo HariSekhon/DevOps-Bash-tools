@@ -27,6 +27,7 @@ usage_description="
 Extracts the given markdown block number of given type from a markdown file, URL or stdin
 
 If the markdown does not contain the specified block number of that type then outputs nothing
+
 It is the responsibility of the calling code to check this
 
 See Also:
