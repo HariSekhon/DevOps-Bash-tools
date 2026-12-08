@@ -22,7 +22,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Launches a local AI Agent to critique of a given script
+Launches a local AI Agent to critique a given script
 
 Uses Ollama and the following environment variables:
 
