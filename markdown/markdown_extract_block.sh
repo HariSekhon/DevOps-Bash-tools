@@ -40,7 +40,7 @@ See Also:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<block_number> <block_type> [<file_or_url>]"
+usage_args="<block_number> [<block_type>] [<file_or_url>]"
 
 help_usage "$@"
 
@@ -48,7 +48,7 @@ min_args 2 "$@"
 max_args 3 "$@"
 
 block_number="$1"
-block_type="$2"
+block_type="${2:-}"
 
 if ! is_int "$block_number"; then
     usage "invalid first arg passed to ${0##*/}, wanted integer, got: $block_number"
@@ -58,8 +58,9 @@ if [ "$block_number" -lt 1 ]; then
     usage "block number cannot be less than 1"
 fi
 
-if ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
-    usage "Invalid block type specified"
+if ! is_blank "$block_type" &&
+   ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
+    usage "Invalid block type specified, must be empty or alphanumeric: $block_type"
 fi
 
 if [ $# -eq 3 ]; then
