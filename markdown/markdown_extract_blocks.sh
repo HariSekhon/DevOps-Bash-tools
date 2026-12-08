@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
-#  args: shell ../../knowledge/ai.md
+#  args: "" ../../knowledge/ai.md
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 17:29:12 +0700 (Tue, 08 Dec 2026)
@@ -42,17 +42,17 @@ Uses adjacent script:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<block_type> [<file_or_url>]"
+usage_args="[<block_type> <file_or_url>]"
 
 help_usage "$@"
 
-min_args 1 "$@"
 max_args 2 "$@"
 
 block_type="$1"
 
-if ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
-    usage "Invalid block type specified"
+if ! is_blank "$block_type" &&
+   ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
+    usage "Invalid block type specified, must be empty or alphanumeric: $block_type"
 fi
 
 # assume I never write any markdown page with more than 1000 blocks
@@ -63,7 +63,7 @@ for ((i=1; i<1000; i++)); do
     if is_blank "$output"; then
         break
     fi
-    timestamp "Markdown $block_type block $i:"
+    timestamp "Markdown ${block_type:+$block_type }block $i:"
     echo >&2
     echo "$output"
     echo >&2
