@@ -21,24 +21,14 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/utils.sh"
 
-# shellcheck disable=SC2034,SC2154
-usage_description="
-Lists all installed AI Agents supported by Ollama
-
-Returns the names in a format that can be passed directly to Ollama launch
-
-Written so I pick one if the user doesn't specify which one to use in adjacent scripts
-"
-
-# used by usage() in lib/utils.sh
-# shellcheck disable=SC2034
-usage_args=""
-
-help_usage "$@"
-
-num_args 0 "$@"
-
-# my preferred integration order, based off registry/display order
+# My preferred integration order, based off registry/display order
+#
+# See HariSekhon/Knowledge-Base pages on AI and Ollama for reasons
+#
+#   https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
+#
+#   https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
+#
 agent_order=(
     claude
     chatgpt
@@ -58,6 +48,35 @@ agent_order=(
     pool
     vscode
 )
+
+# shellcheck disable=SC2034,SC2154
+usage_description="
+Lists all installed AI Agents supported by Ollama
+
+Returns the names in a format that can be passed directly to Ollama launch
+
+Written to make it easy to pick an available one if the user doesn't specify which agent to use in adjacent scripts
+
+
+My priority ordered list:
+
+${agent_order[*]}
+
+
+See HariSekhon/Knowledge-Base pages on AI and Ollama for reasons:
+
+   https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
+
+   https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
+"
+
+# used by usage() in lib/utils.sh
+# shellcheck disable=SC2034
+usage_args=""
+
+help_usage "$@"
+
+num_args 0 "$@"
 
 is_agent_installed(){
     local agent="$1"
