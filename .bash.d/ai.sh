@@ -18,4 +18,5 @@
 #                 A r t i f i c i a l   I n t e l l i g e n c e
 # ============================================================================ #
 
+alias ai="cd $bash_tools/ai"
 alias aic="ai_critique.sh"
