@@ -26,7 +26,7 @@ usage_description="
 Launches a local AI Agent to critique given files, which can be supplied as args or stdin
 
 Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass it untrusted
-filenames that may trigger the AI to do something catastrophic like deleing your files
+filenames that may trigger the AI to do something catastrophic like deleting your files
 
 Uses adjacent script:
 
@@ -56,13 +56,18 @@ help_usage "$@"
 
 files=()
 
+add_file() {
+    # strip any trailing carriage return e.g. from Windows line endings
+    local filename="${1%$'\r'}"
+    if ! [ -f "$filename" ]; then
+        die "File not found: $filename"
+    fi
+    files+=("$(readlink -f "$filename" || die "Failed to get absolute path to file: $filename")")
+}
+
 if [ $# -gt 0 ]; then
     for filename; do
-        filename="${filename%$'\r'}"
-        if ! [ -f "$filename" ]; then
-            die "File not found: $filename"
-        fi
-        files+=("$(readlink -f "$filename" || die "Failed to get absolute path to file: $filename")")
+        add_file "$filename"
     done
 else
     if [ -t 0 ]; then
@@ -70,11 +75,7 @@ else
     fi
     timestamp "Reading file list from stdin"
     while read -r filename || [ -n "$filename" ]; do
-        filename="${filename%$'\r'}"
-        if ! [ -f "$filename" ]; then
-            die "File not found: $filename"
-        fi
-        files+=("$(readlink -f "$filename" || die "Failed to get absolute path to file: $filename")")
+        add_file "$filename"
     done
 fi
 
@@ -96,10 +97,14 @@ fi
 #    timestamp "Using detected AI model: $AI_MODEL"
 #fi
 
+# quote each filename individually so the agent can tell paths apart even if they contain spaces
+quoted_files="$(printf '"%s" ' "${files[@]}")"
+quoted_files="${quoted_files% }"
+
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 PROMPT="
 
-Please read the files located at $(printf '"%s" ' "${files[@]}") from disk, analyze their dependencies, and provide a professional code review.
+Please read the files located at ${quoted_files} from disk, analyze their dependencies, and provide a professional code review.
 
 Focus on:
 
