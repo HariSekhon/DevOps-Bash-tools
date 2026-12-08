@@ -53,16 +53,7 @@ help_usage "$@"
 export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
 
 "$srcdir/screen_terminal_to_stdout.sh" "$@" |
-if type -P anonymize.pl &>/dev/null; then
-    anonymize.pl --all
-else
-    cat
-fi |
-if type -P anonymize.py &>/dev/null; then
-    anonymize.py --all
-else
-    cat
-fi |
+"$srcdir/anonymize.sh" |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied GNU Screen terminal contents to Clipboard"
