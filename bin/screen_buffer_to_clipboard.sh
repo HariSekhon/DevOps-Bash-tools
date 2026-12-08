@@ -43,6 +43,7 @@ help_usage "$@"
 export SCREEN_BUFFER_NO_DELETE_TEMPFILE=1
 
 "$srcdir/screen_buffer_to_stdout.sh" "$@" |
+"$srcdir/anonymize.sh" "$@" |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied GNU Screen copy buffer contents to Clipboard"
