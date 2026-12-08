@@ -56,7 +56,7 @@ if [ $# -gt 0 ]; then
     done
 else
     timestamp "Reading file list from stdin"
-    while read -r filename; do
+    while read -r filename || [ -n "$filename" ]; do
         if ! [ -f "$filename" ]; then
             die "File not found: $filename"
         fi
