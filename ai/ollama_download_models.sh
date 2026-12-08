@@ -60,6 +60,8 @@ bash4_required
 
 declare -A models
 
+num_failed_downloads=0
+
 download_models(){
     if [[ ${#models[@]} -eq 0 ]]; then
         die "ERROR: No models extracted"
@@ -82,11 +84,17 @@ download_models(){
     # shellcheck disable=SC2068
     while read -r model; do
         timestamp "Pulling model: $model"
-        ollama pull "$model"
+        if ! ollama pull "$model"; then
+            ((num_failed_downloads+=1))
+        fi
         echo
     done <<< "$models_ordered"
 
-    timestamp "All AI Model Downloads Completed"
+    if [ "$num_failed_downloads" -gt 0 ]; then
+        timestamp "Completed with errors: $num_failed_downloads models failed to download"
+        exit 1
+    fi
+    timestamp "All AI Model Downloads Completed Successfully"
 }
 
 if [ $# -gt 0 ]; then
