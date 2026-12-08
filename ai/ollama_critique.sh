@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Launches a local AI Agent to critique gives files, which can be supplied as args or stdin
+Launches a local AI Agent to critique given files, which can be supplied as args or stdin
 
 Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass it untrusted
 filenames that may trigger the AI to do something catastrophic like deleing your files
@@ -92,7 +92,7 @@ fi
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 PROMPT="
 
-Please read the files located at \"${files[*]}\" from disk, analyze their dependencies, and provide a professional code review.
+Please read the files located at $(printf '"%s" ' "${files[@]}") from disk, analyze their dependencies, and provide a professional code review.
 
 Focus on:
 
