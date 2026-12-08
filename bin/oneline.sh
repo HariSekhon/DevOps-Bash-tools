@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
-#  args:
+#  args: <<< $'line1\nline2\nline3'
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 20:19:55 +0700 (Tue, 08 Dec 2026)
