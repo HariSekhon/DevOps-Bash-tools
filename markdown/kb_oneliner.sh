@@ -55,8 +55,12 @@ echo -n "\`${script##*/}\` - "
 
 # description extracted from --help
 "$script" --help 2>&1 |
-# -0777 trick slurps into one big string to detect double spacelines and delete everything after that for more concise one line descriptions
+# Perl -0777 is a common idiom trick which sets the byte input separator to a unicode codepoint above the ASCII byte range while unix stdin is a byte stream so it'll never match this unicode char, causing Perl to slurp the entire stdin into one big string to detect double spacelines and delete everything after that for more concise one line descriptions
 perl -0777 -pe 's/\n\n\n.*//s' |
 "$srcdir/../bin/oneline.sh" |
 sed 's/^[[:upper:]]/\L&/' |
 tee >("$srcdir/../bin/copy_to_clipboard.sh")
+
+if has_terminal; then
+    echo >&2
+fi
