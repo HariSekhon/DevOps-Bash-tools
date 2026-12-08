@@ -58,6 +58,9 @@ if [ $# -gt 0 ]; then
         files+=("$(readlink -f "$filename" || die "Failed to get absolute path to file: $filename")")
     done
 else
+    if [ -t 0 ]; then
+        usage "No files given as args and no file list piped on stdin! Pass filenames as args or pipe them on stdin"
+    fi
     timestamp "Reading file list from stdin"
     while read -r filename || [ -n "$filename" ]; do
         if ! [ -f "$filename" ]; then
