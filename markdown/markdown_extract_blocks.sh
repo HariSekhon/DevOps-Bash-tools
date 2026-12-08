@@ -56,9 +56,16 @@ elif [ $# -eq 1 ]; then
     markdown="$1"
 else
     block_type=""
-    markdown=""
+    markdown="-"
 fi
 
+if [ "$markdown" = "-" ]; then
+    tmp="$(mktemp)"
+    trap_cmd "rm -f '$tmp'"
+    # use standard input to act like a standard unix filter program for versatility
+    cat > "$tmp"
+    markdown="$tmp"
+fi
 
 # assume I never write any markdown page with more than 1000 blocks
 # basic sanity check on the code and my documentation writing abilities :-)
