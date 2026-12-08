@@ -24,7 +24,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Extracts a text block from an HTML or Markdown file based on comment tags found in the file or stdin
+Extracts a text block between start and end comment tags in an HTML / Markdown file or stdin
 
 Tags must be inside HTML online comments written in the file for this purpose and are themselves omitted
 
