@@ -334,6 +334,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 `bin/` directory:
 
 - `login.sh` - logs to major Cloud platforms if their credentials are found in the environment, CLIs such as AWS, GCP, Azure, GitHub... Docker registries: DockerHub, GHCR, ECR, GCR, GAR, ACR, Gitlab, Quay...
+- `anonymize.sh` - runs both of my Anonymizers from [DevOps-Python-tools](https://github.com/HariSekhon/DevOps-Python-tools) and [DevOps-Perl-tools](https://github.com/HariSekhon/DevOps-Perl-tools) against stdin
 - `clean_caches.sh` - cleans out OS package and programming language caches - useful to save space or reduce Docker image size
 - `command_return_to_current_window.sh` - runs a Mac or Linux command that opens a window and then switches back to the original foreground window
 - `crypto_dice_rolls.sh` - generates 100 random dice rolls to test a new crypto hardware wallet's fidelity (do not use this for your real crypto seed as your machine could be infected with malware which steals your seed phrase)
