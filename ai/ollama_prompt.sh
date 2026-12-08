@@ -26,6 +26,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Submits a prompt to Ollama API without having to specify model or JSON boilerplate
 
+Returns the full JSON result for programmatic parsing
+
 Environment Variables:
 
     AI_MODEL    format should be <name>[:<version>] - attempts to infer the first available model if this is not set
@@ -33,6 +35,11 @@ Environment Variables:
 Uses adjacent script:
 
     ollama_api.sh
+
+Used by adjacent scripts:
+
+    ollama_time_models.sh
+    ollama_token_models.sh
 "
 
 # used by usage() in lib/utils.sh
