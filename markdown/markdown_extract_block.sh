@@ -53,6 +53,10 @@ if ! is_int "$block_number"; then
     usage "invalid first arg passed to ${0##*/}, wanted integer, got: $block_number"
 fi
 
+if [ "$block_number" -lt 1 ]; then
+    usage "block number cannot be less than 1"
+fi
+
 if ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
     usage "Invalid block type specified"
 fi
