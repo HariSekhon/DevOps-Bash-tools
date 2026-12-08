@@ -66,6 +66,16 @@ fi
 
 export AI_AGENT="${AI_AGENT:-opencode}"
 
+#if is_blank "${AI_MODEL:-}"; then
+#    timestamp "No AI model specified, will pick first available model"
+#    AI_MODEL="$("$srcdir/ollama_ai_models_installed_with_tooling.sh" | head -n 1)"
+#    export AI_MODEL
+#    if is_blank "$AI_MODEL"; then
+#        usage "No downloaded AI models found! Is your Ollama setup incomplete?"
+#    fi
+#    timestamp "Using detected AI model: $AI_MODEL"
+#fi
+
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 PROMPT="
 
