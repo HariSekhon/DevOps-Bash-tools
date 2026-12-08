@@ -116,7 +116,7 @@ fi
 declare -A agent_prompt_args=(
     [claude]="-p"
     [opencode]="-p"
-    [codex]="exec"
+    #[codex]="exec"  # runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
     [gemini]="-p"
     [hermes]="chat --query"
 )
