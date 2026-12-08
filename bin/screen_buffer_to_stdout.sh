@@ -34,6 +34,10 @@ Retains the temp file if this environment variable is set to any value:
 Used by adjacent script:
 
     screen_buffer_to_clipboard.sh
+
+Since your terminal can contain sensitive environment variables with API Keys and Tokens,
+runs all output through anonymize.sh before copying to the clipboard
+to avoid exposing credentials when pasting somewhere
 "
 
 # used by usage() in lib/utils.sh
