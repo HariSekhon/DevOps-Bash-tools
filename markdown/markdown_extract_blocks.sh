@@ -59,7 +59,8 @@ else
     markdown="-"
 fi
 
-# capture stdin in a tmpfile to re-feed it to markdown_extract_block.sh in each iteration otherwise 2nd block onwards is lost
+# capture stdin in a tmpfile to re-feed it to markdown_extract_block.sh in each iteration
+# otherwise 2nd block onwards is lost
 if [ "$markdown" = "-" ]; then
     tmp="$(mktemp)"
     trap_cmd "rm -f '$tmp'"
