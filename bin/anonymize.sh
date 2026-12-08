@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Runs both of my Anonymizers written in Python and Perl on stdin
+Runs both of my Anonymizers from DevOps-Python-tools and DevOps-Perl-tools against stdin
 
 
 Used by adjacent scripts:
