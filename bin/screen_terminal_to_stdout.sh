@@ -41,6 +41,10 @@ You can pass screen options as args such as:
 See window numbers using your 'Ctrl-A + w' hotkey combo or in stdout via this command:
 
     screen -S <session_name>] -Q windows
+
+Since your terminal can contain sensitive environment variables with API Keys,
+if anonymize.pl or anonymize.py are found in \$PATH from DevOps-Perl-tools or DevOps-Python tools respectively,
+runs all output through them before copying to the clipboard to avoid exposing credentials when pasting somewhere
 "
 
 # used by usage() in lib/utils.sh
@@ -63,4 +67,9 @@ fi
 
 screen -X hardcopy -h "$tmpfile" "$@"
 
-cat "$tmpfile"
+cat "$tmpfile" |
+if type -P anonymize.pl &>/dev/null; then
+    anonymize.pl --all
+elif type -P anonymize.py &>/dev/null; then
+    anonymize.py --all
+fi
