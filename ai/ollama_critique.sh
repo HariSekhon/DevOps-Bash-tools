@@ -52,7 +52,7 @@ if [ $# -gt 0 ]; then
         if ! [ -f "$filename" ]; then
             die "File not found: $filename"
         fi
-        files+=("$(readlink -f "$filename")")
+        files+=("$(readlink -f "$filename" || die "Failed to get absolute path to file: $filename")")
     done
 else
     timestamp "Reading file list from stdin"
