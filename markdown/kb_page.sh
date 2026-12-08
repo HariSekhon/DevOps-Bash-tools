@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/utils.sh"
 
-KB_GITHUB_URL="http://github.com/HariSekhon/Knowledge-Base"
+KB_GITHUB_URL="https://github.com/HariSekhon/Knowledge-Base"
 KB_DEFAULT_BRANCH="main"
 KB_LOCAL_REPO="$srcdir/../../knowledge"
 
