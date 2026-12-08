@@ -75,7 +75,10 @@ download_models(){
 
     echo
 
-    for model in "${models[@]}"; do
+    # want splitting because we take multi-model environment variables
+    # and models never have spaces in the names
+    # shellcheck disable=SC2068
+    for model in ${models[@]}; do
         timestamp "Pulling model: $model"
         echo ollama pull "$model"
         echo
