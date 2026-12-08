@@ -30,7 +30,7 @@ straight into the system clipboard for fast pasting for convenience
 
 Output format:
 
-    \`<script_basename>\` - <oneline description without a leading capitalization or trailing period since that's the style of my repos>
+    \`<program_basename>\` - <oneline description without a leading capitalization or trailing period since that's the style of my repos>
 
 
 Written for the index of this repo since I do this so often
@@ -44,20 +44,20 @@ help_usage "$@"
 
 num_args 1 "$@"
 
-script="$1"
+program="$1"
 
-if ! [ -x "$script" ] && ! type -P "$script"; then
-    die "Not executable: $script"
+if ! [ -x "$program" ] && ! type -P "$program"; then
+    die "Not executable: $program"
 fi
 
-# capture the prefix of the script name in a code block with a - separate too for streaming into clipboard at the end
+# capture the program name in a code block with a dash separator
+# stream this whole block's output into clipboard at the end
 {
-
-    # script name
-    echo -n "\`${script##*/}\` - "
+    # `program_basename` - prefix of the line before the usage description
+    echo -n "\`${program##*/}\` - "
 
     # description extracted from --help and exit code ignored because --help usually returns non-zero exit codes and we don't want this pipe to not each the final echo
-    { "$script" --help 2>&1 || : ; } |
+    { "$program" --help 2>&1 || : ; } |
     # Perl -0777 is a common idiom trick to slurp the entire stdin as one string, so I can discard all lines after 2 blank lines
     # It works by setting the byte input separator to a unicode codepoint above the ASCII byte range while unix stdin is a byte stream
     # so it'll never match this unicode char
