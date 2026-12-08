@@ -84,17 +84,21 @@ else
     usage "Wrong number of args given"
 fi
 
+if is_blank "$block_type"; then
+    block_type="[[:alnum:]]*"
+fi
+
 awk -v block_number_wanted="$block_number" \
     -v block_type_wanted="$block_type" \
     '
-    $0 ~ "^```" block_type_wanted "[[:space:]]*$" {
-        block_number++
-        inside=1
+    /^[[:space:]]*```[[:space:]]*$/ && inside {
+        inside=0
         next
     }
 
-    /^```[[:space:]]*$/ && inside {
-        inside=0
+    $0 ~ "^[[:space:]]*```[[:space:]]*" block_type_wanted "[[:space:]]*$" {
+        block_number++
+        inside=1
         next
     }
 
