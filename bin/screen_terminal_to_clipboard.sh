@@ -55,8 +55,13 @@ export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
 "$srcdir/screen_terminal_to_stdout.sh" "$@" |
 if type -P anonymize.pl &>/dev/null; then
     anonymize.pl --all
-elif type -P anonymize.py &>/dev/null; then
+else
+    cat
+fi |
+if type -P anonymize.py &>/dev/null; then
     anonymize.py --all
+else
+    cat
 fi |
 "$srcdir/copy_to_clipboard.sh"
 
