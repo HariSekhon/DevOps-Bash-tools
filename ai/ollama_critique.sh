@@ -64,6 +64,10 @@ else
     done
 fi
 
+if is_blank "${files[*]}"; then
+    usage "No files given"
+fi
+
 export AI_AGENT="${AI_AGENT:-opencode}"
 
 # Currently doing this in ollama_launch.sh
