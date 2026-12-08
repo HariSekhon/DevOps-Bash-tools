@@ -74,6 +74,12 @@ url_regex='https?://[[:alnum:]@%\._\+~#?&/=-]+'  # TODO: improve
 
 wrong_port=1111
 
+bash4_required(){
+    if (( BASH_VERSINFO[0] < 4 )); then
+        die "bash >= 4 required"
+    fi
+}
+
 die(){
     echo "$@" >&2
     exit 1
