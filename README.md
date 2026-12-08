@@ -1184,6 +1184,7 @@ See also [Knowledge Base notes for Git](https://github.com/HariSekhon/Knowledge-
 Maintain your Git `README.md` and similar Markdown documentation well.
 
 - `markdown/*`:
+  - `kb_page.sh` - quick prints the named [HariSekhon/Knowledge-Base](https://github.com/HariSekhon/Knowledge-Base) page and copies it to clipboard for fast pasting. Combine with the adjacent script `github_url_to_raw_url.sh` to extract the raw code or markdown URL contents
   - `markdown_extract_block.sh` - extracts the given markdown block number of given type from a markdown file, URL or stdin
   - `markdown_extract_blocks_of_type.sh` - extracts all the blocks of a given type from a given markdown page, URL or stdin. Useful to find the indexes of a given reference block to use in scripts that pull the latest information from my [HariSekhon/Knowledge-Base](https://github.com/HariSekhon/Knowledge-Base) repo, or piece together a script by extracting all the code blocks without the surrounding markdown
   - `markdown_generate_index.sh` - generates a markdown index list from the headings in a given markdown file such as `README.md`
