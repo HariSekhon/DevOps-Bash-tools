@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Extracts the given markdown block number of the given type from a markdown file, URL or stdin
+Extracts the given markdown block number of given type from a markdown file, URL or stdin
 
 If the markdown does not contain the specified block number of that type then outputs nothing
 It is the responsibility of the calling code to check this
