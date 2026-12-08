@@ -48,13 +48,6 @@ help_usage "$@"
 
 max_args 2 "$@"
 
-block_type="$1"
-
-if ! is_blank "$block_type" &&
-   ! [[ "$block_type" =~ ^[[:alnum:]]+$ ]]; then
-    usage "Invalid block type specified, must be empty or alphanumeric: $block_type"
-fi
-
 # assume I never write any markdown page with more than 1000 blocks
 # basic sanity check on the code and my documentation writing abilities :-)
 for ((i=1; i<1000; i++)); do
