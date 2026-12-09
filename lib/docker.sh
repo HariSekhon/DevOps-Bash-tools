@@ -28,7 +28,7 @@ fi
 
 is_docker_tag(){
     local arg="$1"
-    [[ "$arg" =~ ^([[:alnum:].:/-]+/)?[[:alnum:].:-]+$ ]]
+    [[ "$arg" =~ ^([[:alnum:]._-]+(:[0-9]+)?/)?[[:alnum:]_-]+(/[[:alnum:]_-]+)*(:[[:alnum:]._-]+)?$ ]]
 }
 
 is_docker_installed(){
