@@ -88,6 +88,9 @@ export NON_INTERACTIVE=1
 timestamp "Testing ${#agents[@]} Ollama AI Agents"
 echo
 
+bash4_required
+declare -A timings=()
+
 for agent in "${agents[@]}"; do
     hr
     echo "Agent: $agent"
@@ -97,6 +100,7 @@ for agent in "${agents[@]}"; do
     time "$srcdir/ollama_launch.sh" "$agent" "$prompt"
     agent_end_time="$SECONDS"
     agent_seconds="$((agent_end_time - agent_start_time))"
+    timings["$agent"]="$agent_seconds"
     echo
     timestamp "Agent '$agent' completed successfully in $agent_seconds seconds"
     echo
@@ -104,4 +108,18 @@ for agent in "${agents[@]}"; do
 done
 
 echo
-timestamp "All Ollama AI Agent Tests Completed Successfully in $SECONDS seconds"
+timestamp "All ${#agents[@]} Ollama AI Agent Tests Completed Successfully in $SECONDS seconds"
+echo
+
+echo
+printf 'Agent\tTime_in_Seconds\n'
+for agent in "${agents[@]}"; do
+    printf '%-s\t%s\n' "$agent" "${timings[$agent]}"
+done |
+column -t |
+{
+    # trick to not sort the header
+    IFS= read -r header
+    printf '%s\n' "$header"
+    sort -k2n
+}
