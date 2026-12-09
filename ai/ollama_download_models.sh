@@ -129,7 +129,12 @@ timestamp "Parsing Markdown Notes for Models"
 "$srcdir/../bin/html_extract_between_tags.sh" "$markdown_tmp" MODELS_START MODELS_END |
 "$srcdir/../markdown/markdown_extract_block.sh" 1 shell |
 "$srcdir/../bin/decomment.sh" |
-tee >(if is_verbose; then echo; cat >&2; echo; else cat >/dev/null; fi) > "$models_default_tmp" || :
+tee "$models_default_tmp" |
+if is_verbose; then
+    cat >&2
+else
+    cat >/dev/null
+fi ||
 die "Parse Failure on Models"
 
 if ! [ -s "$models_default_tmp" ]; then
@@ -140,7 +145,12 @@ timestamp "Parsing Markdown Notes for MLX Models"
 "$srcdir/../bin/html_extract_between_tags.sh" "$markdown_tmp" MODELS_START MODELS_END |
 "$srcdir/../markdown/markdown_extract_block.sh" 2 shell |
 "$srcdir/../bin/decomment.sh" |
-tee >(if is_verbose; then echo; cat >&2; echo; else cat >/dev/null; fi) > "$models_mlx_tmp" || :
+tee "$models_mlx_tmp" |
+if is_verbose; then
+    cat >&2
+else
+    cat >/dev/null
+fi ||
 die "Parse Failure on Models MLX"
 
 if ! [ -s "$models_mlx_tmp" ]; then
