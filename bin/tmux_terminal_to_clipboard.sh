@@ -25,7 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux terminal contents to the clipboard for debug paste sharing
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard.
+You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
 
 You can pass tmux options as args, see tmux_terminal_to_stdout.sh for details
 
