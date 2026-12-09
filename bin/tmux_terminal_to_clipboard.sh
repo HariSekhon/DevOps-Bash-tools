@@ -45,7 +45,7 @@ usage_args="[<tmux_options>]"
 
 help_usage "$@"
 
-"$srcdir/tmux_terminal_to_stdout.sh" |
+"$srcdir/tmux_terminal_to_stdout.sh" "$@" |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied Tmux terminal contents to Clipboard"
