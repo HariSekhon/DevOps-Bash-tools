@@ -53,11 +53,12 @@ else
     fi
 fi
 
-if [ -f "$prompt" ]; then
-    prompt="$(cat "$prompt")"
-fi
+#if [ -f "$prompt" ]; then
+#    timestamp "File passed to Aider, reading contents into prompt"
+#    prompt="$(cat "$prompt")"
+#fi
 
 aider \
       --model "$AIDER_MODEL" \
       --no-auto-commits \
-      "$prompt"
+      --message "$prompt"
