@@ -112,8 +112,10 @@ while IFS= read -r -d '' app; do
     elif [[ "$archs" == *arm64* ]]; then
         type="Apple Silicon"
         continue
-    else
+    elif [[ "$archs" == *x86_64* ]]; then
         type="Intel-only"
+    else
+        warn "Unrecognized Arch Type for '$binary': $archs"
     fi
 
     if is_blank "$include_universal_apps"; then
