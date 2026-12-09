@@ -97,7 +97,7 @@ download_models(){
     done <<< "$models_ordered"
 
     if [ "$num_failed_downloads" -gt 0 ]; then
-        timestamp "Completed with errors: $num_failed_downloads models failed to download"
+        timestamp "ERROR: $num_failed_downloads models failed to download"
         exit 1
     fi
     timestamp "All AI Model Downloads Completed Successfully"
