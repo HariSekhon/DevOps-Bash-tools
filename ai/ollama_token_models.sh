@@ -57,7 +57,7 @@ for arg; do
     fi
 done
 
-models="${OLLAMA_AI_MODELS:-$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model')}"
+models="${OLLAMA_AI_MODELS:-$("$srcdir/ollama_api.sh" tags | jq -r '.models[].model' | sort)}"
 
 models="$(tr '[:space:]' '\n' <<< "$models")"
 
