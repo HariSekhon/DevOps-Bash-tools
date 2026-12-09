@@ -25,10 +25,14 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Launch each installed Ollama AI Agent against a given prompt to test them and prints their total runtime for each one
 
+Prints a table of total times for the same prompt at the end in ascending order
+
+
 This shows which agents have heavyweight startup costs (OpenClaw) vs lighter coding agents like OpenCode and Codex
 
 
-By default iterates the list of installed AI Agents determined from adjacent script:
+By default iterates the list of installed AI Agents determined from adjacent script but omits desktop apps
+that cannot take a prompt and exit such as ChatGPT desktop and DeepSeek Harness:
 
     ollama_agents_installed.sh
 
