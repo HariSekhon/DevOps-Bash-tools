@@ -26,8 +26,7 @@ usage_description="
 Dumps the GNU Screen copy buffer contents to a temp file and
 copies to clipboard for sharing & debugging purposes
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens,
-before copying to the clipboard
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard
 
 
 Uses adjacent scripts:
