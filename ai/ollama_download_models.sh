@@ -70,7 +70,7 @@ download_models(){
     models_ordered="$(
         tr '[:space:]' '\n' <<< "${models[@]}" |
         sed '/^[[:space:]]*$/d' |
-        sort -fu
+        sort -u
     )"
 
     timestamp "Total Models selected: ${#models[@]}"
@@ -175,7 +175,7 @@ upsert_model(){
             if ! is_ollama_model "$sub_value"; then
                 die "Invalid Model Value '$sub_value' Detected in line: $line"
             fi
-            models["$env_var"]+="$value "
+            models["$env_var"]+="$sub_value "
         done
     else
         if ! is_ollama_model "$value"; then
