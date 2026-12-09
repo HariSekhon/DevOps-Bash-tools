@@ -123,7 +123,8 @@ models_mlx_tmp="$(mktemp)"
 trap_cmd "rm -f '$markdown_tmp' '$models_default_tmp' '$models_mlx_tmp'"
 
 timestamp "Parsing Markdown Notes for Models"
-"$srcdir/../markdown/markdown_extract_block.sh" 9 shell "$markdown_tmp" |
+"$srcdir/../bin/html_extract_between_tags.sh" "$markdown_tmp" MODELS_START MODELS_END |
+"$srcdir/../markdown/markdown_extract_block.sh" 1 shell |
 "$srcdir/../bin/decomment.sh" |
 #tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_default_tmp" || :
 tee > "$models_default_tmp" ||
@@ -134,7 +135,8 @@ if ! [ -s "$models_default_tmp" ]; then
 fi
 
 timestamp "Parsing Markdown Notes for MLX Models"
-"$srcdir/../markdown/markdown_extract_block.sh" 10 shell "$markdown_tmp" |
+"$srcdir/../bin/html_extract_between_tags.sh" "$markdown_tmp" MODELS_START MODELS_END |
+"$srcdir/../markdown/markdown_extract_block.sh" 2 shell |
 "$srcdir/../bin/decomment.sh" |
 #tee >(if is_verbose; then echo; cat >&2; echo; fi || :) > "$models_mlx_tmp" || :
 tee > "$models_mlx_tmp" ||
