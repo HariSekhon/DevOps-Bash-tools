@@ -26,7 +26,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Launches an Ollama Agent with a given prompt
 
-If no agent if specified, detects and picks the first preferred agent installed
+Infers an agent and model from what's available if none are specified, with priority order based on my experience
+of which AI coding agents are higher quality and more reliable
 
 
 Uses adjacent script:
