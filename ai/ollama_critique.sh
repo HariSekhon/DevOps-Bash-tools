@@ -32,12 +32,7 @@ Uses adjacent script:
 
     ollama_launch.sh
 
-which uses Ollama and the following environment variables:
-
-    AI_AGENT - should be set to one of the Ollama supported AI agents
-    AI_MODEL - inherited by
-    AI_MODEL_NAME
-    AI_MODEL_VERSION
+which uses environment variables such as AI_AGENT and AI_MODEL, see its --help
 
 See the HariSekhon/Knowledge-Base page on Ollama:
 
