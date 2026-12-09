@@ -31,11 +31,11 @@ If no agent if specified, detects and picks the first preferred agent installed
 
 Uses adjacent script:
 
-    ollama_ai_agents_installed.sh
+    ollama_agents_installed.sh
 
 Lists the prioritized agent list:
 
-    ollama_ai_agents_installed.sh --help
+    ollama_agents_installed.sh --help
 
 
 See HariSekhon/Knowledge-Base AI Ollama page for reasonings:
@@ -104,7 +104,7 @@ fi
 if is_blank "$agent"; then
     timestamp "No AI agent specified, will pick first available agent"
     agent="$(
-        "$srcdir/ollama_ai_agents_installed.sh" |
+        "$srcdir/ollama_agents_installed.sh" |
         #grep \
         #     -e 'claude' \
         #     -e 'codex' \
@@ -119,7 +119,7 @@ fi
 
 if is_blank "$model"; then
     timestamp "No AI model specified, will pick first available model"
-    model="$("$srcdir/ollama_ai_models_installed_with_tooling.sh" | head -n 1 || :)"
+    model="$("$srcdir/ollama_models_installed_with_tooling.sh" | head -n 1 || :)"
     if is_blank "$model"; then
         usage "No downloaded AI models found! Is your Ollama setup incomplete?"
     fi
