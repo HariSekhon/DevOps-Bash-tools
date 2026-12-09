@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
-#  args: # don't inline runs as the terminal messes up # ollama_critique.sh ollama_launch.sh
+#  args: # don't run inline as the terminal messes up # ollama_critique.sh ollama_launch.sh
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 17:55:03 +0700 (Tue, 08 Dec 2026)
@@ -9,7 +9,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
