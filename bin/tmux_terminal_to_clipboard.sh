@@ -25,11 +25,12 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux terminal contents to the clipboard for debug paste sharing
 
-You can pass tmux options as args, see tmux_terminal_to_stdout.sh for details
-
 Since your terminal can contain sensitive environment variables with API Keys and Tokens,
 runs all output through anonymize.sh before copying to the clipboard
 to avoid exposing credentials when pasting somewhere
+
+
+You can pass tmux options as args, see tmux_terminal_to_stdout.sh for details
 
 
 Uses adjacent scripts:
