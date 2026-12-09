@@ -73,7 +73,7 @@ else
         # Hermes CLI is broken on succesive runs due to gateway foreground restart bug so exclude it for now
         #
         grep -Fxv \
-             -e 'hermes-desktop' \
+             -e 'hermes' \
              -e 'dsh' \
              -e 'chatgpt' \
              -e 'hermes-desktop' \
