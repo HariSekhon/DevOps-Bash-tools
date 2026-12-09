@@ -105,7 +105,8 @@ download_models(){
 
 is_ollama_model(){
     local arg="$1"
-    [[ "$arg" =~ ^([[:alnum:]_][[:alnum:]_.:-]*/)?([[:alnum:]_][[:alnum:]_-]*/)?[[:alnum:]_][[:alnum:]_.-]*(:[[:alnum:]_][[:alnum:]_.-]*)?$ ]]
+    # allow arbitrarily deep registry/namespace paths (e.g. registry:port/user/model) plus an optional :tag
+    [[ "$arg" =~ ^([[:alnum:]_][[:alnum:]_.:-]*/)*[[:alnum:]_][[:alnum:]_.-]*(:[[:alnum:]_][[:alnum:]_.-]*)?$ ]]
 }
 
 if [ $# -gt 0 ]; then
@@ -191,9 +192,10 @@ upsert_model(){
     fi
 }
 
-while read -r line; do
+# '|| [ -n "$line" ]' so a final line lacking a trailing newline is still processed
+while read -r line || [ -n "$line" ]; do
     if [[ "$line" =~ _MODELS=\"[[:space:]]*$ ]]; then
-        while read -r line2; do
+        while read -r line2 || [ -n "$line2" ]; do
             if [[ "$line2" =~ ^[[:space:]]*\"[^\"]*$ ]]; then
                 break
             fi
@@ -206,9 +208,9 @@ done < "$models_default_tmp"
 if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q '^Apple M'; then
     timestamp "Apple Silicon detected - applying MLX overrides"
     echo >&2
-    while read -r line; do
+    while read -r line || [ -n "$line" ]; do
         if [[ "$line" =~ _MODELS_MLX=\"[^\"]*$ ]]; then
-            while read -r line2; do
+            while read -r line2 || [ -n "$line2" ]; do
                 if [[ "$line2" =~ ^[[:space:]]*\"[[:space:]]*$ ]]; then
                     break
                 fi
