@@ -27,8 +27,7 @@ Dumps the GNU Screen copy buffer contents to stdout
 
 First use the standard Ctrl-[ mode to select the text to copy into the Screen copy buffer
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens,
-before copying to the clipboard
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 
 
 Retains the temp file if this environment variable is set to any value:
