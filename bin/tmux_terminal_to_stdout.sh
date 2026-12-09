@@ -25,7 +25,6 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux terminal contents to stdout
 
-
 Since your terminal can contain sensitive environment variables with API Keys and Tokens,
 runs all output through anonymize.sh before copying to the clipboard
 to avoid exposing credentials when pasting somewhere
