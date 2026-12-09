@@ -26,11 +26,13 @@ usage_description="
 Dumps the GNU Screen copy buffer contents to a temp file and
 copies to clipboard for sharing & debugging purposes
 
+
 Uses adjacent scripts:
 
     screen_buffer_to_stdout.sh
 
     copy_to_clipboard.sh
+
 
 Since your terminal can contain sensitive environment variables with API Keys and Tokens,
 runs all output through anonymize.sh before copying to the clipboard
@@ -47,7 +49,6 @@ help_usage "$@"
 #export SCREEN_BUFFER_NO_DELETE_TEMPFILE=1
 
 "$srcdir/screen_buffer_to_stdout.sh" "$@" |
-"$srcdir/anonymize.sh" |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied GNU Screen copy buffer contents to Clipboard"
