@@ -27,13 +27,16 @@ Dumps the GNU Screen copy buffer contents to stdout
 
 First use the standard Ctrl-[ mode to select the text to copy into the Screen copy buffer
 
+
 Retains the temp file if this environment variable is set to any value:
 
     export SCREEN_BUFFER_NO_DELETE_TEMPFILE=1
 
+
 Used by adjacent script:
 
     screen_buffer_to_clipboard.sh
+
 
 Since your terminal can contain sensitive environment variables with API Keys and Tokens,
 runs all output through anonymize.sh before copying to the clipboard
