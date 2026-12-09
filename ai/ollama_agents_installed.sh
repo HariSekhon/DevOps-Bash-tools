@@ -37,10 +37,10 @@ agent_order=(
     claude
     chatgpt
     dsh
-    hermes  # has successive startup problems documented on the hermes.md page in Knowledge-Base so demoted it
     qwen
     omp
     cline
+    hermes  # Terminal Agent, not Hermes Desktop - but terminal agent has successive startup problems due to gateway restart foreground bug documented on the hermes.md page in Knowledge-Base so demoted it further down the list
     droid
     #kimi  # doesn't have native Ollama integration as of Dec 2026
     muse
