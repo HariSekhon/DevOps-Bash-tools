@@ -106,7 +106,7 @@ if [ "$num_snapshots" -lt 1 ]; then
 fi
 
 while tmutil status | grep -q 'Running = 1'; do
-    timestamp "Time Machine backup is running... waiting for it to finish first to not caused backup failure"
+    timestamp "Time Machine backup is running... waiting for it to finish first to not cause backup failure"
     sleep 30
 done
 
