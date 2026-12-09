@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Dumps the GNU Screen buffer content selection to clipboard for debug paste sharing
+Dumps the GNU Screen copy mode buffer content to clipboard for debug paste sharing
 
 First use the standard 'Ctrl-A + [' mode to select the text to copy into the Screen copy buffer
 
