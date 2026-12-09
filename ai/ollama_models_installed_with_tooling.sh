@@ -39,6 +39,15 @@ model_order=(
     gpt-oss
     deepseek-r1
     devstral
+    mistral
+    deepseek-r1
+    deepseek-coder
+    deepseek-coder-v2
+    glm4
+    glm-ocr
+    glm-4.7-flash
+    nemotron-3.5-lightning
+    muse-glimmer
 )
 
 # shellcheck disable=SC2034,SC2154
@@ -47,7 +56,7 @@ Lists all AI Models available in Ollama that have tooling support
 
 Returns the names that can be used by Ollama, one per line
 
-Written to make it easy to pick an available one if the user doesn't specify which model to use in adjacent scripts
+Written to make it easy to pick an available model if the user doesn't specify which one to use in adjacent scripts
 
 
 My priority ordered list:
