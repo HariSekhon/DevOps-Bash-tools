@@ -58,6 +58,11 @@ check_bin ollama
 
 bash4_required
 
+timestamp "Checking the Ollama server is running"
+echo
+ollama --version
+echo
+
 declare -A models
 
 num_failed_downloads=0
@@ -67,6 +72,7 @@ download_models(){
         die "ERROR: No models extracted"
     fi
 
+    local models_ordered
     models_ordered="$(
         tr '[:space:]' '\n' <<< "${models[@]}" |
         sed '/^[[:space:]]*$/d' |
