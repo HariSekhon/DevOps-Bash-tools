@@ -47,8 +47,12 @@ See HariSekhon/Knowledge-Base AI Ollama page for reasonings:
 
 Environment Variables:
 
-    AI_AGENT    the Ollama name of an installed AI Agent. Assumes you have installed this agent already
-    AI_MODEL    format should be <name>[:<version>] - attempts to infer the first available model if this is not set
+    AI_AGENT            the Ollama name of an installed AI Agent. Assumes you have installed this agent already
+    AI_MODEL            format should be <name>[:<version>] - attempts to infer the first available model with
+                        tooling capability if model is not given by this variable or CLI arg
+    NON_INTERACTIVE=1   when set to \"1\", switches to non-interactive args for each agent where available.
+                        Errors out if the selected agent doesn't have a non-interactive mode
+                        Several of agents such as ChatGPT and Hermes Desktop don't have non-interactive mode
 
 "
 
@@ -59,6 +63,9 @@ usage_args="[--non-interactive] [<agent>] [<model>] <prompt>"
 help_usage "$@"
 
 non_interactive=false
+if [ "${NON_INTERACTIVE:-}" = 1 ]; then
+    non_interactive=true
+fi
 if [ "${1:-}" = "--non-interactive" ]; then
     non_interactive=true
     shift || :
@@ -86,7 +93,7 @@ if [ $# -eq 3 ]; then
     model="$2"
     prompt="$3"
 elif [ $# -eq 2 ]; then
-    model="$1"
+    agent="$1"
     prompt="$2"
 elif [ $# -eq 1 ]; then
     prompt="$1"
@@ -124,6 +131,7 @@ declare -A agent_prompt_args=(
     [opencode]="-p"
     # codex exec runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
     #[codex]="exec"
+    [codex]="--sandbox workspace-write"
     [copilot]="-p"
     [gemini]="-p"
     [kimi]="-p"
@@ -141,7 +149,8 @@ if [ "$non_interactive" = true ]; then
             agent_prompt_args["opencode"]="run"
             ;;
         codex)
-            agent_prompt_args["codex"]="exec"
+            # Codex automatically inherits --cd "$PWD"
+            agent_prompt_args["codex"]="exec --sandbox workspace-write"
             ;;
         droid)
             agent_prompt_args["droid"]="exec"
@@ -162,5 +171,6 @@ if [ "$non_interactive" = true ]; then
 fi
 
 timestamp "Launching Ollama AI Agent '$agent' with model '$model' and prompt: $prompt"
+echo
 set -x
 ollama launch "$agent" --model "$model" -- ${agent_prompt_args[$agent]:+${agent_prompt_args[$agent]}} "$prompt"
