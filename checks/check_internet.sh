@@ -161,7 +161,7 @@ check_https(){
     fi
 }
 
-timestamp "Checking Internet Connectivity"
+timestamp "Checking Internet Connectivity:"
 timestamp "Detecting Default Gateway IP..."
 while :; do
     gateway_ip=$(get_gateway)
