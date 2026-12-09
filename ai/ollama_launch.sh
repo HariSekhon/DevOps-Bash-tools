@@ -140,6 +140,7 @@ declare -A agent_prompt_args=(
     # disable openclaw's red lobster colour which is hard to read on a black terminal
     [openclaw]="agent --agent main --no-color --message"
     # omp takes prompt as first arg, no options needed here
+    # qwen takes prompt as first arg, no options needed here
 )
 
 if [ "$non_interactive" = true ]; then
