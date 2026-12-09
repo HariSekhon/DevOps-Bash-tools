@@ -25,7 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the GNU Screen terminal contents to clipboard for debug paste sharing
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard.
+You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
 
 You can pass screen options as args, see screen_terminal_to_stdout.sh --help for details
 
