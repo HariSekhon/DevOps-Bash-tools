@@ -48,6 +48,13 @@ and prefixes them with Intel-only or Universal extra column to easily distinguis
     Universal      /Applications/Google Chrome.app
     Universal      /Applications/Shazam.app
     Apple Silicon  /Applications/IntelliJ IDEA CE.app
+    Apple Silicon  /Applications/Claude.app
+    Apple Silicon  /Applications/Raycast.app
+    Apple Silicon  /Applications/Xcode.app
+    Apple Silicon  /Applications/Spotify.app
+    Apple Silicon  /Applications/Google Drive.app
+    Apple Silicon  /Applications/Docker.app
+    Apple Silicon  /Applications/ChatGPT.app
     ...
     ...
     ...
