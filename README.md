@@ -1449,6 +1449,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `ollama_download_models.sh` - downloads the best free AI models in Ollama published in my [HariSekhon/Knowledge-Base](https://github.com/HariSekhon/Knowledge-Base) repo's [Ollama](https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md) page. Automatically switches to the MLX optimized models if running on Apple Silicon hardware. Can override which models to download by supplying your own list of models as arguments
 - `ollama_models_total_gb.sh` - summarizes Ollama model count and total disk usage (GB)
 - `ollama_foreach_model.sh` - executes a command for each Ollama model. All arguments become the command template and `{model}` gets replaced with the model name in each iteration
+- `ollama_models_context_lengths.sh` - lists the context lengths for every Ollama model downloaded
 - `ollama_ai_agents_installed.sh` - lists all installed AI Agents supported by Ollama. Returns the names that can be used by the Ollama launch command. Written to make it easy to pick an available one if the user doesn't specify which agent to use in adjacent scripts
 - `ollama_ai_models_installed_with_tooling.sh` - lists all AI Models available in Ollama that have tooling support. Returns the names that can be used by Ollama, one per line. Written to make it easy to pick an available one if the user doesn't specify which model to use in adjacent scripts
 - `ollama_api.sh - queries the [Ollama](https://ollama.com/) API and pretty prints the JSON response
