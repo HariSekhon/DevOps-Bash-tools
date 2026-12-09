@@ -31,7 +31,7 @@ Uses adjacent scripts:
 
     copy_to_clipboard.sh
 
-You can pass screen options as args, see screen_terminal_to_stdout.sh for details
+You can pass tmux options as args, see tmux_terminal_to_stdout.sh for details
 
 
 Since your terminal can contain sensitive environment variables with API Keys and Tokens,
