@@ -24,20 +24,65 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Finds Intel-based apps that will not work after macOS 27 due to the removal of the Rosetta translation layer
+
+Output:
+
+    /System/Applications/App Store.app
+    /Applications/Disk Inventory X.app
+    /System/Applications/Photos.app
+    /System/Applications/FindMy.app
+    /System/Applications/Time Machine.app
+    /System/Applications/Utilities/Activity Monitor.app
+    /System/Applications/Utilities/Disk Utility.app
+    /System/Applications/Utilities/Terminal.app
+    ...
+    ...
+
+Some of these surprised me as these are major apps and system utilities supplied by Apple themselves that millions
+of people will be using as core apps
+
+If you pass a first arg it'll also output Universal apps that run on Intel but should work on macOS 28+ too
+and prefixes them with Intel-only or Universal extra column to easily distinguish them:
+
+    Intel-only   /System/Applications/App Store.app
+    Intel-only   /Applications/Disk Inventory X.app
+    Intel-only   /System/Applications/Photos.app
+    Intel-only   /System/Applications/FindMy.app
+    Intel-only   /System/Applications/Time Machine.app
+    Intel-only   /System/Applications/Utilities/Activity Monitor.app
+    Intel-only   /System/Applications/Utilities/Disk Utility.app
+    Intel-only   /System/Applications/Utilities/Terminal.app
+    Universal    /Applications/Speedtest.app
+    Universal    /Applications/Google Chrome.app
+    Universal    /Applications/Shazam.app
+    ...
+    ...
+    ...
+
+You can also find some apps via Spotlight indexing using this command which is quicker but depends on if Spotlight
+indexing which could be disabled and can miss things and also gives some files and sub-components of apps when usually
+you just want a list of apps to upgrade or replace before macOS 28 breaks them:
+
+    mdfind 'kMDItemExecutableArchitectures == \"x86_64\"'
 "
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args=""
+usage_args="<any_value_to_include_universal_apps>"
 
 help_usage "$@"
 
-num_args 0 "$@"
+max_args 1 "$@"
+
+# any non blank value enables this
+include_universal_apps="${1:-}"
 
 basedirs=(
     /Applications
     /System/Applications
     "$HOME/Applications"
+    /opt/homebrew
+    /usr/local/Cellar  # Homebrew installed apps
 )
 
 find "${basedirs[@]}" -type d -name '*.app' -prune -print0 |
@@ -58,13 +103,20 @@ while IFS= read -r -d '' app; do
 
     archs="$(lipo -archs "$binary" 2>/dev/null)" || continue
 
-    [[ " $archs " == *" x86_64 "* ]] || continue
+    [[ "$archs" == *x86_64* ]] || continue
 
-    if [[ " $archs " == *" arm64 "* ]]; then
+    if [[ "$archs" == *arm64* ]]; then
+        if is_blank "$include_universal_apps"; then
+            continue
+        fi
         type="Universal"
     else
         type="Intel-only"
     fi
 
-    printf '%-12s %s\n' "$type" "$app"
+    if is_blank "$include_universal_apps"; then
+        printf '%-12s %s\n' "$type" "$app"
+    else
+        printf '%s\n' "$app"
+    fi
 done
