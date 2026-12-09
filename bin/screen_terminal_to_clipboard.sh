@@ -26,15 +26,11 @@ usage_description="
 Dumps the GNU Screen terminal contents to a temp file and then
 copies to clipboard for debug paste sharing
 
-
-Uses adjacent scripts:
-
-    screen_terminal_to_stdout.sh
-
-    copy_to_clipboard.sh
-
-
 You can pass screen options as args, see screen_terminal_to_stdout.sh for details
+
+Since your terminal can contain sensitive environment variables with API Keys and Tokens,
+runs all output through anonymize.sh before copying to the clipboard
+to avoid exposing credentials when pasting somewhere
 
 
 If you want to instead copy GNU Screen's copy buffer contents to the system clipboard, you can use this:
@@ -42,9 +38,11 @@ If you want to instead copy GNU Screen's copy buffer contents to the system clip
     screen_buffer_to_clipboard.sh
 
 
-Since your terminal can contain sensitive environment variables with API Keys and Tokens,
-runs all output through anonymize.sh before copying to the clipboard
-to avoid exposing credentials when pasting somewhere
+Uses adjacent scripts:
+
+    screen_terminal_to_stdout.sh
+
+    copy_to_clipboard.sh
 "
 
 # used by usage() in lib/utils.sh
