@@ -63,12 +63,13 @@ usage_args="[--non-interactive] [<agent>] [<model>] <prompt>"
 help_usage "$@"
 
 non_interactive=false
-if [ "${NON_INTERACTIVE:-}" = 1 ]; then
-    non_interactive=true
-fi
 if [ "${1:-}" = "--non-interactive" ]; then
+    timestamp "Running non-interactively via arg"
     non_interactive=true
     shift || :
+elif [ "${NON_INTERACTIVE:-}" = 1 ]; then
+    timestamp "Running non-interactively via environment variable"
+    non_interactive=true
 fi
 
 min_args 1 "$@"
@@ -138,11 +139,12 @@ declare -A agent_prompt_args=(
     [hermes]="chat --query"
     # disable openclaw's red lobster colour which is hard to read on a black terminal
     [openclaw]="agent --agent main --no-color --message"
+    # omp takes prompt as first arg, no options needed here
 )
 
 if [ "$non_interactive" = true ]; then
     case "$agent" in
-        claude|copilot|gemini|hermes|openclaw|qwen)
+        claude|cline|copilot|gemini|hermes|openclaw)
             :  # no change to above agent_prompt_args needed
             ;;
         opencode)
@@ -155,13 +157,21 @@ if [ "$non_interactive" = true ]; then
         droid)
             agent_prompt_args["droid"]="exec"
             ;;
-        dsh)
+        deepseek|deepseek-harness|dsh)
             agent_prompt_args["dsh"]="headless"
+            die "DeepSeek ollama integration runs DeepSeek web not CLI"
+            ;;
+        omp)
+            agent_prompt_args["omp"]="-p"
             ;;
         pi)
             agent_prompt_args["pi"]="--print"
             ;;
-        cline|omp|muse|pool|vscode|chatgpt|hermes-desktop)
+        qwen)
+            agent_prompt_args["qwen"]="-p"
+            ;;
+        #cline|muse|pool|vscode|chatgpt|hermes-desktop)
+        muse|pool|vscode|chatgpt|hermes-desktop)
             die "Agent '$agent' does not have a verified non-interactive one-shot invocation"
             ;;
         *)
