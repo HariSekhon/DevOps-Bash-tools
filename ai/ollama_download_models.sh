@@ -120,6 +120,7 @@ else
 fi
 
 models_default_tmp="$(mktemp)"
+trap_cmd "rm -f '$markdown_tmp' '$models_default_tmp'"
 models_mlx_tmp="$(mktemp)"
 trap_cmd "rm -f '$markdown_tmp' '$models_default_tmp' '$models_mlx_tmp'"
 
