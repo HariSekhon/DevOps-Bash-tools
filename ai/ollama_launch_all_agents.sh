@@ -93,7 +93,6 @@ for agent in "${agents[@]}"; do
     echo "Agent: $agent"
     hr
     echo
-    SECONDS=0
     agent_start_time="$SECONDS"
     time "$srcdir/ollama_launch.sh" "$agent" "$prompt"
     agent_end_time="$SECONDS"
