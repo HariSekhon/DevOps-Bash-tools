@@ -1,4 +1,6 @@
-Please audit this travel tips document above using the full validation instructions.
+Please audit this travel tips document below using the full validation instructions:
+
+<PUT_FILENAME_HERE>
 
 Read the file directly but do not modify the file. Return your findings and proposed Markdown changes only.
 
