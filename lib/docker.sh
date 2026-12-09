@@ -26,6 +26,11 @@ if is_CI; then
     docker_compose_quiet="--quiet"
 fi
 
+is_docker_tag(){
+    local arg
+    [[ "$arg" =~ ^([[:alnum:]./-]+/)?[[:alnum:][:space:]:.-]+$ ]]
+}
+
 is_docker_installed(){
     if type -P docker &>/dev/null; then
         return 0
@@ -122,7 +127,7 @@ declare_if_inside_docker(){
 docker_compose_pull(){
     if [ -z "${KEEPDOCKER:-}" ]; then
         if is_CI || [ -n "${DOCKER_PULL:-}" ]; then
-            VERSION="${version:-}" docker-compose pull $docker_compose_quiet || :
+            VERSION="${version:-}" docker-compose pull ${docker_compose_quiet:+"$docker_compose_quiet"} || :
         fi
     fi
 }
@@ -131,8 +136,7 @@ docker_compose_path_version(){
     local path="$1"
     local dir_base="$2"
     if [ -z "${DOCKER_SERVICE:-}" ]; then
-        echo "Error: \$DOCKER_SERVICE has not been set in environment yet, was check_docker_available() called first?"
-        exit 1
+        die "Error: \$DOCKER_SERVICE has not been set in environment yet, was check_docker_available() called first?"
     fi
     set +e
     local version
@@ -145,8 +149,7 @@ docker_compose_path_version(){
                     )"
     set -e
     if [ -z "$version" ]; then
-        echo "Error: failed to find docker compose path version from path $path for $dir_base!"
-        exit 1
+        die "Error: failed to find docker compose path version from path $path for $dir_base!"
     fi
     echo "$version"
 }
@@ -155,12 +158,10 @@ docker_compose_version_test(){
     local name="${1:-}"
     local version="${2:-}"
     if [ -z "$name" ]; then
-        "ERROR: missing first arg for name to docker_compose_version_test()"
-        exit 1
+        die "ERROR: missing first arg for name to docker_compose_version_test()"
     fi
     if [ -z "$version" ]; then
-        "ERROR: missing second arg for version to docker_compose_version_test()"
-        exit 1
+        die "ERROR: missing second arg for version to docker_compose_version_test()"
     fi
     if [ "$version" = "latest" ]; then
         echo "latest version, fetching latest version from DockerHub master branch"
@@ -175,8 +176,7 @@ docker_compose_version_test(){
     if [[ "$found_version" =~ $version ]]; then
         echo "$name docker version matches expected (found '$found_version', expected '$version')"
     else
-        echo "Docker container version does not match expected version! (found '$found_version', expected '$version')"
-        exit 1
+        die "Docker container version does not match expected version! (found '$found_version', expected '$version')"
     fi
 }
 
@@ -184,8 +184,7 @@ docker_compose_port(){
     local env_var="${1:-}"
     local name="${2:-}"
     if [ -z "$env_var" ]; then
-        echo "ERROR: docker_compose_port() first arg \$1 was not supplied for \$env_var"
-        exit 1
+        die "ERROR: docker_compose_port() first arg \$1 was not supplied for \$env_var"
     fi
     if [ -z "$name" ]; then
         name="$env_var"
@@ -199,13 +198,11 @@ docker_compose_port(){
         env_var="$(sed 's/[^[:alnum:]]/_/g' <<< "$env_var" | tr '[:lower:]' '[:upper:]')_PORT"
     fi
     if [ -z "${DOCKER_SERVICE:-}" ]; then
-        echo "ERROR: \$DOCKER_SERVICE is not set, cannot run docker_compose_port()"
-        exit 1
+        die "ERROR: \$DOCKER_SERVICE is not set, cannot run docker_compose_port()"
     fi
     set +u
     if eval [ -z \$"${env_var}_DEFAULT" ]; then
-        echo "ERROR: ${env_var}_DEFAULT is not set, cannot run docker_compose_port()"
-        exit 1
+        die "ERROR: ${env_var}_DEFAULT is not set, cannot run docker_compose_port()"
     fi
     set -u
     # shellcheck disable=SC2006,SC2116
@@ -213,12 +210,10 @@ docker_compose_port(){
     # shellcheck disable=SC2006,SC2116,SC2046
     export "$env_var"="$(eval docker-compose port "$DOCKER_SERVICE" $`echo "${env_var}_DEFAULT"` | sed 's/.*://')"
     if eval [ -z \$"$env_var" ]; then
-        echo "ERROR: failed to get port mapping for $env_var"
-        exit 1
+        die "ERROR: failed to get port mapping for $env_var"
     fi
     if eval [ -z \$"$env_var" ]; then
-        echo "FAILED got no port mapping for $env_var... did the container crash?"
-        exit 1
+        die "FAILED got no port mapping for $env_var... did the container crash?"
     fi
     if eval ! [[ \$"$env_var" =~ ^[[:digit:]]+$ ]]; then
         echo -n "ERROR: failed to get port mapping for $env_var - non-numeric port '"
