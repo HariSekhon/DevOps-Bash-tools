@@ -26,17 +26,15 @@ usage_description="
 Dumps the GNU Screen copy buffer contents to a temp file and
 copies to clipboard for sharing & debugging purposes
 
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens,
+before copying to the clipboard
+
 
 Uses adjacent scripts:
 
     screen_buffer_to_stdout.sh
 
     copy_to_clipboard.sh
-
-
-Since your terminal can contain sensitive environment variables with API Keys and Tokens,
-runs all output through anonymize.sh before copying to the clipboard
-to avoid exposing credentials when pasting somewhere
 "
 
 # used by usage() in lib/utils.sh
