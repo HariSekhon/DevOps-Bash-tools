@@ -2,7 +2,7 @@
 
 Template AI Prompts used by adajacent AI scripts.
 
-Using a simple substitution of tags like:
+Using a simple `sed` or similar substitution of tags like:
 
 ```text
 <PUT_FILENAMES_HERE>
