@@ -41,6 +41,10 @@ for dir in \
     "$PWD"; do
     [ -d "$dir" ] || continue
     printf '\n%s: %d\n' "$dir" \
-            "$(find "$dir" -name SKILL.md 2>/dev/null | wc -l | tr -d ' ')"
+        "$(
+            find "$dir" -name SKILL.md 2>/dev/null |
+            wc -l |
+            tr -d ' '
+        )"
     find "$dir" -name SKILL.md -print 2>/dev/null
 done
