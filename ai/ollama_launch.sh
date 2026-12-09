@@ -129,14 +129,14 @@ fi
 
 declare -A agent_prompt_args=(
     [claude]="-p"
-    [opencode]="-p"
     # codex exec runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
     #[codex]="exec"
     [codex]="--sandbox workspace-write"
     [copilot]="-p"
     [gemini]="-p"
-    [kimi]="-p"
     [hermes]="chat --query"
+    [kimi]="-p"
+    [opencode]="-p"
     # disable openclaw's red lobster colour which is hard to read on a black terminal
     [openclaw]="agent --agent main --no-color --message"
     # omp takes prompt as first arg, no options needed here
