@@ -119,7 +119,8 @@ declare -A agent_prompt_args=(
     #[codex]="exec"  # runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
     [gemini]="-p"
     [hermes]="chat --query"
-    [openclaw]="agent --agent main --message"
+    # disable openclaw's red lobster colour which is hard to read on a black terminal
+    [openclaw]="agent --agent main --message --no-color tui"
 )
 
 timestamp "Launching Ollama AI Agent '$agent' with model '$model' and prompt: $prompt"
