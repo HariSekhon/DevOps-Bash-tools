@@ -388,7 +388,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `random_string.sh` - prints a random alphanumeric string of a given length
 - `screen_buffer_to_stdout.sh` - dumps the GNU Screen copy buffer contents to stdout
 - `screen_buffer_to_clipboard.sh` - dumps the GNU Screen copy buffercontents to a temp file and copies to clipboard for sharing & debugging purposes
-- `screen_terminal_to_stdout.sh` - dumps the GNU Screen terminal contents to stdout
+- `screen_terminal_to_stdout.sh` - dumps the GNU Screen terminal contents to stdout. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout. You can pass screen options as args
 - `screen_terminal_to_clipboard.sh` - dumps the GNU Screen terminal contents to a temp file and copies to clipboard for sharing & debugging purposes
 - `shields_embed_logo.sh` - base64 encodes a given icon file or url and prints the `logo=...` url parameter you need to add the [shields.io](https://shields.io/) badge url
 - `shorten_clipboard_text.sh` - shortens the text in clipboard to make social media comments shorter. Replaces `and` with `&` and crushes out multiple blank lines. I used this for LinkedIn comments due to the short 1250 character limit
