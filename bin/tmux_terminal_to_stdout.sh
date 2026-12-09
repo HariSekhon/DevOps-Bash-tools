@@ -56,6 +56,7 @@ Since your terminal can contain sensitive environment variables with API Keys an
 runs all output through anonymize.sh before copying to the clipboard
 to avoid exposing credentials when pasting somewhere
 
+
 Uses adjacent script:
 
     anonymize.sh
