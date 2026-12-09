@@ -25,7 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux terminal contents to stdout
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 
 You can pass tmux options as args such as:
 
