@@ -56,7 +56,7 @@ fi |
 # delete blank lines first
 sed '/^[[:space:]]*$/d' |
 # Add periods to the ends of lines if they don't have them so that they becomes demarked sentences
-sed 's/\([^\.]\)$/\1./g' |
+sed 's/\([^\.,]\)$/\1./g' |
 # collapse lines
 tr '\n' ' ' |
 sed 's/\.[[:space:]]*$//' |
