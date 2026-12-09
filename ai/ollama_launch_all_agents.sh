@@ -73,6 +73,6 @@ for agent in "${agents[@]}"; do
     SECONDS=0
     "$srcdir/ollama_launch.sh" "$agent" "$prompt"
     echo
-    timestamp "Agent completed in $SECONDS seconds"
+    timestamp "Agent '$agent' completed in $SECONDS seconds"
     echo
 done
