@@ -27,7 +27,7 @@ Dumps the Tmux copy mode buffer content to clipboard for debug paste sharing
 
 First use the standard Ctrl-B + [ mode to select the text to copy into the Tmux copy buffer
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
 
 
 Uses adjacent scripts:
