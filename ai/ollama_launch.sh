@@ -116,7 +116,8 @@ fi
 declare -A agent_prompt_args=(
     [claude]="-p"
     [opencode]="-p"
-    #[codex]="exec"  # runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
+    # codex exec runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
+    #[codex]="exec"
     [gemini]="-p"
     [hermes]="chat --query"
     # disable openclaw's red lobster colour which is hard to read on a black terminal
