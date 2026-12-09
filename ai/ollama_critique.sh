@@ -26,7 +26,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Launches a local AI Agent to critique given files, which can be supplied as args or stdin
 
-Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass it untrusted
+Uses a PROMPT_TEMPLATE environment variable which defaults to 'prompts/code_review.md'.
+If the template has a <PUT_FILENAME_HERE> placeholder this script will replace it with the quoted filenames from args
+
+Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass in untrusted
 filenames that may trigger the AI to do something catastrophic like deleting your files
 
 Uses adjacent script:
@@ -49,6 +52,14 @@ usage_args="[<filenames>]"
 help_usage "$@"
 
 #num_args 1 "$@"
+
+PROMPT_TEMPLATE_DEFAULT="$srcdir/prompts/code_review.md"
+
+prompt_template="${PROMPT_TEMPLATE:-"$PROMPT_TEMPLATE_DEFAULT"}"
+
+if ! [ -f "$prompt_template" ]; then
+    die "Prompt Template not found: $prompt_template"
+fi
 
 files=()
 
@@ -84,6 +95,6 @@ quoted_filenames="$(printf '"%s" ' "${files[@]}")"
 quoted_filenames="${quoted_filenames% }"
 
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
-prompt="$(sed "s|<PUT_FILENAMES_HERE>|$quoted_filenames|" "$srcdir/prompts/code_review.md")"
+prompt="$(sed "s|<PUT_FILENAMES_HERE>|$quoted_filenames|" "$prompt_template")"
 
 "$srcdir/ollama_launch.sh" "$prompt"
