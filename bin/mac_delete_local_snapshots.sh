@@ -35,6 +35,9 @@ Requires being run as root or having sudo privileges
 You may also want to first run this as your regular user for max space clearing:
 
     emptytrash.sh
+
+WARNING: do not run this during a Time Machine backup as it might cause the backup to fail
+         if it's using a local snapshot for backup consistency that this script will remove part way through
 "
 
 # used by usage() in lib/utils.sh
