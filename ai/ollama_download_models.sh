@@ -90,6 +90,7 @@ download_models(){
         ollama.ai
     "
     "$srcdir/../checks/check_internet.sh"
+    echo
 
     # want splitting because we take multi-model environment variables
     # and models never have spaces in the names
