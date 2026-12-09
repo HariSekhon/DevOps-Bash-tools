@@ -91,3 +91,5 @@ timestamp "Testing $num_models models"
 } |
 column -t -s $'\t' |
 sort -k6,6n
+echo >&2
+timestamp "Completed in $SECONDS seconds"
