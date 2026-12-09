@@ -85,6 +85,8 @@ download_models(){
     echo "$models_ordered"
     echo
 
+    "$srcdir/../checks/check_internet.sh"
+
     # want splitting because we take multi-model environment variables
     # and models never have spaces in the names
     # shellcheck disable=SC2068
