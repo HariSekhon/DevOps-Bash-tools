@@ -194,7 +194,7 @@ upsert_model(){
 while read -r line; do
     if [[ "$line" =~ _MODELS=\"[[:space:]]*$ ]]; then
         while read -r line2; do
-            if [[ "$line2" =~ ^[[:space:]]*\"[[:space:]]*$ ]]; then
+            if [[ "$line2" =~ ^[[:space:]]*\"[^\"]*$ ]]; then
                 break
             fi
             line+="$line2 "
@@ -207,7 +207,7 @@ if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null 
     timestamp "Apple Silicon detected - applying MLX overrides"
     echo >&2
     while read -r line; do
-        if [[ "$line" =~ _MODELS_MLX=\"[[:space:]]*$ ]]; then
+        if [[ "$line" =~ _MODELS_MLX=\"[^\"]*$ ]]; then
             while read -r line2; do
                 if [[ "$line2" =~ ^[[:space:]]*\"[[:space:]]*$ ]]; then
                     break
