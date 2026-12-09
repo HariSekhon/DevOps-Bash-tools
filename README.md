@@ -1437,6 +1437,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 
 `ai/` and `ipaas/` directories:
 
+- `ai/prompts/` - reusable text prompts
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
 - `ollama_download_models.sh` - downloads the best free AI models in Ollama published in my [HariSekhon/Knowledge-Base](https://github.com/HariSekhon/Knowledge-Base) repo's [Ollama](https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md) page. Automatically switches to the MLX optimized models if running on Apple Silicon hardware. Can override which models to download by supplying your own list of models as arguments
 - `ollama_models_total_gb.sh` - summarizes Ollama model count and total disk usage (GB)
