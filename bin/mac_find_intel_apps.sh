@@ -29,7 +29,6 @@ Output:
 
     /System/Applications/App Store.app
     /Applications/Disk Inventory X.app
-    /System/Applications/Photos.app
     /System/Applications/FindMy.app
     /System/Applications/Time Machine.app
     /System/Applications/Utilities/Activity Monitor.app
@@ -75,7 +74,7 @@ help_usage "$@"
 max_args 1 "$@"
 
 # any non blank value enables this
-include_universal_apps="${1:-}"
+include_all_apps="${1:-}"
 
 basedirs=(
     /Applications
@@ -105,20 +104,23 @@ while IFS= read -r -d '' app; do
 
     if [[ "$archs" == *arm64* ]] &&
        [[ "$archs" == *x86_64* ]]; then
-        if is_blank "$include_universal_apps"; then
+        if is_blank "$include_all_apps"; then
             continue
         fi
         type="Universal"
     elif [[ "$archs" == *arm64* ]]; then
+        if is_blank "$include_all_apps"; then
+            continue
+        fi
         type="Apple Silicon"
-        continue
-    elif [[ "$archs" == *x86_64* ]]; then
+    elif [[ "$archs" == *x86_64* ]] ||
+         [[ "$archs" == *i386* ]]; then
         type="Intel-only"
     else
         warn "Unrecognized Arch Type for '$binary': $archs"
     fi
 
-    if is_blank "$include_universal_apps"; then
+    if ! is_blank "$include_all_apps"; then
         printf '%-12s %s\n' "$type" "$app"
     else
         printf '%s\n' "$app"
