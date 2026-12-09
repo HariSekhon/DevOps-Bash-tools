@@ -47,7 +47,7 @@ See HariSekhon/Knowledge-Base AI Ollama page for reasonings:
 
 Environment Variables:
 
-    AI_AGENT    the Ollama name of an installed AI Agent. Assumes you have installed this already
+    AI_AGENT    the Ollama name of an installed AI Agent. Assumes you have installed this agent already
     AI_MODEL    format should be <name>[:<version>] - attempts to infer the first available model if this is not set
 
 "
