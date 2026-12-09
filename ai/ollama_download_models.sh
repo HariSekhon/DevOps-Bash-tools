@@ -19,7 +19,7 @@ set -euo pipefail
 srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC1090,SC1091
-. "$srcdir/lib/docker.sh"  # reusing is_docker_tag for model name validation since it's the same convention
+. "$srcdir/lib/utils.sh"
 
 kb_page="https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md"
 local_page="$srcdir/../../knowledge/ollama.md"
@@ -97,10 +97,15 @@ download_models(){
     timestamp "All AI Model Downloads Completed Successfully"
 }
 
+is_ollama_model(){
+    local arg="$1"
+    [[ "$arg" =~ ^([[:alnum:]_][[:alnum:]_.:-]*/)?([[:alnum:]_][[:alnum:]_-]*/)?[[:alnum:]_][[:alnum:]_.-]*(:[[:alnum:]_][[:alnum:]_.-]*)?$ ]]
+}
+
 if [ $# -gt 0 ]; then
     # build an associative array the same as the markdown load for compatibility
     for model; do
-        if ! is_docker_tag "$model"; then
+        if ! is_ollama_model "$model"; then
             die "Invalid model name given: $model"
         fi
         models["$model"]="$model"
@@ -164,7 +169,7 @@ upsert_model(){
     if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
         die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
     fi
-    if ! is_docker_tag "$value"; then
+    if ! is_ollama_model "$value"; then
         die "Invalid Model Value '$value' Detected in line: $line"
     fi
     models["$env_var"]="$value"
