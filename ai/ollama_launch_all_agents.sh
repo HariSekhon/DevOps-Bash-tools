@@ -23,9 +23,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Launch each installed Ollama AI Agent against a given prompt to test them and prints their total runtime for each one
+Launches each installed Ollama AI Agent against a given prompt to test them
 
-Prints a table of agents vs total times for the same prompt at the end in ascending time order
+Prints a table of agents vs total runtimes in ascending time order,
+which includes their startup overhead for the same prompt
 
 
 This shows which agents have heavyweight startup costs (OpenClaw) vs lighter coding agents like OpenCode and Codex
