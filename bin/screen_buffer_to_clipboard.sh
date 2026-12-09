@@ -28,7 +28,8 @@ Dumps the GNU Screen copy mode buffer content to clipboard for debug paste shari
 First use the standard 'Ctrl-A + [' mode to select the text to copy into the Screen copy buffer,
 use arrows then Space to start selection and Enter to finish selection
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard.
+You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
 
 
 Uses adjacent scripts:
