@@ -32,7 +32,8 @@ Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens,
 before copying to the clipboard
 
 
-If you want to instead copy GNU Screen's copy buffer contents to the system clipboard, you can use this:
+If you want to instead copy the more targeted GNU Screen's copy buffer selection contents to the system clipboard,
+you can use this:
 
     screen_buffer_to_clipboard.sh
 
