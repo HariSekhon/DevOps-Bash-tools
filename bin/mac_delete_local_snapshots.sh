@@ -37,7 +37,7 @@ You may also want to first run this as your regular user for max space clearing:
     emptytrash.sh
 
 Safety latch checks for Time Machine backup-in-progress and waits until it finishes before removing local snapshots
-to avoid causing backup failure in case it's relying on a recent snapshot for backup consistency
+to avoid causing backup failure in case it's relying on the most recent snapshot for backup consistency
 "
 
 # used by usage() in lib/utils.sh
