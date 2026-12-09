@@ -88,7 +88,6 @@ download_models(){
     export CHECK_INTERNET_IMPORTANT_WEBSITES="
         ollama.com
         ollama.ai
-        registry.ollama.ai
     "
     "$srcdir/../checks/check_internet.sh"
 
