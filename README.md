@@ -386,7 +386,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `random_select.sh` - selects one of given args at random. Useful for sampling, running randomized subsets of large test suites etc.
 - `random_number.sh` - prints a random integer between two integer arguments (inclusive)
 - `random_string.sh` - prints a random alphanumeric string of a given length
-- `screen_buffer_to_stdout.sh` - dumps the GNU Screen copy buffer contents to stdout. First use the standard `Ctrl-A + [` mode to select the text to copy into the Screen copy buffer. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
+- `screen_buffer_to_stdout.sh` - dumps the GNU Screen copy mode buffer content to stdout. First use the standard 'Ctrl-A + [' mode to select the text to copy into the Screen copy buffer. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 - `screen_buffer_to_clipboard.sh` - dumps the GNU Screen copy buffer contents to clipboard for debug paste sharing. First use the standard `Ctrl-A + [` mode to select the text to copy into the Screen copy buffer. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard
 - `screen_terminal_to_stdout.sh` - dumps the GNU Screen terminal contents to stdout. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout. You can pass screen options as args
 - `screen_terminal_to_clipboard.sh` - dumps the GNU Screen terminal contents to clipboard for debug paste sharing. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard. You can pass screen options as args, see `screen_terminal_to_stdout.sh --help` for details
