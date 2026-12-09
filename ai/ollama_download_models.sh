@@ -109,7 +109,7 @@ download_models(){
         timestamp "ERROR: $num_failed_downloads models failed to download"
         exit 1
     fi
-    timestamp "All AI Model Downloads Completed Successfully"
+    timestamp "All Ollama AI Model Downloads Completed Successfully"
 }
 
 is_ollama_model(){
