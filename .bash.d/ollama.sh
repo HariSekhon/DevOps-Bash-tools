@@ -24,6 +24,9 @@ export OLLAMA_API_BASE="http://localhost:11434"
 
 if [ -n "${AI_MODEL:-}" ]; then
     export OLLAMA_AI_MODEL="ollama/$AI_MODEL"
+
     export OLLAMA_CHAT_AI_MODEL="ollama_chat/$AI_MODEL"
+
+    # uses the ollama_chat/ prefix to find Ollama for the model
     export OLLAMA_AIDER_AI_MODEL="$OLLAMA_CHAT_AI_MODEL"
 fi
