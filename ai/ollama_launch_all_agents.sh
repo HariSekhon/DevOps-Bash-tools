@@ -64,14 +64,29 @@ else
         agents+=("$agent")
     done < <(
         "$srcdir/ollama_agents_installed.sh" |
-        grep -v -e 'openclaw' \
-                -e 'opencode' \
-                -e 'codex' \
+        # The following agents do not have non-interactive modes to run in this script:
+        #
+        #   chatgpt (due to being a desktop app)
+        #   hermes-desktop
+        #   deepseek-harness  (launches web UI not CLI)
+        #
+        # Hermes CLI is broken on succesive runs due to gateway foreground restart bug so exclude it for now
+        #
+        grep -Fxv \
+             -e 'hermes-desktop' \
+             -e 'dsh' \
+             -e 'chatgpt' \
+             -e 'hermes-desktop' \
+             -e 'vscode' \
+             -e 'pool' \
         || :
     )
 fi
 
 export NON_INTERACTIVE=1
+
+timestamp "Testing ${#agents[@]} Ollama AI Agents"
+echo
 
 for agent in "${agents[@]}"; do
     hr
@@ -79,8 +94,15 @@ for agent in "${agents[@]}"; do
     hr
     echo
     SECONDS=0
-    "$srcdir/ollama_launch.sh" "$agent" "$prompt"
+    agent_start_time="$SECONDS"
+    time "$srcdir/ollama_launch.sh" "$agent" "$prompt"
+    agent_end_time="$SECONDS"
+    agent_seconds="$((agent_end_time - agent_start_time))"
     echo
-    timestamp "Agent '$agent' completed in $SECONDS seconds"
+    timestamp "Agent '$agent' completed successfully in $agent_seconds seconds"
+    echo
     echo
 done
+
+echo
+timestamp "All Ollama AI Agent Tests Completed Successfully in $SECONDS seconds"
