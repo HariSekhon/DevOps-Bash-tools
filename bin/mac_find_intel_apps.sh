@@ -27,13 +27,7 @@ Finds Intel-based apps that will not work after macOS 27 due to the removal of t
 
 Output:
 
-    /System/Applications/App Store.app
     /Applications/Disk Inventory X.app
-    /System/Applications/FindMy.app
-    /System/Applications/Time Machine.app
-    /System/Applications/Utilities/Activity Monitor.app
-    /System/Applications/Utilities/Disk Utility.app
-    /System/Applications/Utilities/Terminal.app
     ...
     ...
 
@@ -43,17 +37,17 @@ of people will be using as core apps
 If you pass a first arg it'll also output Universal apps that run on Intel but should work on macOS 28+ too
 and prefixes them with Intel-only or Universal extra column to easily distinguish them:
 
-    Intel-only   /System/Applications/App Store.app
-    Intel-only   /Applications/Disk Inventory X.app
-    Intel-only   /System/Applications/Photos.app
-    Intel-only   /System/Applications/FindMy.app
-    Intel-only   /System/Applications/Time Machine.app
-    Intel-only   /System/Applications/Utilities/Activity Monitor.app
-    Intel-only   /System/Applications/Utilities/Disk Utility.app
-    Intel-only   /System/Applications/Utilities/Terminal.app
-    Universal    /Applications/Speedtest.app
-    Universal    /Applications/Google Chrome.app
-    Universal    /Applications/Shazam.app
+    Intel-only     /Applications/Disk Inventory X.app
+    Universal      /System/Applications/Photos.app
+    Universal      /System/Applications/FindMy.app
+    Universal      /System/Applications/Time Machine.app
+    Universal      /System/Applications/Utilities/Activity Monitor.app
+    Universal      /System/Applications/Utilities/Disk Utility.app
+    Universal      /System/Applications/Utilities/Terminal.app
+    Universal      /Applications/Speedtest.app
+    Universal      /Applications/Google Chrome.app
+    Universal      /Applications/Shazam.app
+    Apple Silicon  /Applications/IntelliJ IDEA CE.app
     ...
     ...
     ...
@@ -121,7 +115,7 @@ while IFS= read -r -d '' app; do
     fi
 
     if ! is_blank "$include_all_apps"; then
-        printf '%-12s %s\n' "$type" "$app"
+        printf '%-14s %s\n' "$type" "$app"
     else
         printf '%s\n' "$app"
     fi
