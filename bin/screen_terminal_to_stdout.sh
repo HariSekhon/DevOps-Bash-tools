@@ -25,7 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the GNU Screen terminal contents to stdout
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before outputting to stdout
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 
 You can pass screen options as args such as:
 
