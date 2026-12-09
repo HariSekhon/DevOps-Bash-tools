@@ -19,6 +19,8 @@ set -euo pipefail
 srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC1090,SC1091
+. "$srcdir/lib/docker.sh"  # reusing is_docker_tag for model name validation since it's the same convention
+# shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/github.sh"
 
 kb_page="https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md"
@@ -100,6 +102,9 @@ download_models(){
 if [ $# -gt 0 ]; then
     # build an associative array the same as the markdown load for compatibility
     for model; do
+        if ! is_docker_tag "$model"; then
+            die "Invalid model name given: $model"
+        fi
         models["$model"]="$model"
     done
     # run the download and quit, thereby avoiding the complexity in the rest of the script
@@ -161,7 +166,7 @@ upsert_model(){
     if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
         die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
     fi
-    if ! [[ "$value" =~ ^([[:alnum:]]+/)?[[:alnum:][:space:]:.-]+$ ]]; then
+    if ! is_docker_tag "$value"; then
         die "Invalid Model Value '$value' Detected in line: $line"
     fi
     models["$env_var"]="$value"
