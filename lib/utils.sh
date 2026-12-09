@@ -1494,9 +1494,17 @@ warn_if_error_field(){
 #    jq "$@"
 #}
 
+debug_pipe_dump(){
+    if is_debug || is_verbose; then
+        cat >&2
+    else
+        cat >/dev/null
+    fi
+}
+
 # pipe debugging filter commands, straight passthrough whether debug mode is enabled or not
 jq_debug_pipe_dump(){
-    if [ -n "${DEBUG:-}" ]; then
+    if is_debug || is_verbose; then
         data="$(cat)"
         jq -r . <<< "$data" >&2 || :
         cat <<< "$data"
@@ -1506,7 +1514,7 @@ jq_debug_pipe_dump(){
 }
 
 jq_debug_pipe_dump_slurp(){
-    if [ -n "${DEBUG:-}" ]; then
+    if is_debug || is_verbose; then
         data="$(cat)"
         jq -r -s . <<< "$data" >&2 || :
         call <<< "$data"
