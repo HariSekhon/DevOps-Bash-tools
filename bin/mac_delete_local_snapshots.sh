@@ -105,6 +105,11 @@ if [ "$num_snapshots" -lt 1 ]; then
     exit 0
 fi
 
+while tmutil status | grep -q 'Running = 1'; do
+    timestamp "Time Machine backup is running; waiting to delete local snapshots to not caused backup failure"
+    sleep 30
+done
+
 timestamp "Deleting Time Machine Snapshots"
 echo
 
