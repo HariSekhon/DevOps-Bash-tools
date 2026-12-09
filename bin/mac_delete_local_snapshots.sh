@@ -36,8 +36,8 @@ You may also want to first run this as your regular user for max space clearing:
 
     emptytrash.sh
 
-WARNING: do not run this during a Time Machine backup as it might cause the backup to fail
-         if it's using a local snapshot for backup consistency that this script will remove part way through
+Safety latch checks for Time Machine backup-in-progress and waits until it finishes before removing local snapshots
+to avoid causing backup failure in case it's relying on a recent snapshot for backup consistency
 "
 
 # used by usage() in lib/utils.sh
