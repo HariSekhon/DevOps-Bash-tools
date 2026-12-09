@@ -25,6 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the GNU Screen copy buffer contents to clipboard for debug paste sharing
 
+First use the standard Ctrl-[ mode to select the text to copy into the Screen copy buffer
+
 Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard
 
 
