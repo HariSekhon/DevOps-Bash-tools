@@ -65,9 +65,7 @@ agents=()
 if [ "${#@}" -gt 0 ]; then
     agents=("$@")
 else
-    while read -r agent; do
-        agents+=("$agent")
-    done < <(
+    agents_output="$(
         "$srcdir/ollama_agents_installed.sh" |
         # The following agents do not have non-interactive modes to run in this script:
         #
@@ -85,7 +83,10 @@ else
              -e 'vscode' \
              -e 'pool' \
         || :
-    )
+    )"
+    while read -r agent; do
+        agents+=("$agent")
+    done <<< "$agents_output"
 fi
 
 export NON_INTERACTIVE=1
