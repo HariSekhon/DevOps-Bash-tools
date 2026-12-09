@@ -156,7 +156,7 @@ if [ "$non_interactive" = true ]; then
             agent_prompt_args["droid"]="exec"
             ;;
         dsh)
-            agent_prompt_args["dsh"]="--profile headless"
+            agent_prompt_args["dsh"]="headless"
             ;;
         pi)
             agent_prompt_args["pi"]="--print"
