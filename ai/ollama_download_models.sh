@@ -169,10 +169,19 @@ upsert_model(){
     if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
         die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
     fi
-    if ! is_ollama_model "$value"; then
-        die "Invalid Model Value '$value' Detected in line: $line"
+    if [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS$ ]]; then
+        for sub_value in $value; do
+            if ! is_ollama_model "$sub_value"; then
+                die "Invalid Model Value '$sub_value' Detected in line: $line"
+            fi
+            models["$env_var"]+="$value "
+        done
+    else
+        if ! is_ollama_model "$value"; then
+            die "Invalid Model Value '$value' Detected in line: $line"
+        fi
+        models["$env_var"]="$value"
     fi
-    models["$env_var"]="$value"
 }
 
 while read -r line; do
