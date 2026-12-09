@@ -85,6 +85,11 @@ download_models(){
     echo "$models_ordered"
     echo
 
+    export CHECK_INTERNET_IMPORTANT_WEBSITES="
+        ollama.com
+        ollama.ai
+        registry.ollama.ai
+    "
     "$srcdir/../checks/check_internet.sh"
 
     # want splitting because we take multi-model environment variables
