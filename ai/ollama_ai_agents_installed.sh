@@ -30,16 +30,16 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 #   https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
 #
 agent_order=(
-    chatgpt
     opencode
     codex
+    openclaw  # awful red lobster colour palette that is hard to read on a black terminal, pass --no-color tui
     copilot
     claude
+    chatgpt
     dsh
     hermes  # has successive startup problems documented on the hermes.md page in Knowledge-Base so demoted it
     qwen
     omp
-    openclaw  # awful red lobster colour palette that is hard to read on a black terminal, pass --no-color tui
     cline
     droid
     #kimi  # doesn't have native Ollama integration as of Dec 2026
