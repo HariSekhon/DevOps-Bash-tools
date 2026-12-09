@@ -24,20 +24,18 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Executes a command for every Ollama model found
+Executes a command for each Ollama model
 
-All arguments become the command template
+All arguments become the command template and '{model}' gets replaced with the model name in each iteration
+
+
+eg.
+    ${0##*/} ollama show {model}
 
 
 WARNING: do not run any command reading from standard input, otherwise it will consume the model names
          and exit after the first iteration.
          If you really need to read from the terminal read from /dev/tty or similar instead
-
-
-The command template replaces {model} with the model name in each iteration
-
-eg.
-    ${0##*/} ollama show {model}
 "
 
 # used by usage() in lib/utils.sh
