@@ -54,9 +54,15 @@ Environment Variables:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="[<agent>] [<model>] <prompt>"
+usage_args="[--non-interactive] [<agent>] [<model>] <prompt>"
 
 help_usage "$@"
+
+non_interactive=false
+if [ "${1:-}" = "--non-interactive" ]; then
+    non_interactive=true
+    shift || :
+fi
 
 min_args 1 "$@"
 max_args 3 "$@"
@@ -118,11 +124,42 @@ declare -A agent_prompt_args=(
     [opencode]="-p"
     # codex exec runs non-interactively and exits, just pass the prompt as a straight arg for interactive mode
     #[codex]="exec"
+    [copilot]="-p"
     [gemini]="-p"
+    [kimi]="-p"
     [hermes]="chat --query"
     # disable openclaw's red lobster colour which is hard to read on a black terminal
     [openclaw]="agent --agent main --no-color --message"
 )
+
+if [ "$non_interactive" = true ]; then
+    case "$agent" in
+        claude|copilot|gemini|hermes|openclaw|qwen)
+            :  # no change to above agent_prompt_args needed
+            ;;
+        opencode)
+            agent_prompt_args["opencode"]="run"
+            ;;
+        codex)
+            agent_prompt_args["codex"]="exec"
+            ;;
+        droid)
+            agent_prompt_args["droid"]="exec"
+            ;;
+        dsh)
+            agent_prompt_args["dsh"]="--profile headless"
+            ;;
+        pi)
+            agent_prompt_args["pi"]="--print"
+            ;;
+        cline|omp|muse|pool|vscode|chatgpt|hermes-desktop)
+            die "Agent '$agent' does not have a verified non-interactive one-shot invocation"
+            ;;
+        *)
+            die "No non-interactive invocation configured for agent '$agent'"
+            ;;
+    esac
+fi
 
 timestamp "Launching Ollama AI Agent '$agent' with model '$model' and prompt: $prompt"
 set -x
