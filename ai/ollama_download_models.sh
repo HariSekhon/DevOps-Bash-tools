@@ -160,7 +160,7 @@ upsert_model(){
     if ! [[ "$env_var" =~ ^[[:alnum:]_]+_MODELS?$ ]]; then
         die "Invalid Model Environment Variable '$env_var' Detected in line: $line"
     fi
-    if ! [[ "$value" =~ ^[[:alnum:][:space:]:.-]+$ ]]; then
+    if ! [[ "$value" =~ ^([[:alnum:]]+/)?[[:alnum:][:space:]:.-]+$ ]]; then
         die "Invalid Model Value '$value' Detected in line: $line"
     fi
     models["$env_var"]="$value"
