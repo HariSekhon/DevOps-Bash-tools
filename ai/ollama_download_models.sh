@@ -130,11 +130,7 @@ timestamp "Parsing Markdown Notes for Models"
 "$srcdir/../markdown/markdown_extract_block.sh" 1 shell |
 "$srcdir/../bin/decomment.sh" |
 tee "$models_default_tmp" |
-if is_verbose; then
-    cat >&2
-else
-    cat >/dev/null
-fi ||
+debug_pipe_dump ||
 die "Parse Failure on Models"
 
 if ! [ -s "$models_default_tmp" ]; then
@@ -146,11 +142,7 @@ timestamp "Parsing Markdown Notes for MLX Models"
 "$srcdir/../markdown/markdown_extract_block.sh" 2 shell |
 "$srcdir/../bin/decomment.sh" |
 tee "$models_mlx_tmp" |
-if is_verbose; then
-    cat >&2
-else
-    cat >/dev/null
-fi ||
+debug_pipe_dump ||
 die "Parse Failure on Models MLX"
 
 if ! [ -s "$models_mlx_tmp" ]; then
