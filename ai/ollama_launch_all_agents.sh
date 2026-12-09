@@ -66,5 +66,13 @@ fi
 export NON_INTERACTIVE=1
 
 for agent in "${agents[@]}"; do
+    hr
+    echo "Agent: $agent"
+    hr
+    echo
+    SECONDS=0
     "$srcdir/ollama_launch.sh" "$agent" "$prompt"
+    echo
+    timestamp "Agent completed in $SECONDS seconds"
+    echo
 done
