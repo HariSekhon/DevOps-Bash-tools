@@ -40,7 +40,7 @@ for dir in \
     ~/.codex/plugins \
     "$PWD"; do
     [ -d "$dir" ] || continue
-    echo
-    echo "$dir:"
+    printf '\n%s: %d\n' "$dir" \
+            "$(find "$dir" -name SKILL.md 2>/dev/null | wc -l | tr -d ' ')"
     find "$dir" -name SKILL.md -print 2>/dev/null
 done
