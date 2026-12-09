@@ -25,19 +25,26 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Run a command against each AWS region enabled for the current account
 
-You may want to use this to run an AWS CLI command against all regions to find resources or perform scripting across regions
+All arguments become the command template
+
+You may want to use this to run an AWS CLI command against all regions to find resources
+or perform scripting across regions
 
 This is powerful so use carefully!
 
-WARNING: do not run any command reading from standard input, otherwise it will consume the region names and exit after the first iteration
+
+WARNING: do not run any command reading from standard input,
+         otherwise it will consume the region names and exit after the first iteration.
+         If you really need to read something interactively from the terminal then use /dev/tty or similar
+
 
 Requires AWS CLI to be installed and configured and 'aws' to be in the \$PATH
 
-All arguments become the command template
 
 The following command template tokens are replaced in each iteration:
 
 AWS Region:     {region}
+
 
 If \$AWS_ALL_REGIONS is defined and not empty then iterates all regions, even those not enabled for the current account
 
