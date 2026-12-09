@@ -145,8 +145,9 @@ declare -A agent_prompt_args=(
 
 if [ "$non_interactive" = true ]; then
     case "$agent" in
+        # no change to these AI agent's needed agent_prompt_args
         claude|cline|copilot|gemini|hermes|openclaw)
-            :  # no change to above agent_prompt_args needed
+            :
             ;;
         opencode)
             agent_prompt_args["opencode"]="run"
