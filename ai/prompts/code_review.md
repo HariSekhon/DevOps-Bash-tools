@@ -1,0 +1,12 @@
+# Code Review Prompt
+
+Please read the files listed below from disk, analyze their dependencies, and provide a professional code review.
+
+<PUT_FILENAMES_HERE>
+
+Focus on:
+
+Potential bugs or edge-case failures.
+Security vulnerabilities (e.g., injection, unsafe variable expansion).
+Adherence to its language best practices.
+Readability and maintainability.
