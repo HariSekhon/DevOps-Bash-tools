@@ -27,9 +27,14 @@ Run a command for each original non-fork GitHub repo
 
 All arguments become the command template
 
-WARNING: do not run any command reading from standard input, otherwise it will consume the repo names and exit after the first iteration
 
-\$GITHUB_ORGANIZATION / \$GITHUB_USER - the user or organization to iterate the repos on - if not specified then determines the currently authenticated github user from your \$GITHUB_TOKEN
+WARNING: do not run any command reading from standard input,
+         otherwise it will consume the repo names and exit after the first iteration.
+         If you really need to read interactive input read from /dev/tty or similar
+
+\$GITHUB_ORGANIZATION / \$GITHUB_USER - the user or organization to iterate the repos on
+                                        if not specified then determines the currently
+                                        authenticated github user from your \$GITHUB_TOKEN
 
 The command template replaces the following for convenience in each iteration:
 
