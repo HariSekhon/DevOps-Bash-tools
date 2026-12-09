@@ -78,10 +78,10 @@ if [ $# -eq 3 ]; then
     fi
     shopt -u nocasematch
 elif [ $# -eq 2 ]; then
-    markdown="$2"
+    block_type="$2"
+    markdown="-"
 elif [ $# -eq 1 ]; then
-    # use standard input to act like a standard unix filter program for versatility
-    markdown="/dev/stdin"
+    markdown="-"
 else
     usage "Wrong number of args given"
 fi
