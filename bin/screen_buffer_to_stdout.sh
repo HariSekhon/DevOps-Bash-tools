@@ -28,7 +28,8 @@ Dumps the GNU Screen copy mode buffer content to stdout
 First use the standard 'Ctrl-A + [' mode to select the text to copy into the Screen copy buffer,
 use arrows then Space to start selection and Enter to finish selection
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout.
+You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
 
 
 Retains the temp file if this environment variable is set to any value:
@@ -66,4 +67,8 @@ fi
 screen -X writebuf "$tmpfile" "$@"
 
 cat "$tmpfile" |
-"$srcdir/anonymize.sh"
+if is_blank "${NO_ANONYMIZE:-}"; then
+    "$srcdir/anonymize.sh"
+else
+    cat
+fi
