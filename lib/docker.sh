@@ -27,7 +27,7 @@ if is_CI; then
 fi
 
 is_docker_tag(){
-    local arg
+    local arg="$1"
     [[ "$arg" =~ ^([[:alnum:]./-]+/)?[[:alnum:][:space:]:.-]+$ ]]
 }
 
