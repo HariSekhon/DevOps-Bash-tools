@@ -33,7 +33,7 @@ before copying to the clipboard
 
 
 If you want to instead copy the more targeted GNU Screen's copy buffer selection contents to the system clipboard,
-you can use this:
+you can use this adjacent script instead:
 
     screen_buffer_to_clipboard.sh
 
