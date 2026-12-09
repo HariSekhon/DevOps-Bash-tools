@@ -69,7 +69,7 @@ num_models="$(
 timestamp "Testing $num_models models"
 
 {
-    tr ' ' '\t' <<< 'Model Input_Tokens Output_Tokens Input_Tokens/sec Output_Tokens/sec Total_Seconds Load_Seconds'
+    tr ' ' '\t' <<< 'Model Input_Tokens Output_Tokens Input_Tokens/sec Output_Tokens/sec Total_Seconds Runtime_Seconds Load_Seconds'
 
     while read -r model; do
         is_blank "$model" && continue
@@ -84,6 +84,7 @@ timestamp "Testing $num_models models"
             (.prompt_eval_count / .prompt_eval_duration * 1000000000),
             (.eval_count / .eval_duration * 1000000000),
             (.total_duration / 1000000000),
+            ( (.total_duration - .load_duration) / 1000000000),
             (.load_duration / 1000000000)
         ] | @tsv'
     done <<< "$models"
