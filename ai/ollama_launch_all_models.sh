@@ -65,15 +65,16 @@ models=()
 if [ "${#@}" -gt 0 ]; then
     models=("$@")
 else
-    while read -r model; do
-        models+=("$model")
-    done < <(
+    models_output="$(
         "$srcdir/ollama_models_installed_with_tooling.sh" #|
         # The following models do not work properly and are excluded
         #
         #grep -Fxv \
         #|| :
-    )
+    )"
+    while IFS= read -r model; do
+        models+=("$model")
+    done <<< "$models_output"
 fi
 
 export NON_INTERACTIVE=1
