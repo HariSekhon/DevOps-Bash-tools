@@ -108,7 +108,7 @@ check_gateway() {
     if ping -c "$ping_count" -W "$ping_timeout" "$gateway_ip" &>/dev/null; then
         timestamp "OK: Gateway IP reachable"
     else
-        timestamp "FAIL: Gateway IP '$gateway_ip' unreachable (skipping as some routers are configured to just not respond to ping)"
+        timestamp "FAIL: Gateway IP '$gateway_ip' unreachable (ignoring as some routers are configured to just not respond to ping)"
         return 1
     fi
 }
