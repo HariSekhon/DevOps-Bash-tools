@@ -121,7 +121,7 @@ declare -A agent_prompt_args=(
     [gemini]="-p"
     [hermes]="chat --query"
     # disable openclaw's red lobster colour which is hard to read on a black terminal
-    [openclaw]="agent --agent main --no-color tui --message"
+    [openclaw]="agent --agent main --no-color --message"
 )
 
 timestamp "Launching Ollama AI Agent '$agent' with model '$model' and prompt: $prompt"
