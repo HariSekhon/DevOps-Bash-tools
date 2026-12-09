@@ -25,5 +25,9 @@
 alias ai="cd $bash_tools/ai"
 alias aic="ai_critique.sh"
 
-export AI_MODEL_DEFAULT="qwen4:35b-a3b-nvfp4"
+export AI_MODEL_NAME_DEFAULT="qwen4"
+export AI_MODEL_VERSION_DEFAULT="35b-a3b-nvfp4"
+
+export AI_MODEL_DEFAULT="$AI_MODEL_NAME_DEFAULT:$AI_MODEL_VERSION_DEFAULT"
+
 export AI_MODEL="$AI_MODEL_DEFAULT"
