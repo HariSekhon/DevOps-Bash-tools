@@ -25,7 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux copy mode buffer content to clipboard for debug paste sharing
 
-First use the standard Ctrl-B + [ mode to select the text to copy into the Tmux copy buffer
+First use the standard 'Ctrl-B + [' mode to select the text to copy into the Screen copy buffer,
+use arrows then Space to start selection and Space again to finish selection
 
 Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
 
