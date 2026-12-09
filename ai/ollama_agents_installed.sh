@@ -35,6 +35,7 @@ agent_order=(
     copilot
     claude
     qwen
+    pi
     omp
     cline
     openclaw  # awful red lobster colour palette that is hard to read on a black terminal, pass --no-color tui
@@ -44,7 +45,6 @@ agent_order=(
     droid
     #kimi  # doesn't have native Ollama integration as of Dec 2026
     muse
-    pi
     pool
     vscode
 )
