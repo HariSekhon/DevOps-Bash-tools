@@ -25,7 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the GNU Screen copy buffer contents to stdout
 
-First use the standard Ctrl-[ mode to select the text to copy into the Screen copy buffer
+First use the standard 'Ctrl-A + [' mode to select the text to copy into the Screen copy buffer
 
 Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 
