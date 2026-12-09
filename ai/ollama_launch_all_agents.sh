@@ -112,10 +112,12 @@ timestamp "All ${#agents[@]} Ollama AI Agent Tests Completed Successfully in $SE
 echo
 
 echo
-printf 'Agent\tTime_in_Seconds\n'
-for agent in "${agents[@]}"; do
-    printf '%-s\t%s\n' "$agent" "${timings[$agent]}"
-done |
+{
+    printf 'Agent\tTime_in_Seconds\n'
+    for agent in "${agents[@]}"; do
+        printf '%-s\t%s\n' "$agent" "${timings[$agent]}"
+    done
+} |
 column -t |
 {
     # trick to not sort the header
