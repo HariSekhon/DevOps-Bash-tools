@@ -55,8 +55,7 @@ while read -r model; do
     cmd=("${cmd[@]//\{model\}/$model}")
     # need eval'ing to able to inline quoted script
     # shellcheck disable=SC2294
-    #eval "${cmd[@]}"
-    "${cmd[@]}"
+    eval "${cmd[@]}"
     echo >&2
 done < <(
     ollama list |
