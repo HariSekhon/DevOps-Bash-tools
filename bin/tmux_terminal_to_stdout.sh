@@ -26,9 +26,9 @@ usage_description="
 Dumps the Tmux terminal contents to stdout
 
 
-Used by adjacent script:
-
-    tmux_terminal_to_clipboard.sh
+Since your terminal can contain sensitive environment variables with API Keys and Tokens,
+runs all output through anonymize.sh before copying to the clipboard
+to avoid exposing credentials when pasting somewhere
 
 
 You can pass screen options as args such as:
@@ -52,9 +52,9 @@ See window numbers using your 'Ctrl-B + w' hotkey combo or in stdout via these c
         tmux list-windows -a -F '#{session_name}:#{window_index}: #{window_name}'
 
 
-Since your terminal can contain sensitive environment variables with API Keys and Tokens,
-runs all output through anonymize.sh before copying to the clipboard
-to avoid exposing credentials when pasting somewhere
+Used by adjacent script:
+
+    tmux_terminal_to_clipboard.sh
 
 
 Uses adjacent script:
