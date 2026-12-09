@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Dumps the GNU Screen copy buffer contents to clipboard for debug paste sharing
+Dumps the GNU Screen buffer content selection to clipboard for debug paste sharing
 
 First use the standard 'Ctrl-A + [' mode to select the text to copy into the Screen copy buffer
 
@@ -49,4 +49,4 @@ help_usage "$@"
 "$srcdir/screen_buffer_to_stdout.sh" "$@" |
 "$srcdir/copy_to_clipboard.sh"
 
-timestamp "Copied GNU Screen copy buffer contents to Clipboard"
+timestamp "Copied GNU Screen buffer content selection to Clipboard"
