@@ -123,7 +123,7 @@ models_default_tmp="$(mktemp)"
 models_mlx_tmp="$(mktemp)"
 trap_cmd "rm -f '$markdown_tmp' '$models_default_tmp' '$models_mlx_tmp'"
 
-# have pinned block extraction between HTML comments MODELS_START and MODELS_END
+# have pinned block extraction between HTML comments MODELS_START and MODELS_END specifically put as anchors
 # so the code block indexes will not change as the rest of the markdown doc is updated
 timestamp "Parsing Markdown Notes for Models"
 "$srcdir/../bin/html_extract_between_tags.sh" "$markdown_tmp" MODELS_START MODELS_END |
