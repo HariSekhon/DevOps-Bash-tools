@@ -28,7 +28,7 @@ Launch each installed Ollama AI Agent against a given prompt to test them
 
 By default iterates the list of installed AI Agents determined from adjacent script:
 
-    ollama_ai_agents_installed.sh
+    ollama_agents_installed.sh
 
 
 User can specify a list of agents on the command line ias args,
