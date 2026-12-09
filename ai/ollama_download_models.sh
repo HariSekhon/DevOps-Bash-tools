@@ -208,7 +208,7 @@ if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null 
     echo >&2
     while read -r line; do
         upsert_model "$line"
-    done < <(grep "_MODEL_MLX=" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/_MODEL=/' || :)
+    done < <(grep -E "_MODELS?_MLX=" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/_MODEL=/' || :)
 fi
 
 download_models
