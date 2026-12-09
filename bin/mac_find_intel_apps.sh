@@ -23,7 +23,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Finds Intel-based apps that will not work after macOS 27 due to the removal of the Rosetta translation layer
+Finds Intel-based apps that will not work in macOS 28 onwards due to the removal of the Rosetta translation layer
+
 
 Output:
 
@@ -31,8 +32,6 @@ Output:
     ...
     ...
 
-Some of these surprised me as these are major apps and system utilities supplied by Apple themselves that millions
-of people will be using as core apps
 
 If you pass a first arg it'll also output Universal apps that run on Intel but should work on macOS 28+ too
 and prefixes them with Intel-only or Universal extra column to easily distinguish them:
@@ -58,6 +57,7 @@ and prefixes them with Intel-only or Universal extra column to easily distinguis
     ...
     ...
     ...
+
 
 You can also find some apps via Spotlight indexing using this command which is quicker but depends on if Spotlight
 indexing which could be disabled and can miss things and also gives some files and sub-components of apps when usually
