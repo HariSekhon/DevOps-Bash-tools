@@ -25,7 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the mac Terminal frontmost window contents to the clipboard for debug paste sharing
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
 
 
 Uses adjacent scripts:
