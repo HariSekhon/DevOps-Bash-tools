@@ -389,7 +389,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `screen_buffer_to_stdout.sh` - dumps the GNU Screen copy buffer contents to stdout
 - `screen_buffer_to_clipboard.sh` - dumps the GNU Screen copy buffercontents to a temp file and copies to clipboard for sharing & debugging purposes
 - `screen_terminal_to_stdout.sh` - dumps the GNU Screen terminal contents to stdout. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout. You can pass screen options as args
-- `screen_terminal_to_clipboard.sh` - dumps the GNU Screen terminal contents to a temp file and copies to clipboard for sharing & debugging purposes
+- `screen_terminal_to_clipboard.sh` - dumps the GNU Screen terminal contents to clipboard for debug paste sharing. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard. You can pass screen options as args, see `screen_terminal_to_stdout.sh --help` for details
 - `shields_embed_logo.sh` - base64 encodes a given icon file or url and prints the `logo=...` url parameter you need to add the [shields.io](https://shields.io/) badge url
 - `shorten_clipboard_text.sh` - shortens the text in clipboard to make social media comments shorter. Replaces `and` with `&` and crushes out multiple blank lines. I used this for LinkedIn comments due to the short 1250 character limit
 - `shorten_text_selection.sh` - shortens the selected text in the prior window. Faster way to use the above without having to copy and paste clipboard manually
