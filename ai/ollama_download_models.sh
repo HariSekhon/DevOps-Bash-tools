@@ -20,8 +20,6 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/docker.sh"  # reusing is_docker_tag for model name validation since it's the same convention
-# shellcheck disable=SC1090,SC1091
-. "$srcdir/lib/github.sh"
 
 kb_page="https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md"
 local_page="$srcdir/../../knowledge/ollama.md"
