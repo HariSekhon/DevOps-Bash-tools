@@ -47,5 +47,5 @@ usage_args="[<tmux_options>]"
 
 help_usage "$@"
 
-tmux capture-pane -p -S - "$@" |
+tmux show-buffer "$@" |
 "$srcdir/anonymize.sh"
