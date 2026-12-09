@@ -216,7 +216,7 @@ if type -P sysctl &>/dev/null && sysctl -n machdep.cpu.brand_string 2>/dev/null 
             done
         fi
         upsert_model "$line"
-    done < <(grep -E "_MODELS?_MLX=" "$models_mlx_tmp" | sed 's/_MODEL_MLX=/_MODEL=/' || :)
+    done < <(grep -E "_MODELS?_MLX=" "$models_mlx_tmp" | sed 's/\(_MODELS*\)_MLX=/\1=/' || :)
 fi
 
 download_models
