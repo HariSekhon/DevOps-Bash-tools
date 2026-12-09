@@ -108,6 +108,7 @@ if [ $# -gt 0 ]; then
 fi
 
 markdown_tmp="$(mktemp)"
+trap_cmd "rm -f '$markdown_tmp'"
 if [ -f "$local_page" ]; then
     timestamp "Using local markdown page: $local_page"
     cp "$local_page" "$markdown_tmp"
