@@ -39,7 +39,7 @@ agent_order=(
     hermes  # has successive startup problems documented on the hermes.md page in Knowledge-Base so demoted it
     qwen
     omp
-    openclaw  # awful red lobster colour palette that is hard to read on a black terminal
+    openclaw  # awful red lobster colour palette that is hard to read on a black terminal, pass --no-color tui
     cline
     droid
     #kimi  # doesn't have native Ollama integration as of Dec 2026
