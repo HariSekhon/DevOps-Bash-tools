@@ -68,7 +68,7 @@ you just want a list of apps to upgrade or replace before macOS 28 breaks them:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<any_value_to_include_universal_apps>"
+usage_args="<any_value_to_show_all_app_types>"
 
 help_usage "$@"
 
@@ -103,13 +103,15 @@ while IFS= read -r -d '' app; do
 
     archs="$(lipo -archs "$binary" 2>/dev/null)" || continue
 
-    [[ "$archs" == *x86_64* ]] || continue
-
-    if [[ "$archs" == *arm64* ]]; then
+    if [[ "$archs" == *arm64* ]] &&
+       [[ "$archs" == *x86_64* ]]; then
         if is_blank "$include_universal_apps"; then
             continue
         fi
         type="Universal"
+    elif [[ "$archs" == *arm64* ]]; then
+        type="Apple Silicon"
+        continue
     else
         type="Intel-only"
     fi
