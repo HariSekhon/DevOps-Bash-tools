@@ -52,7 +52,9 @@ alias be3=bashrc3
 alias se=screenrc
 alias ve=vimrc
 alias creds='$EDITOR ~/.env/creds'
-alias pbc=pbcopy
+#alias pbc=pbcopy
+# this slurps an arg if given or stdin otherwise
+alias pbc=copy_to_clipboard.sh
 alias pbp=pbpaste
 # keep emacs with no window, use terminal, not X, otherwise I'd run xemacs...
 #alias emacs="emacs -nw"
