@@ -37,37 +37,29 @@ help_usage "$@"
 
 num_args 0 "$@"
 
-models=()
-context_lengths=()
-model_width=0
-context_width=0
+model_width=30
+context_width=7
+
+{
+
+printf "%-${model_width}s\\t%${context_width}s\\n" "Model" "Context_Length"
 
 while read -r model; do
     context_length="$(
         ollama show "$model" --verbose |
         awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3}'
     )"
-    models+=("$model")
-    context_lengths+=("$context_length")
-    if [ "${#model}" -gt "$model_width" ]; then
-        model_width="${#model}"
-        timestamp "updating model width: $model_width"
-    fi
-    if [ "${#context_length}" -gt "$context_width" ]; then
-        context_width="${#context_length}"
-        timestamp "updating context width: $context_width"
-    fi
+    printf "%-${model_width}s\\t%${context_width}s\\n" "$model" "$context_length"
 done < <(
     ollama list |
     tail -n +2 |
     awk '{print $1}'
 )
-
-printf "%-${model_width}s\\t%${context_width}s\\n" "Model" "Context_Length"
-
-for i in "${!models[@]}"; do
-    model="${models[$i]}"
-    context_length="${context_lengths[$i]}"
-    printf "%-${model_width}s\\t%${context_width}s\\n" "$model" "$context_length"
-done |
-sort -k2nr
+} |
+#column -t |
+{
+    # trick to not sort the header
+    IFS= read -r header
+    printf '%s\n' "$header"
+    sort -k2nr
+}
