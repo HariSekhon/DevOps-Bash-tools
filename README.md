@@ -387,7 +387,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `random_number.sh` - prints a random integer between two integer arguments (inclusive)
 - `random_string.sh` - prints a random alphanumeric string of a given length
 - `screen_buffer_to_stdout.sh` - dumps the GNU Screen copy buffer contents to stdout
-- `screen_buffer_to_clipboard.sh` - dumps the GNU Screen copy buffercontents to a temp file and copies to clipboard for sharing & debugging purposes
+- `screen_buffer_to_clipboard.sh` - dumps the GNU Screen copy buffer contents to clipboard for debug paste sharing. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard
 - `screen_terminal_to_stdout.sh` - dumps the GNU Screen terminal contents to stdout. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout. You can pass screen options as args
 - `screen_terminal_to_clipboard.sh` - dumps the GNU Screen terminal contents to clipboard for debug paste sharing. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to the clipboard. You can pass screen options as args, see `screen_terminal_to_stdout.sh --help` for details
 - `shields_embed_logo.sh` - base64 encodes a given icon file or url and prints the `logo=...` url parameter you need to add the [shields.io](https://shields.io/) badge url
