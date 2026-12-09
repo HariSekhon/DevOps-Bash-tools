@@ -89,8 +89,10 @@ download_models(){
         ollama.com
         ollama.ai
     "
-    "$srcdir/../checks/check_internet.sh"
-    echo
+    if is_blank "${NO_INTERNET_CHECK:-}"; then
+        "$srcdir/../checks/check_internet.sh"
+        echo
+    fi
 
     # want splitting because we take multi-model environment variables
     # and models never have spaces in the names
