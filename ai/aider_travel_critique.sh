@@ -34,6 +34,12 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+# inline
 prompt="$(sed "s|<PUT_FILENAME*_HERE>|$*|g" "$srcdir/prompts/travel.md")"
+# vs passing file
+#tmp="$(mktemp)"
+#trap_cmd "rm -f '$tmp'"
+#sed "s|<PUT_FILENAME*_HERE>|$*|g" "$srcdir/prompts/travel.md" > "$tmp"
+#prompt="$tmp"
 
 "$srcdir/aider.sh" "$prompt"
