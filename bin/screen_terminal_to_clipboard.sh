@@ -23,8 +23,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Dumps the GNU Screen terminal contents to a temp file and
-copies to clipboard for sharing & debugging purposes
+Dumps the GNU Screen terminal contents to a temp file and then
+copies to clipboard for debug paste sharing
 
 Uses adjacent scripts:
 
