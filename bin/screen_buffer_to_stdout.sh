@@ -27,6 +27,9 @@ Dumps the GNU Screen copy buffer contents to stdout
 
 First use the standard Ctrl-[ mode to select the text to copy into the Screen copy buffer
 
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens,
+before copying to the clipboard
+
 
 Retains the temp file if this environment variable is set to any value:
 
@@ -37,10 +40,9 @@ Used by adjacent script:
 
     screen_buffer_to_clipboard.sh
 
+Uses adjacent script:
 
-Since your terminal can contain sensitive environment variables with API Keys and Tokens,
-runs all output through anonymize.sh before copying to the clipboard
-to avoid exposing credentials when pasting somewhere
+    anonymize.sh
 "
 
 # used by usage() in lib/utils.sh
