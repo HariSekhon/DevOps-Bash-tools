@@ -36,6 +36,7 @@ $HOME/.ivy
 $HOME/.ivy2
 $HOME/.m2
 $HOME/.minikube
+$HOME/.ollama/models
 $HOME/.sbt
 $HOME/Downloads/TV
 $HOME/Downloads/Transmission
