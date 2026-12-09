@@ -60,7 +60,7 @@ if [ "${#@}" -gt 0 ]; then
 else
     while read -r agent; do
         agents+=("$agent")
-    done < <("$srcdir/ollama_ai_agents_installed.sh")
+    done < <("$srcdir/ollama_agents_installed.sh")
 fi
 
 export NON_INTERACTIVE=1
