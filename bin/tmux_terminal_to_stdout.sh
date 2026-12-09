@@ -25,7 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux terminal contents to stdout
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
+Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout.
+You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
 
 You can pass tmux options as args such as:
 
@@ -65,4 +66,8 @@ usage_args="[<tmux_options>]"
 help_usage "$@"
 
 tmux capture-pane -p -S - "$@" |
-"$srcdir/anonymize.sh"
+if is_blank "${NO_ANONYMIZE:-}"; then
+    "$srcdir/anonymize.sh"
+else
+    cat
+fi
