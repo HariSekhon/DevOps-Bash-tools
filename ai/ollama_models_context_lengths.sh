@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Lists the context lengths for every Ollama model downloaded
+Lists downloaded Ollama model context lengths in descending order
 "
 
 # used by usage() in lib/utils.sh
