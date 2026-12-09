@@ -44,4 +44,6 @@ done < <(
     ollama list |
     tail -n +2 |
     awk '{print $1}'
-)
+) |
+column -t |
+sort -k2nr
