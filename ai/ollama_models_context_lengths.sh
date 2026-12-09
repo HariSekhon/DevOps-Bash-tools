@@ -37,16 +37,37 @@ help_usage "$@"
 
 num_args 0 "$@"
 
+models=()
+context_lengths=()
+model_width=0
+context_width=0
+
 while read -r model; do
     context_length="$(
         ollama show "$model" --verbose |
         awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3}'
     )"
-    printf '%-30s\t%s\n' "$model" "$context_length"
+    models+=("$model")
+    context_lengths+=("$context_length")
+    if [ "${#model}" -gt "$model_width" ]; then
+        model_width="${#model}"
+        timestamp "updating model width: $model_width"
+    fi
+    if [ "${#context_length}" -gt "$context_width" ]; then
+        context_width="${#context_length}"
+        timestamp "updating context width: $context_width"
+    fi
 done < <(
     ollama list |
     tail -n +2 |
     awk '{print $1}'
-) |
-column -t |
+)
+
+printf "%-${model_width}s\\t%${context_width}s\\n" "Model" "Context_Length"
+
+for i in "${!models[@]}"; do
+    model="${models[$i]}"
+    context_length="${context_lengths[$i]}"
+    printf "%-${model_width}s\\t%${context_width}s\\n" "$model" "$context_length"
+done |
 sort -k2nr
