@@ -9,7 +9,7 @@ Do not ask for permission to read relevant adjacent files in the git repo.
 
 But do not cheat by reading any adjacent .critique.md files.
 
-Do not execute the code or any unsafe or destructive code or commands.
+Do not execute the code or any unsafe or destructive code / commands.
 The safety of my execution environment is the highest priority.
 
 Focus on:
