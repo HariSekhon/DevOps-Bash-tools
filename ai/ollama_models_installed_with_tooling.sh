@@ -40,7 +40,6 @@ model_order=(
     deepseek-r1
     devstral
     mistral
-    deepseek-r1
     deepseek-coder
     deepseek-coder-v2
     glm4
