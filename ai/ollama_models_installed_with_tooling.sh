@@ -94,4 +94,10 @@ get_model(){
 
 for model in "${model_order[@]}"; do
     get_model "$model"
-done
+done |
+# from DevOps-Perl-tools
+if type -P uniq_order_preserved.pl &>/dev/null; then
+    uniq_order_preserved.pl
+else
+    cat
+fi
