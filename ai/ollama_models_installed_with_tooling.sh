@@ -42,7 +42,7 @@ model_order=(
     mistral
     #deepseek-coder     # does not support tools
     #deepseek-coder-v2  # does not support tools
-    glm4
+    glm4  # decent
     #glm-ocr  # horrible hallucinations
     glm-4.7-flash
     nemotron-3.5-lightning
