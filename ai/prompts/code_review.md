@@ -4,9 +4,11 @@ Please read the files listed below from disk, analyze their dependencies, and pr
 
 <PUT_FILENAMES_HERE>
 
-You are approved to read the files in the git repo containing these files. Do not ask for permission to read the related adjacent files in the git repo.
+You are approved to read the files in the git repo containing these files.
+Do not ask for permission to read the related adjacent files in the git repo.
 
 Do not execute the code or any unsafe or destructive code or commands.
+The safety of my execution environment is the highest priority.
 
 Focus on:
 
