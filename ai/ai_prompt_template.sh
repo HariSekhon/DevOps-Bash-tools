@@ -120,6 +120,7 @@ find_filepath(){
 timestamp "Looking for template matching search term: *${template_substring}*"
 template="$(find_filepath "$template_substring" "${prompt_template_locations[@]}")"
 timestamp "Found template path: $template"
+echo >&2
 
 paths_string="$(
     tr ':' '\n' <<< "$PATH" |
@@ -154,9 +155,11 @@ if [ $# -gt 0 ]; then
         file_basenames+=( "$( basename "$filepath" )" )
     done
 fi
+echo >&2
 
 timestamp "Outputting file and prompt template basenames in first line"
 timestamp "because these instruct the session names in AI Desktop agents"
+echo >&2
 timestamp "Replacing filenames in template"
 
 echo >&2
