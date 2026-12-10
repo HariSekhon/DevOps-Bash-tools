@@ -68,8 +68,8 @@ Example:
     ${0##*/} travel korea
 
     which resolves to the $srcdir/prompts/travel.md AI prompt template
-    and the south-korea.md filepath under my Knowledge-Base local repo checkout's travel/ directory
-    which gets injected into the template and then the whole result copied into the system clipboard
+    and /Users/hari/github/knowledge/travel/south-korea.md from my Knowledge-Base local repo checkout
+    which gets injected into the template before it's copied into the clipboard
 
 
 See the HariSekhon/Knowledge-Base pages on AI and the best Desktop AI Agents I used this with:
