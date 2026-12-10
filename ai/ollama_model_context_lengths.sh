@@ -40,6 +40,12 @@ num_args 0 "$@"
 model_width=30
 context_width=7
 
+models="$(
+    ollama list |
+    tail -n +2 |
+    awk '{print $1}'
+)"
+
 {
 
 printf "%-${model_width}s\\t%${context_width}s\\n" "Model" "Context_Length"
@@ -50,11 +56,7 @@ while read -r model; do
         awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3}'
     )"
     printf "%-${model_width}s\\t%${context_width}s\\n" "$model" "$context_length"
-done < <(
-    ollama list |
-    tail -n +2 |
-    awk '{print $1}'
-)
+done <<< "$models"
 } |
 #column -t |
 {
