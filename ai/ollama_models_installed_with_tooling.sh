@@ -40,8 +40,8 @@ model_order=(
     deepseek-r1
     devstral
     mistral
-    deepseek-coder
-    deepseek-coder-v2
+    #deepseek-coder     # does not support tools
+    #deepseek-coder-v2  # does not support tools
     glm4
     glm-ocr
     glm-4.7-flash
