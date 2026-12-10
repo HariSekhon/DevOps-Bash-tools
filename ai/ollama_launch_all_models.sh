@@ -138,10 +138,6 @@ for model in "${models[@]}"; do
 
     if ! is_blank "${MARKDOWN_OUTPUT_FILE:-}"; then
         markdown_output_file="$MARKDOWN_OUTPUT_FILE.$model.$agent.md"
-        if [ -f "$markdown_output_file" ]; then
-            timestamp "Markdown output file already exists, skipping this model"
-            continue
-        fi
         prompt="$original_prompt
 
     Run silently and output all recommendations to a markdown file called '$markdown_output_file'
@@ -159,6 +155,10 @@ for model in "${models[@]}"; do
     echo "Model: $model"
     hr
     echo
+    if [ -f "$markdown_output_file" ]; then
+        timestamp "Markdown output file already exists, skipping this model"
+        continue
+    fi
     export AI_MODEL="$model"
     model_start_time="$SECONDS"
     if time "$srcdir/ollama_launch.sh" "$prompt"; then
