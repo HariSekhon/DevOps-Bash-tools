@@ -50,10 +50,11 @@ models="$(
 
 printf "%-${model_width}s\\t%${context_width}s\\n" "Model" "Context_Length"
 
-while read -r model; do
+while IFS= read -r model || [ -n "$model" ]; do
     context_length="$(
         ollama show "$model" --verbose |
-        awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3; exit}'
+        awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3}' |
+        head -n 1
     )"
     printf "%-${model_width}s\\t%${context_width}s\\n" "$model" "$context_length"
 done <<< "$models"
