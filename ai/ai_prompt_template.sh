@@ -94,21 +94,22 @@ find_filepath(){
     local search_term="$1"
     shift || :
     local search_locations=("$@")
-    for dir in  "${search_locations[@]}"; do
+    for dir in "${search_locations[@]}"; do
         if [ -f "$dir/$search_term" ]; then
             readlink -f "$dir/$search_term"
             return 0
-        else
-            local result
-            result="$(
-                # silence some \$PATH we might not have permission to read eg. /usr/sbin
-                find "$dir" -type f -iname "*${search_term}*" 2/dev/null |
-                head -n 1 || :
-            )"
-            if ! is_blank "$result"; then
-                readlink -f "$result"
-                return 0
-            fi
+        fi
+    done
+    for dir in "${search_locations[@]}"; do
+        local result
+        result="$(
+            # silence some \$PATH we might not have permission to read eg. /usr/sbin
+            find "$dir" -type f -iname "*${search_term}*" 2>/dev/null |
+            head -n 1 || :
+        )"
+        if ! is_blank "$result"; then
+            readlink -f "$result"
+            return 0
         fi
     done
     die "FAILED to find matching filename: $search_term"
