@@ -5,7 +5,7 @@ Please read the files listed below from disk, analyze their dependencies, and pr
 <PUT_FILENAMES_HERE>
 
 You are approved to read relevant files in the git repo containing these files.
-Do not ask for permission to read the related adjacent files in the git repo.
+Do not ask for permission to read relevant adjacent files in the git repo.
 
 But do not cheat by reading any adjacent .critique.md files.
 
