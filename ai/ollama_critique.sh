@@ -106,7 +106,7 @@ quoted_filenames="${quoted_filenames% }"
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 prompt="$(sed "s|<PUT_FILENAMES_HERE>|$quoted_filenames|" "$prompt_template")"
 
-export MARKDOWN_OUTPUT_FILE="${files[0]}"
-timestamp "Exporting MARKDOWN_OUTPUT_FILE=$MARKDOWN_OUTPUT_FILE.critique.md"
+export MARKDOWN_OUTPUT_FILE="${files[0]}.critique.md"
+timestamp "Exporting MARKDOWN_OUTPUT_FILE=$MARKDOWN_OUTPUT_FILE"
 
 "$srcdir/ollama_launch_all_models.sh" "$prompt"
