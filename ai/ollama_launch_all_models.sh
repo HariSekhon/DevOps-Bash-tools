@@ -83,7 +83,7 @@ help_usage "$@"
 
 min_args 1 "$@"
 
-prompt="$1"
+original_prompt="$1"
 shift || :
 
 # had left this to ollama_launch.sh but because I want to be explicit in the markdown output file suffix it's better to
@@ -137,7 +137,7 @@ failed=0
 for model in "${models[@]}"; do
 
     if ! is_blank "${MARKDOWN_OUTPUT_FILE:-}"; then
-        prompt+="
+        prompt="$original_prompt
 
     Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
     without writing to any other files or editing anything else.
