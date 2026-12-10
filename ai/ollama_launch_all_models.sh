@@ -145,6 +145,7 @@ for model in "${models[@]}"; do
     At the end you should have output only a single line:
 
     Markdown Results written to: <full_path_to_the_output_markdown_file>
+
     There should be no other output unless there are warnings or errors.
     "
     fi
