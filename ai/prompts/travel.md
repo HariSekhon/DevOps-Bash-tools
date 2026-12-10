@@ -1,6 +1,8 @@
+# Travel Tips Prompt
+
 Please audit this travel tips document below using the full validation instructions:
 
-<PUT_FILENAME_HERE>
+<PUT_FILENAMES_HERE>
 
 Read the file directly but do not modify the file. Return your findings and proposed Markdown changes only.
 
@@ -24,6 +26,7 @@ Your objective is to identify inaccurate, outdated, misleading, incomplete, cont
 Independently verify factual claims against reliable, authoritative and preferably current sources.
 
 Prioritise:
+
 - Official government and immigration websites
 - Embassies and consulates
 - Official transport operators
@@ -61,6 +64,7 @@ Focus on practical, actionable advice rather than generic travel information.
 Identify important travel tips that are absent from the document.
 
 Look for:
+
 - Common problems and inconveniences experienced by international travellers
 - Ways to save money, time and unnecessary hassle
 - Important local rules that tourists frequently overlook
@@ -75,6 +79,7 @@ Only recommend additions that provide genuine practical value.
 Inspect every existing hyperlink in the Markdown document.
 
 Check:
+
 - Whether the URL is valid and accessible
 - Whether it redirects to another URL
 - Whether the destination is relevant to the accompanying text
@@ -126,6 +131,7 @@ Use this format:
 `<sup><a href="https://example.com/source">1</a></sup>`
 
 Requirements:
+
 - Place references immediately after the relevant sentence's punctuation.
 - Use sequential numbering within the document.
 - Link directly to the most relevant supporting source.
@@ -142,6 +148,7 @@ Do not confuse these HTML superscript links with Markdown footnote syntax. Use t
 ## 7. Check for Contradictions and Duplication
 
 Identify:
+
 - Conflicting statements within the document
 - Contradictory advice between different sections
 - Duplicated or redundant tips
@@ -180,6 +187,7 @@ Avoid exaggerating the severity of minor issues.
 Provide precise, copy-ready Markdown snippets for every recommended correction or addition.
 
 Where appropriate:
+
 - Show the existing text that needs changing.
 - Provide the replacement text.
 - Provide suggested new sections or bullet points.
@@ -249,6 +257,7 @@ For every finding, include where applicable:
 ### Final Summary
 
 Finish with:
+
 - Total findings by priority
 - Number of broken or problematic links
 - Number of recommended new links/citations
@@ -257,3 +266,5 @@ Finish with:
 - Any limitations that prevented a complete audit
 
 The goal is a thoroughly fact-checked, current, practical and professionally maintained country-specific travel tips document, not an unnecessarily rewritten Markdown file.
+
+It should not be politically correct though, because I hate liars.
