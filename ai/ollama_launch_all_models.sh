@@ -142,6 +142,10 @@ for model in "${models[@]}"; do
     Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
     without writing to any other files or editing anything else.
     At the top of the file record how long you spent in total on everything.
+    At the end you should have output only a single line:
+
+    Markdown Results written to: <full_path_to_the_output_markdown_file>
+    There should be no other output unless there are warnings or errors.
     "
     fi
 
