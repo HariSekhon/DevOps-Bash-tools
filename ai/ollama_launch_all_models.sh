@@ -93,10 +93,6 @@ if is_blank "$agent"; then
     timestamp "No AI agent specified, will pick first available agent"
     agent="$(
         "$srcdir/ollama_agents_installed.sh" |
-        #grep \
-        #     -e 'claude' \
-        #     -e 'codex' \
-        #     -e 'opencode' |
         head -n 1 || :
     )"
     if is_blank "$agent"; then
@@ -111,10 +107,16 @@ if [ "${#@}" -gt 0 ]; then
 else
     models_output="$(
         "$srcdir/ollama_models_installed_with_tooling.sh" #|
-        # The following models do not work properly and are excluded
-        #
-        #grep -Fxv \
-        #|| :
+        # Devstral was a RAM hog
+        # DeepSeek had issues with both Claude Code and OpenCode
+        # Mistral has Ollama warnings it doesn't work with Copilot and had a terroibly bad hallucination result for a trivial prompt
+        # glm-ocr had horrible hallucinations for a trivial prompt
+        grep -Fvi \
+             -e devstral \
+             -e deepseek \
+             -e mistral \
+             -e glm-ocr \
+        || :
     )"
     while IFS= read -r model; do
         models+=("$model")
@@ -138,7 +140,8 @@ for model in "${models[@]}"; do
         prompt+="
 
     Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
-    without writing to any other files or editing anything else
+    without writing to any other files or editing anything else.
+    At the top of the file record how long you spent in total on everything.
     "
     fi
 
