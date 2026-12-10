@@ -1445,7 +1445,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 `ai/` and `ipaas/` directories:
 
 - `ai/prompts/` - reusable text prompts
-- `ai_prompt_template.sh` - copies an AI prompt in to the clipboard for pasting straight into a desktop AI Agent, after replacing any filename placeholders with full paths to the given filenames found under search and `$PATH` directories
+- `ai_prompt_template.sh` - clipboards an AI prompt from template with injected full filepaths and session name of the files and template basenames for pasting straight into a desktop AI Agent
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
 - `ollama_agents_installed.sh` - lists all installed AI Agents supported by Ollama. Returns the names that can be used by the Ollama launch command. Written to make it easy to pick an available one if the user doesn't specify which agent to use in adjacent scripts
 - `ollama_api.sh - queries the [Ollama](https://ollama.com/) API and pretty prints the JSON response
