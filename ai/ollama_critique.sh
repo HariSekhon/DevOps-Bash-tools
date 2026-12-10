@@ -33,7 +33,7 @@ Since the filenames are interpolated into an AI prompt, it is the responsibility
 filenames that may trigger the AI to do something catastrophic like deleting your files
 
 If the environment variable MARKDOWN_OUTPUT_FILE is set to any value, will ask the AI agent to generate a markdown file
-of that name with markdown tick boxes next to each recommended fix
+of that name and the model and agent suffixed, with markdown tick boxes next to each recommended fix
 
 
 Uses adjacent script:
@@ -102,14 +102,5 @@ quoted_filenames="${quoted_filenames% }"
 
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 prompt="$(sed "s|<PUT_FILENAMES_HERE>|$quoted_filenames|" "$prompt_template")"
-
-if ! is_blank "${MARKDOWN_OUTPUT_FILE-:}"; then
-    prompt+="
-
-Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE'
-with an added suffix of '.<model_name_and_version>.<agent_name_and_version>.md'
-without writing to any other files or editing anything else
-"
-fi
 
 "$srcdir/ollama_launch_all_models.sh" "$prompt"
