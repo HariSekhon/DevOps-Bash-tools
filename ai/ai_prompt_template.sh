@@ -94,17 +94,19 @@ find_filepath(){
     local search_term="$1"
     shift || :
     local search_locations=("$@")
+    # search for exact dir + file name first because it's cheaper and faster
     for dir in "${search_locations[@]}"; do
         if [ -f "$dir/$search_term" ]; then
             readlink -f "$dir/$search_term"
             return 0
         fi
     done
+    # fall back to more expensive full find search
     for dir in "${search_locations[@]}"; do
         local result
         result="$(
             # silence some \$PATH we might not have permission to read eg. /usr/sbin
-            find "$dir" -type f -iname "*${search_term}*" 2>/dev/null |
+            find "$dir" -maxdepth 2 -type f -iname "*${search_term}*" 2>/dev/null |
             head -n 1 || :
         )"
         if ! is_blank "$result"; then
