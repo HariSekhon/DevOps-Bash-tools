@@ -30,10 +30,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 #   https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
 #
 agent_order=(
-    claude
     codex
     opencode
     copilot
+    claude
     qwen
     pi
     omp
