@@ -113,7 +113,7 @@ else
         # glm-ocr had horrible hallucinations for a trivial prompt
         grep -Fvi \
              -e devstral \
-             -e deepseek \
+             -e deepseek-coder \
              -e mistral \
              -e glm-ocr \
         || :
