@@ -41,8 +41,8 @@ done
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Copies an AI prompt in to the clipboard for pasting straight into a desktop AI Agent,
-after replacing any filename placeholders with full paths to the given filenames
+Clipboards an AI prompt from template with injected full filepaths and session name of the files and template basenames
+for pasting straight into a desktop AI Agent
 
 
 Searches for the fully qualified filename paths in \$PWD, then the following directories, the all directories in \$PATH
