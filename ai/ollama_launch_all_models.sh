@@ -134,7 +134,7 @@ failed=0
 
 for model in "${models[@]}"; do
 
-    if ! is_blank "${MARKDOWN_OUTPUT_FILE-:}"; then
+    if ! is_blank "${MARKDOWN_OUTPUT_FILE:-}"; then
         prompt+="
 
     Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
