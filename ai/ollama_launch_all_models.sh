@@ -85,6 +85,9 @@ echo
 bash4_required
 declare -A timings=()
 
+suceeded=0
+failed=0
+
 for model in "${models[@]}"; do
     hr
     echo "Model: $model"
@@ -93,12 +96,14 @@ for model in "${models[@]}"; do
     export AI_MODEL="$model"
     model_start_time="$SECONDS"
     if time "$srcdir/ollama_launch.sh" "$prompt"; then
+        ((succeeded+=1))
         model_end_time="$SECONDS"
         model_seconds="$((model_end_time - model_start_time))"
         timings["$model"]="$model_seconds"
         echo
         timestamp "Model '$model' completed successfully in $model_seconds seconds"
     else
+        ((failed+=1))
         echo
         timestamp "Model '$model' FAILED"
         timings["$model"]="FAILED"
@@ -108,7 +113,10 @@ for model in "${models[@]}"; do
 done
 
 echo
-timestamp "All ${#models[@]} Ollama AI Model Tests Completed Successfully in $SECONDS seconds"
+timestamp "$suceeded Ollama AI Model Tests Completed Successfully after $SECONDS seconds"
+if [ "$failed" -gt 0 ]; then
+    timestamp "$failed Ollama AI Models FAILED"
+fi
 echo
 
 echo
