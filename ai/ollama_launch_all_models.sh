@@ -92,12 +92,17 @@ for model in "${models[@]}"; do
     echo
     export AI_MODEL="$model"
     model_start_time="$SECONDS"
-    time "$srcdir/ollama_launch.sh" "$prompt"
-    model_end_time="$SECONDS"
-    model_seconds="$((model_end_time - model_start_time))"
-    timings["$model"]="$model_seconds"
-    echo
-    timestamp "Model '$model' completed successfully in $model_seconds seconds"
+    if time "$srcdir/ollama_launch.sh" "$prompt"; then
+        model_end_time="$SECONDS"
+        model_seconds="$((model_end_time - model_start_time))"
+        timings["$model"]="$model_seconds"
+        echo
+        timestamp "Model '$model' completed successfully in $model_seconds seconds"
+    else
+        echo
+        timestamp "Model '$model' FAILED"
+        timings["$model"]="FAILED"
+    fi
     echo
     echo
 done
