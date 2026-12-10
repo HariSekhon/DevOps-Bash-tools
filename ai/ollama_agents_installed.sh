@@ -33,7 +33,7 @@ agent_order=(
     codex
     opencode
     copilot
-    claude
+    claude  # very poor open weight model support, see HariSekhon/Knowledge-Base page on Claude
     qwen
     pi
     omp
