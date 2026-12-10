@@ -24,6 +24,7 @@
 # shellcheck disable=SC2139,SC2154
 alias ai="cd $bash_tools/ai"
 alias aic="ai_critique.sh"
+alias aip="ai_prompt_template.sh"
 
 export AI_MODEL_NAME_DEFAULT="qwen4"
 export AI_MODEL_VERSION_DEFAULT="35b-a3b-nvfp4"
