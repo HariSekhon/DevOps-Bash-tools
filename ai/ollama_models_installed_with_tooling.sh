@@ -43,7 +43,7 @@ model_order=(
     #deepseek-coder     # does not support tools
     #deepseek-coder-v2  # does not support tools
     glm4
-    glm-ocr
+    #glm-ocr  # horrible hallucinations
     glm-4.7-flash
     nemotron-3.5-lightning
     muse-glimmer
