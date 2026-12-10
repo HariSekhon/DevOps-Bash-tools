@@ -157,6 +157,8 @@ for model in "${models[@]}"; do
     echo
     if [ -f "$markdown_output_file" ]; then
         timestamp "Markdown output file already exists, skipping this model"
+        echo
+        echo
         continue
     fi
     export AI_MODEL="$model"
