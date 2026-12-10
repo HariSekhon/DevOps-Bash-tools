@@ -4,6 +4,8 @@ Please read the files listed below from disk, analyze their dependencies, and pr
 
 <PUT_FILENAMES_HERE>
 
+You are approved to read the files in the git repo containing these files.
+
 Focus on:
 
 Potential bugs or edge-case failures.
