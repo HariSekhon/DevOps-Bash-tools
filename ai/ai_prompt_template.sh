@@ -155,7 +155,7 @@ if [ $# -gt 0 ]; then
     done
 fi
 
-timestamp "Outputting filename(s) and prompt template basenames in first line"
+timestamp "Outputting file and prompt template basenames in first line"
 timestamp "because these instruct the session names in AI Desktop agents"
 timestamp "Replacing filenames in template"
 
