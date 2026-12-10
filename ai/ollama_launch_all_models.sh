@@ -137,9 +137,14 @@ failed=0
 for model in "${models[@]}"; do
 
     if ! is_blank "${MARKDOWN_OUTPUT_FILE:-}"; then
+        markdown_output_file="$MARKDOWN_OUTPUT_FILE.$model.$agent.md"
+        if [ -f "$markdown_output_file" ]; then
+            timestamp "Markdown output file already exists, skipping this model"
+            continue
+        fi
         prompt="$original_prompt
 
-    Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
+    Run silently and output all recommendations to a markdown file called '$markdown_output_file'
     without writing to any other files or editing anything else.
     At the top of the file record how long you spent in total on everything.
     At the end you should have output only a single line:
