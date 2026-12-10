@@ -138,7 +138,6 @@ for model in "${models[@]}"; do
         prompt+="
 
     Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
-    with an added suffix of '.<model_name_and_version>.<agent_name_and_version>.md'
     without writing to any other files or editing anything else
     "
     fi
