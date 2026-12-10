@@ -44,6 +44,7 @@ usage_description="
 Copies an AI prompt in to the clipboard for pasting straight into a desktop AI Agent,
 after replacing any filename placeholders with full paths to the given filenames
 
+
 Searches for the fully qualified filename paths in \$PWD, then the following directories, the all directories in \$PATH
 (on the assumption we want QA code in our \$PATH):
 
