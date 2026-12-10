@@ -132,21 +132,37 @@ while read -r path; do
 done <<< "$paths_string"
 
 quoted_filepaths=()
+file_basenames=()
+
 if [ $# -gt 0 ]; then
     for arg; do
         timestamp "Looking for template matching search term: *${arg}*"
         filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${paths[@]}")"
         timestamp "Found file path: $filepath"
-        quoted_filepaths+=("\"$filepath\"")
+        quoted_filepaths+=( "\"$filepath\"" )
+        file_basenames+=( "$( basename "$filepath" )" )
     done
 fi
 
+timestamp "Outputting filename(s) and prompt template basenames first because these instruct the session names in AI Desktop agents"
 timestamp "Replacing filenames in template"
+
+echo >&2
+echo >&2
+
+{
+
+echo "Session: ${file_basenames[*]} ${template##*/}"
 echo
-echo
-sed "s|<PUT_FILENAMES_HERE>|${quoted_filepaths[*]}|" "$template" |
+sed "s|<PUT_FILENAMES_HERE>|${quoted_filepaths[*]}|" "$template"
+
+} |
+
 tee /dev/stderr |
+
 "$srcdir/../bin/copy_to_clipboard.sh"
-echo
-echo
+
+echo >&2
+echo >&2
+
 timestamp "AI prompt copied to clipboard"
