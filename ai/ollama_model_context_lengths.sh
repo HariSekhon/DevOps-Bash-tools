@@ -45,7 +45,7 @@ models="$(
 
 {
 
-printf "%-s\\t%s\\n" "Model" "Context_Length"
+printf '%-s\t%s\n' "Model" "Context_Length"
 
 while IFS= read -r model || [ -n "$model" ]; do
     context_length="$(
@@ -53,7 +53,7 @@ while IFS= read -r model || [ -n "$model" ]; do
         awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3}' |
         head -n 1
     )"
-    printf "%-s\\t%s\\n" "$model" "$context_length"
+    printf '%-s\t%s\n' "$model" "$context_length"
 done <<< "$models"
 
 } |
