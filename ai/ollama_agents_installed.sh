@@ -30,10 +30,10 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 #   https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
 #
 agent_order=(
-    codex
     opencode
     copilot
     claude  # very poor open weight model support, see HariSekhon/Knowledge-Base page on Claude
+    codex   # gets skills budget exceeded errors, making it a poor agent for use with several open weight models
     qwen
     pi
     omp
