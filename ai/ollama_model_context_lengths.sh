@@ -55,6 +55,7 @@ while IFS= read -r model || [ -n "$model" ]; do
     )"
     printf "%-s\\t%s\\n" "$model" "$context_length"
 done <<< "$models"
+
 } |
 column -t |
 {
