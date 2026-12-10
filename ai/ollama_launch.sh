@@ -30,9 +30,15 @@ Infers an agent and model from what's available if none are specified, with prio
 of which AI coding agents are higher quality and more reliable
 
 
+Used by adjacent script:
+
+    ollama_launch_all_models.sh.sh
+
+
 Uses adjacent script:
 
     ollama_agents_installed.sh
+
 
 Lists the prioritized agent list:
 
