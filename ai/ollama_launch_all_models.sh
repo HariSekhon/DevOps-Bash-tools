@@ -38,16 +38,41 @@ that cannot take a prompt and exit such as ChatGPT desktop and DeepSeek Harness:
     ollama_models_installed_with_tooling.sh
 
 
-User can specify a list of models on the command line ias args,
+User can specify a list of models on the command line as args,
 in which case it is the user's responsibility to check they are actually installed and working
 
 
-Uses adjacent script:
+If the environment variable MARKDOWN_OUTPUT_FILE is set to any value, will ask the AI agent to generate a markdown file
+of that name and the model and agent suffixed, with markdown tick boxes next to each recommended fix
+
+
+Used by adjacent script:
+
+    ollama_critique.sh
+
+
+Uses adjacent scripts:
 
     ollama_launch.sh
 
+    ollama_agents_installed.sh
 
-Specify the agent in an environment variable AI_AGENT or see ollama_launch.sh --help for how it will pick an agent
+
+Lists the prioritized agent list:
+
+    ollama_agents_installed.sh --help
+
+
+See HariSekhon/Knowledge-Base AI Ollama page for reasonings:
+
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
+
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/ollama.md
+
+
+Environment Variables:
+
+    AI_AGENT            the Ollama name of an installed AI Agent. Assumes you have installed this agent already
 "
 
 # used by usage() in lib/utils.sh
@@ -60,6 +85,25 @@ min_args 1 "$@"
 
 prompt="$1"
 shift || :
+
+# had left this to ollama_launch.sh but because I want to be explicit in the markdown output file suffix it's better to
+# have this set early and interpolated explicitly into the markdown filename for consistency
+agent="${AI_AGENT:-}"
+if is_blank "$agent"; then
+    timestamp "No AI agent specified, will pick first available agent"
+    agent="$(
+        "$srcdir/ollama_agents_installed.sh" |
+        #grep \
+        #     -e 'claude' \
+        #     -e 'codex' \
+        #     -e 'opencode' |
+        head -n 1 || :
+    )"
+    if is_blank "$agent"; then
+        die "No installed AI agents detected! Is your Ollama setup incomplete?"
+    fi
+    timestamp "Using detected AI agent: $agent"
+fi
 
 models=()
 if [ "${#@}" -gt 0 ]; then
@@ -89,6 +133,16 @@ succeeded=0
 failed=0
 
 for model in "${models[@]}"; do
+
+    if ! is_blank "${MARKDOWN_OUTPUT_FILE-:}"; then
+        prompt+="
+
+    Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT_FILE.$model.$agent.md'
+    with an added suffix of '.<model_name_and_version>.<agent_name_and_version>.md'
+    without writing to any other files or editing anything else
+    "
+    fi
+
     hr
     echo "Model: $model"
     hr
