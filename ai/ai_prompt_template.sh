@@ -41,8 +41,8 @@ done
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Replaces the filenames in an AI prompt template from one of the the predefined prompt directory locations
-and copies the resulting prompt in to the system clipboard for pasting straight into a desktop AI agent
+Copies an AI prompt in to the clipboard for pasting straight into a desktop AI Agent,
+after replacing any filename placeholders with full paths to the given filenames
 
 Searches for the fully qualified filename paths in \$PWD, then the following directories, the all directories in \$PATH
 (on the assumption we want QA code in our \$PATH):
