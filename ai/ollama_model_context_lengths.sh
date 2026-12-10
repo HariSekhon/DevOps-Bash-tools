@@ -37,9 +37,6 @@ help_usage "$@"
 
 num_args 0 "$@"
 
-model_width=30
-context_width=7
-
 models="$(
     ollama list |
     tail -n +2 |
@@ -48,7 +45,7 @@ models="$(
 
 {
 
-printf "%-${model_width}s\\t%${context_width}s\\n" "Model" "Context_Length"
+printf "%-s\\t%s\\n" "Model" "Context_Length"
 
 while IFS= read -r model || [ -n "$model" ]; do
     context_length="$(
@@ -56,10 +53,10 @@ while IFS= read -r model || [ -n "$model" ]; do
         awk '/^[[:space:]]*context[[:space:]]*length[[:space:]]*/ {print $3}' |
         head -n 1
     )"
-    printf "%-${model_width}s\\t%${context_width}s\\n" "$model" "$context_length"
+    printf "%-s\\t%s\\n" "$model" "$context_length"
 done <<< "$models"
 } |
-#column -t |
+column -t |
 {
     # trick to not sort the header
     IFS= read -r header
