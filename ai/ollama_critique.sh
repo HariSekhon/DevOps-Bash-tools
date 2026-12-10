@@ -32,11 +32,17 @@ If the template has a <PUT_FILENAME_HERE> placeholder this script will replace i
 Since the filenames are interpolated into an AI prompt, it is the responsibility of the user to not pass in untrusted
 filenames that may trigger the AI to do something catastrophic like deleting your files
 
+If the environment variable MARKDOWN_OUTPUT is set to any value, will ask the AI agent to generate a markdown file
+of that name with markdown tick boxes next to each recommended fix
+
+
 Uses adjacent script:
 
-    ollama_launch.sh
+    ollama_launch_all_models.sh
 
-which uses environment variables such as AI_AGENT and AI_MODEL, see its --help
+
+which uses environment variables such as AI_AGENT, see its --help
+
 
 See the HariSekhon/Knowledge-Base page on Ollama:
 
@@ -97,4 +103,12 @@ quoted_filenames="${quoted_filenames% }"
 # move this to an ai-prompts template in either this repo or HariSekhon/Knowledge-Base to abstract from the code
 prompt="$(sed "s|<PUT_FILENAMES_HERE>|$quoted_filenames|" "$prompt_template")"
 
-"$srcdir/ollama_launch.sh" "$prompt"
+if ! is_blank "${MARKDOWN_OUTPUT-:}"; then
+    prompt+="
+
+Run silently and output all recommendations to a markdown file called '$MARKDOWN_OUTPUT' without writing
+to any other files or editing anything
+"
+fi
+
+"$srcdir/ollama_launch_all_models.sh" "$prompt"
