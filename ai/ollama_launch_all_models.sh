@@ -85,7 +85,7 @@ echo
 bash4_required
 declare -A timings=()
 
-suceeded=0
+succeeded=0
 failed=0
 
 for model in "${models[@]}"; do
@@ -113,7 +113,7 @@ for model in "${models[@]}"; do
 done
 
 echo
-timestamp "$suceeded Ollama AI Model Tests Completed Successfully after $SECONDS seconds"
+timestamp "$succeeded Ollama AI Model Tests Completed Successfully after $SECONDS seconds"
 if [ "$failed" -gt 0 ]; then
     timestamp "$failed Ollama AI Models FAILED"
 fi
