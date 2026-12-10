@@ -23,6 +23,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Copies the first argument string or standard input to the system clipboard on Linux or Mac
+
+If the first argument is a filename detected on disk then reads the contents of the file
 "
 
 # used by usage() in lib/utils.sh
@@ -34,7 +36,11 @@ help_usage "$@"
 max_args 1 "$@"
 
 if [ $# -gt 0 ]; then
-    cat <<< "$1"
+    if [ -f "$1" ]; then
+        cat "$1"
+    else
+        cat <<< "$1"
+    fi
 else
     # pass through stdin
     cat
