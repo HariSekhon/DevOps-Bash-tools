@@ -47,6 +47,9 @@ models="$(
 
 printf '%-s\t%s\n' "Model" "Context_Length"
 
+# if we fail to get the info for any model,
+# fail fast - I do not want partial results that invalidate comparisons
+# solve the issue, then re-run the script
 while IFS= read -r model || [ -n "$model" ]; do
     context_length="$(
         ollama show "$model" --verbose |
