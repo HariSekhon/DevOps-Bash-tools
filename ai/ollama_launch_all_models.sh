@@ -106,7 +106,7 @@ if [ "${#@}" -gt 0 ]; then
     models=("$@")
 else
     models_output="$(
-        "$srcdir/ollama_models_installed_with_tooling.sh" #|
+        "$srcdir/ollama_models_installed_with_tooling.sh" |
         # Devstral was a RAM hog
         # DeepSeek had issues with both Claude Code and OpenCode
         # Mistral has Ollama warnings it doesn't work with Copilot and had a terroibly bad hallucination result for a trivial prompt
