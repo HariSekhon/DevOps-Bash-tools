@@ -34,6 +34,7 @@ Prioritise:
 - Official telecommunications providers
 - Relevant local authorities
 - Reputable, established travel information sources
+- Validate every link including Google Maps links point to the correct venue
 
 Pay particular attention to information that changes frequently.
 
