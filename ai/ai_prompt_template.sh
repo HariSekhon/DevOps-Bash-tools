@@ -45,8 +45,9 @@ Prints and clipboards an AI prompt from template with injected full filepaths an
 basenames for pasting straight into a desktop AI Agent
 
 
-Searches for the fully qualified filename paths in \$PWD, then the following directories, the all directories in \$PATH
-(on the assumption we want QA code in our \$PATH):
+Searches for the fully qualified template and filename paths in \$PWD,
+then the following directories,
+then all directories in \$PATH (on the assumption we want QA code in our \$PATH):
 
 $(
     for dir in "${filename_locations[@]}"; do
@@ -100,7 +101,8 @@ find_filepath(){
         else
             local result
             result="$(
-                find "$dir" -type f -iname "*${search_term}*" |
+                # silence some \$PATH we might not have permission to read eg. /usr/sbin
+                find "$dir" -type f -iname "*${search_term}*" 2/dev/null |
                 head -n 1 || :
             )"
             if ! is_blank "$result"; then
@@ -124,7 +126,13 @@ paths_string="$(
     else
         # loses order so not as good as priority ordered more determinate list my above tool gives
         sort -u
-    fi
+    fi |
+    while read -r dir; do
+        # only collect paths if they are found on disk to save some iterations in each call of find_filepath()
+        if [ -d "$dir" ]; then
+            echo "$dir"
+        fi
+    done
 )"
 paths=()
 while read -r path; do
