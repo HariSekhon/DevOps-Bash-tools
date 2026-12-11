@@ -26,7 +26,7 @@ usage_description="
 Dumps the Tmux terminal contents to the clipboard for debug paste sharing
 
 Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard.
-You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
+Disable anonymization by setting the environment variable NO_ANONYMIZE=1
 
 You can pass tmux options as args, see tmux_terminal_to_stdout.sh for details
 
@@ -35,7 +35,7 @@ Uses adjacent scripts:
 
     tmux_terminal_to_stdout.sh
 
-    anonymize.sh  (called in tmux_terminal_to_stdout.sh)
+    anonymize.sh
 
     copy_to_clipboard.sh
 "
@@ -47,6 +47,11 @@ usage_args="[<tmux_options>]"
 help_usage "$@"
 
 "$srcdir/tmux_terminal_to_stdout.sh" "$@" |
+if [ "${NO_ANONYMIZE:-}" = 1 ]; then
+    "$srcdir/anonymize.sh"
+else
+    cat
+fi |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied Tmux terminal contents to Clipboard"
