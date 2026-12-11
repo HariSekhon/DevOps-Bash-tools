@@ -33,7 +33,7 @@ Uses adjacent scripts:
 
     mac_terminal_to_stdout.sh
 
-    anonymize.sh  (called in mac_terminal_to_stdout.sh)
+    anonymize.sh
 
     copy_to_clipboard.sh
 "
