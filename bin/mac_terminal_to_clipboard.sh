@@ -45,6 +45,11 @@ usage_args="[<tmux_options>]"
 help_usage "$@"
 
 "$srcdir/mac_terminal_to_stdout.sh" "$@" |
+if is_blank "${NO_ANONYMIZE:-}"; then
+    "$srcdir/anonymize.sh"
+else
+    cat
+fi |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied macOS Terminal contents to Clipboard"
