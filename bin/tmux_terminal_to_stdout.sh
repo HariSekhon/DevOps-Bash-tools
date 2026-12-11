@@ -25,9 +25,6 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the Tmux terminal contents to stdout
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout.
-You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
-
 You can pass tmux options as args such as:
 
     -t <window_number>
@@ -49,14 +46,12 @@ See window numbers using your 'Ctrl-B + w' hotkey combo or in stdout via these c
         tmux list-windows -a -F '#{session_name}:#{window_index}: #{window_name}'
 
 
+Recommended: pipe through anonymize.sh if you're sharing your outputs
+
+
 Used by adjacent script:
 
     tmux_terminal_to_clipboard.sh
-
-
-Uses adjacent script:
-
-    anonymize.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -65,9 +60,4 @@ usage_args="[<tmux_options>]"
 
 help_usage "$@"
 
-tmux capture-pane -p -S - "$@" |
-if is_blank "${NO_ANONYMIZE:-}"; then
-    "$srcdir/anonymize.sh"
-else
-    cat
-fi
+tmux capture-pane -p -S - "$@"
