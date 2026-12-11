@@ -25,18 +25,13 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the macOS Terminal frontmost window contents to stdout
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout.
-You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
+
+Recommended: pipe through anonymize.sh if you're sharing your outputs
 
 
 Used by adjacent script:
 
     mac_terminal_to_clipboard.sh
-
-
-Uses adjacent script:
-
-    anonymize.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -45,9 +40,4 @@ usage_args=""
 
 help_usage "$@"
 
-osascript -e 'tell application "Terminal" to get contents of selected tab of front window' |
-if is_blank "${NO_ANONYMIZE:-}"; then
-    "$srcdir/anonymize.sh"
-else
-    cat
-fi
+osascript -e 'tell application "Terminal" to get contents of selected tab of front window'
