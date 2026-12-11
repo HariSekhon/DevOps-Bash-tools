@@ -25,8 +25,6 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Dumps the GNU Screen terminal contents to stdout
 
-You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
-
 
 You can pass screen options as args such as:
 
