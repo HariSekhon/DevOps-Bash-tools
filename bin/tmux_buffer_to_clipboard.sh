@@ -29,14 +29,14 @@ First use the standard 'Ctrl-B + [' mode to select the text to copy into the Scr
 use arrows then Space to start selection and Space again to finish selection
 
 Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard.
-You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
+Disable anonymization by setting the environment variable NO_ANONYMIZE=1
 
 
 Uses adjacent scripts:
 
     tmux_buffer_to_stdout.sh
 
-    anonymize.sh  (called in tmux_buffer_to_stdout.sh)
+    anonymize.sh
 
     copy_to_clipboard.sh
 "
@@ -48,6 +48,11 @@ usage_args="[<tmux_options>]"
 help_usage "$@"
 
 "$srcdir/tmux_buffer_to_stdout.sh" "$@" |
+if is_blank "${NO_ANONYMIZE:-}"; then
+    "$srcdir/anonymize.sh"
+else
+    cat
+fi |
 "$srcdir/copy_to_clipboard.sh"
 
 timestamp "Copied Tmux buffer contents to Clipboard"
