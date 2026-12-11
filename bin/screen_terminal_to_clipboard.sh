@@ -56,7 +56,7 @@ help_usage "$@"
 #export SCREEN_TERMINAL_NO_DELETE_TEMPFILE=1
 
 "$srcdir/screen_terminal_to_stdout.sh" "$@" |
-if is_blank "${NO_ANONYMIZE:-}"; then
+if [ "${NO_ANONYMIZE:-}" = 1 ]; then
     "$srcdir/anonymize.sh"
 else
     cat
