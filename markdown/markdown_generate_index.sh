@@ -86,6 +86,7 @@ while read -r line; do
         title=${title%%</h*}
         link=${line#*id=\"}
         link=${link%%\"*}
+        link="#$link"
     else
         level="$(grep -Eo '^#+' <<< "$line" | tr -d '[:space:]' | wc -c)"
         level="${level//[[:space:]]}"
