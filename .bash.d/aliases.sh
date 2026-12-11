@@ -70,10 +70,10 @@ alias pbp=pbpaste
 
 # not present on Mac
 #type tailf &>/dev/null || alias tailf="tail -f"
-alias tailf="tail -f"  # tail -f is better than tailf anyway
-alias mv='mv -iv'
-alias cp='cp -iv'
-#alias rm='rm -iv'
+alias tailf='tail -f'  # tail -f is better than tailf anyway
+alias mv='mv -i'
+alias cp='cp -i'
+#alias rm='rm -i'
 # allows to re-use custommized less behaviour throughout profile without duplicating options
 #less='less -RFXig'
 #alias less='$less'
