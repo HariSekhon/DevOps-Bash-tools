@@ -41,7 +41,7 @@ Uses adjacent scripts:
 
     screen_terminal_to_stdout.sh
 
-    anonymize.sh  (called in screen_buffer_to_stdout.sh)
+    anonymize.sh
 
     copy_to_clipboard.sh
 "
