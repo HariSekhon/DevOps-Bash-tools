@@ -28,18 +28,13 @@ Dumps the Tmux copy mode buffer content to stdout
 First use the standard 'Ctrl-B + [' mode to select the text to copy into the Screen copy buffer,
 use arrows then Space to start selection and Space again to finish selection
 
-Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout.
-You can disable anonymization by setting the environment variable NO_ANONYMIZE to any value
+
+Recommended: pipe through anonymize.sh if you're sharing your outputs
 
 
 Used by adjacent script:
 
     tmux_buffer_to_clipboard.sh
-
-
-Uses adjacent script:
-
-    anonymize.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -48,9 +43,4 @@ usage_args="[<tmux_options>]"
 
 help_usage "$@"
 
-tmux show-buffer "$@" |
-if is_blank "${NO_ANONYMIZE:-}"; then
-    "$srcdir/anonymize.sh"
-else
-    cat
-fi
+tmux show-buffer "$@"
