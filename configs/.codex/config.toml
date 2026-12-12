@@ -8,7 +8,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
@@ -17,13 +18,23 @@
 #                     O p e n A I   C o d e x   C o n f i g
 # ============================================================================ #
 
+# Use the built-in OpenAI provider
+model_provider="openai"
+
+# Use Ollama local free AI models
+#model = "qwen4:35b-a3b-nvfp4"
+#openai_base_url = "http://127.0.0.1:11434/api/codex/v1"
+#model_catalog_json = "/Users/hari/.codex/ollama-launch-models.json"
+
+# ============================================================================ #
+
+model_verbosity = "medium"
+model_reasoning_effort = "medium"
+
+# ============================================================================ #
+
 notify = ["/Users/hari/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-
-model = "qwen4:35b-a3b-nvfp4"
-
-model_catalog_json = "/Users/hari/.codex/ollama-launch-models.json"
-
-openai_base_url = "http://127.0.0.1:11434/api/codex/v1"
+model = "gpt-6-luna"
 
 [marketplaces.openai-bundled]
 source_type = "local"
@@ -81,8 +92,8 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1201.41126"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/hari/.codex/plugins/cache/openai-bundled/browser/26.1201.41126/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1204.51411"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/hari/.codex/plugins/cache/openai-bundled/browser/26.1204.51411/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/hari/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
