@@ -169,7 +169,7 @@ echo >&2
 
 echo "Session: ${file_basenames[*]} ${template##*/}"
 echo
-sed "s|<PUT_FILENAMES_HERE>|${quoted_filepaths[*]}|" "$template"
+sed "s|<FILENAMES>|${quoted_filepaths[*]}|" "$template"
 
 } |
 
