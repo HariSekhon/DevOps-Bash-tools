@@ -41,7 +41,7 @@ of that name and the model and agent suffixed, with markdown tick boxes next to 
 
 Uses adjacent script:
 
-    ollama_launch_all_models.sh
+    ollama_launch.sh
 
 
 which uses environment variables such as AI_AGENT, see its --help
@@ -109,4 +109,4 @@ prompt="$(sed "s|<FILENAMES>|$quoted_filenames|" "$prompt_template")"
 export MARKDOWN_OUTPUT_FILE="${files[0]}.critique.md"
 timestamp "Exporting MARKDOWN_OUTPUT_FILE=$MARKDOWN_OUTPUT_FILE"
 
-"$srcdir/ollama_launch_all_models.sh" "$prompt"
+"$srcdir/ollama_launch.sh" "$prompt"
