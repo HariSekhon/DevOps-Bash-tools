@@ -44,6 +44,11 @@ writable_roots = [
 ]
 
 # newer config
+default_permissions = "custom-workspace"
+
+[permissions.custom-workspace]
+extends = ":workspace"
+
 [permissions.custom-workspace.filesystem]
 "/Users/hari/github" = "write"
 
