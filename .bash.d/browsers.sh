@@ -29,12 +29,16 @@ DEFAULT_SEARCH="https://google.com"
 browser(){
     if [ -n "${BROWSER:-}" ]; then
         "$BROWSER" "${*:-"$DEFAULT_SEARCH"}"
-    elif is_mac; then
-        open "${*:-"$DEFAULT_SEARCH"}"
-    else  # assume Linux
-        xdg-open "${*:-"$DEFAULT_SEARCH"}"
-        return 1
+    else
+        # handled better in open.sh now
+        "$bash_tools/internet/open.sh" "${*:-$DEFAULT_SEARCH}"
     fi
+    #elif is_mac; then
+    #    open "${*:-"$DEFAULT_SEARCH"}"
+    #else  # assume Linux
+    #    xdg-open "${*:-"$DEFAULT_SEARCH"}"
+    #    return 1
+    #fi
 }
 
 #browse(){
