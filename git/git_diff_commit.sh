@@ -23,20 +23,21 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Quickly commits added or updated files to Git, showing a diff and easily enter prompt for each file
+Quickly commits added or updated files to Git, showing a diff and easy enter prompt for each file
 
 Commits with a generic \"added \$filename\" or \"updated \$filename\" commit message
+
+Lazy but awesome for lots of daily quick intermediate commit saves
+
+Especially useful if you're a heavy Git committer like me with several thousand commits per year
 
 Git resets a file to not be staged if you cancel by Control-C or closing your IDE execution window
 to make it easier to git diff it on the CLI and not have 2 levels of changes to check
 (one staged and one unstaged)
 
-Lazy but awesome for lots of daily quick intermediate commit saves, especially useful if you're a heavy
-Git committer like me with several thousand commits per year
-
 If you're using squash merges that throw away all the intermediate commits then this can be especially useful because
-you're only going to write the merge message anyway (although if you do few commits and want them to become bullet
-points of your merge commit then you may not want to use this heavily in those cases)
+you're only going to write the merge message anyway (although if you do few commits and want them to become auto
+bullet points of your merge commit then you may not want to use this heavily in those cases)
 
 Originally used in .bash.d/git.sh as a function git() and vimrc hotkey
 
