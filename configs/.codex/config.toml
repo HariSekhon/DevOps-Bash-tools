@@ -31,6 +31,18 @@ model_provider="openai"
 model_verbosity = "medium"
 model_reasoning_effort = "medium"
 
+enabled-reasoning-efforts = ["none","minimal","low","medium","high","xhigh","max","ultra"]
+
+# ============================================================================ #
+
+[projects."/Users/hari"]
+trust_level = "trusted"
+
+[sandbox_workspace_write]
+writable_roots = [
+  "/Users/hari/github",
+]
+
 # ============================================================================ #
 
 notify = ["/Users/hari/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
@@ -103,7 +115,3 @@ external-agent-import-sync-item-types = "all"
 external-agent-import-sync-enabled = true
 conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = true
-
-enabled-reasoning-efforts = ["none","minimal","low","medium","high","xhigh","max","ultra"]
-[projects."/Users/hari"]
-trust_level = "trusted"
