@@ -7,7 +7,7 @@ Please audit this travel tips document below using the full validation instructi
 Read the file directly but do not modify the file.
 
 Return your findings individually numbered so I can address them concisely by integer and
-with specific markdown source line numbers.
+with specific markdown source line numbers in integer ranges only.
 
 # Validate Country-Specific Travel Tips Markdown
 
