@@ -79,8 +79,12 @@ chrome(){
     #fi
 }
 
-ff(){
+firefox(){
     "$bash_tools/internet/firefox.sh" "$@"
+}
+
+ff(){
+    firefox "$@"
     # duplicate logic, not as good as the script, just enforce script offload
     #if [ -x "$bash_tools/internet/firefox.sh" ]; then
     #    "$bash_tools/internet/firefox.sh" "$@"
