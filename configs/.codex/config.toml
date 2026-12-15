@@ -49,13 +49,13 @@ writable_roots = [
 #
 #   https://learn.chatgpt.com/docs/permissions
 #
-default_permissions = "custom-workspace"
-
-[permissions.custom-workspace]
-extends = ":workspace"
-
-[permissions.custom-workspace.filesystem]
-"/Users/hari/github" = "write"
+#default_permissions = "custom-workspace"
+#
+#[permissions.custom-workspace]
+#extends = ":workspace"
+#
+#[permissions.custom-workspace.filesystem]
+#"/Users/hari/github" = "write"
 
 # ============================================================================ #
 
