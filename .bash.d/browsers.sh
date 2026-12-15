@@ -46,40 +46,46 @@ browser(){
 #}
 
 brave(){
-    if [ -x "$bash_tools/internet/brave.sh" ]; then
-        "$bash_tools/internet/brave.sh" "$@"
-    elif is_mac; then
-        # opens in most recent Brave window
-        # could use one of these: --new --args --incognito --new-window
-        open -a 'Brave' "${*:-"$DEFAULT_SEARCH"}"
-    else
-        checkprog brave || return 1
-        brave "${*:-"$DEFAULT_SEARCH"}" &
-    fi
+    "$bash_tools/internet/brave.sh" "$@"
+    # duplicate logic, not as good as the script, just enforce script offload
+    #if [ -x "$bash_tools/internet/brave.sh" ]; then
+    #    "$bash_tools/internet/brave.sh" "$@"
+    #elif is_mac; then
+    #    # opens in most recent Brave window
+    #    # could use one of these: --new --args --incognito --new-window
+    #    open -a 'Brave' "${*:-"$DEFAULT_SEARCH"}"
+    #else
+    #    checkprog brave || return 1
+    #    brave "${*:-"$DEFAULT_SEARCH"}" &
+    #fi
 }
 
 chrome(){
-    if [ -x "$bash_tools/internet/chrome.sh" ]; then
-        "$bash_tools/internet/chrome.sh" "$@"
-    elif is_mac; then
-        # opens in most recent Chrome window
-        # could use one of these: --new --args --incognito --new-window
-        open -a 'Google Chrome' "${*:-https://www.google.com}"
-    else
-        checkprog google-chrome || return 1
-        google-chrome "${*:-"$DEFAULT_SEARCH"}" &
-    fi
+    "$bash_tools/internet/chrome.sh" "$@"
+    # duplicate logic, not as good as the script, just enforce script offload
+    #if [ -x "$bash_tools/internet/chrome.sh" ]; then
+    #    "$bash_tools/internet/chrome.sh" "$@"
+    #elif is_mac; then
+    #    # opens in most recent Chrome window
+    #    # could use one of these: --new --args --incognito --new-window
+    #    open -a 'Google Chrome' "${*:-https://www.google.com}"
+    #else
+    #    checkprog google-chrome || return 1
+    #    google-chrome "${*:-"$DEFAULT_SEARCH"}" &
+    #fi
 }
 
 ff(){
-    if [ -x "$bash_tools/internet/firefox.sh" ]; then
-        "$bash_tools/internet/firefox.sh" "$@"
-    elif is_mac; then
-        open -a 'Firefox' "https://${*:-"$DEFAULT_SEARCH"}"
-    else
-        checkprog firefox || return 1
-        firefox "${*:-"$DEFAULT_SEARCH"}" &
-    fi
+    "$bash_tools/internet/firefox.sh" "$@"
+    # duplicate logic, not as good as the script, just enforce script offload
+    #if [ -x "$bash_tools/internet/firefox.sh" ]; then
+    #    "$bash_tools/internet/firefox.sh" "$@"
+    #elif is_mac; then
+    #    open -a 'Firefox' "https://${*:-"$DEFAULT_SEARCH"}"
+    #else
+    #    checkprog firefox || return 1
+    #    firefox "${*:-"$DEFAULT_SEARCH"}" &
+    #fi
 }
 
 gg(){
