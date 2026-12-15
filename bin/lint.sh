@@ -123,6 +123,8 @@ else
        terragrunt.hcl)  terragrunt fmt -diff
                         terragrunt validate
                         ;;
+               *.toml)  validate_toml.py
+                        ;;
  *.pkr.hcl|*.pkr.json)  packer init "$basename" &&
                         packer validate "$basename" &&
                         packer fmt -diff "$basename"
