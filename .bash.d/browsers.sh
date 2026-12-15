@@ -31,7 +31,7 @@ browser(){
         "$BROWSER" "${*:-"$DEFAULT_SEARCH"}"
     else
         # handled better in open.sh now
-        "$bash_tools/internet/open.sh" "${*:-$DEFAULT_SEARCH}"
+        "$bash_tools/bin/open.sh" "${*:-$DEFAULT_SEARCH}"
     fi
     #elif is_mac; then
     #    open "${*:-"$DEFAULT_SEARCH"}"
