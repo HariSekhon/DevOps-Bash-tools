@@ -150,7 +150,7 @@ file_basenames=()
 
 if [ $# -gt 0 ]; then
     for arg; do
-        timestamp "Looking for template matching search term: *${arg}*"
+        timestamp "Looking for file matching search term: *${arg}*"
         filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${paths[@]}")"
         timestamp "Found file path: $filepath"
         quoted_filepaths+=( "\"$filepath\"" )
