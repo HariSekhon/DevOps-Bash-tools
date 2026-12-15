@@ -4,7 +4,7 @@ Please audit this travel tips document below using the full validation instructi
 
 <FILENAMES>
 
-Read the file directly but do not modify the file. Return your findings and proposed Markdown changes only.
+Read the file directly but do not modify the file. Return your findings and proposed Markdown changes only with specific line numbers.
 
 # Validate Country-Specific Travel Tips Markdown
 
