@@ -70,7 +70,7 @@ brave(){
         elif type -P brave &>/dev/null; then
             command brave "$@"
         else
-            die "ERROR: brave-browser not found in \$PATH"
+            die "ERROR: brave-browser / brave not found in \$PATH"
         fi
     fi
 }
