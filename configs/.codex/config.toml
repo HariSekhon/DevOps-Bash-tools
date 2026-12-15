@@ -43,6 +43,10 @@ writable_roots = [
   "/Users/hari/github",
 ]
 
+# newer config
+[permissions.custom-workspace.filesystem]
+"/Users/hari/github" = "write"
+
 # ============================================================================ #
 
 notify = ["/Users/hari/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
