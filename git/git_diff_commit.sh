@@ -29,6 +29,10 @@ Commits with a generic \"added \$filename\" or \"updated \$filename\" commit mes
 
 Lazy but awesome for lots of daily quick intermediate commit saves
 
+Git resets a file to not be staged if you cancel by Control-C or closing your IDE execution window
+to make it easier to git diff it on the CLI and not have 2 levels of changes to check
+(one staged and one unstaged)
+
 Originally used in .bash.d/git.sh as a function git() and vimrc hotkey
 
 Ported to external script be callable from IntelliJ as an External Tool because it's less keystrokes
