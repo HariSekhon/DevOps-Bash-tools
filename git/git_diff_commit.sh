@@ -99,7 +99,7 @@ git_diff_commit(){
             is_blank "$added_filename" && continue
             no_changes="false"
             basename="${added_filename##*/}"
-            trap_cmd "git reset \"$filename\""
+            trap_cmd "git reset \"$filename\" "
             git add "$filename"
             diff="$(git diff --cached --color=always -- "$added_filename")"
             echo "$diff" | less -FR
@@ -126,7 +126,7 @@ git_diff_commit(){
             basename="${changed_filename##*/}"
             # prevents missing some changes which are already staged,
             # gives us a single complete changeset that will be committed
-            trap_cmd "git reset \"$filename\""
+            trap_cmd "git reset \"$filename\" "
             git add -- "$changed_filename"
             diff="$(git diff --cached --color=always -- "$changed_filename")"
             if [ -z "$diff" ]; then
