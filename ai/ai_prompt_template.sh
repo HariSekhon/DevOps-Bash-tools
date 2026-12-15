@@ -111,6 +111,8 @@ find_filepath(){
             find "$dir" -maxdepth 2 -type f -iname "*${search_term}*" 2>/dev/null |
             sort |
             head -n 1 || :
+            # the sort here both ensures predictability as well as sorts .bak.* lower
+            # so we get the main file and not a '.bak' or similar file passed to the AI agent
         )"
         if ! is_blank "$result"; then
             readlink -f "$result"
