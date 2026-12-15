@@ -30,9 +30,9 @@ browser(){
     if [ -n "${BROWSER:-}" ]; then
         "$BROWSER" "${*:-"$DEFAULT_SEARCH"}"
     else
-        # handled better in open.sh now
         "$bash_tools/bin/open.sh" "${*:-$DEFAULT_SEARCH}"
     fi
+    # handled better in open.sh now
     #elif is_mac; then
     #    open "${*:-"$DEFAULT_SEARCH"}"
     #else  # assume Linux
