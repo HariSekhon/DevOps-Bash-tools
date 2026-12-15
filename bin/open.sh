@@ -43,6 +43,7 @@ open(){
     local openers=(
         xdg-open
         gnome-open
+        x-www-browser
     )
     local arg="$1"
     if is_mac; then
