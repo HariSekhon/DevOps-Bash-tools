@@ -24,24 +24,26 @@ bash_tools="${bash_tools:-$(dirname "${BASH_SOURCE[0]}")/..}"
 # shellcheck disable=SC1090,SC1091
 . "$bash_tools/.bash.d/os_detection.sh"
 
+DEFAULT_SEARCH="https://google.com"
+
 browser(){
     if [ -n "${BROWSER:-}" ]; then
-        "$BROWSER" "$@"
+        "$BROWSER" "${*:-"$DEFAULT_SEARCH"}"
     elif is_mac; then
-        open "${*:-https://google.com}"
-    else
-        echo "\$BROWSER environment variable not set and not on Mac OSX, not sure which browser to use, aborting..."
+        open "${*:-"$DEFAULT_SEARCH"}"
+    else  # assume Linux
+        xdg-open "${*:-"$DEFAULT_SEARCH"}"
         return 1
     fi
 }
 
-browse(){
-    if isGit . &>/dev/null && git remote -v | grep -qi http; then
-        gitbrowse "$@"
-    else
-        browser "$@"
-    fi
-}
+#browse(){
+#    if isGit . &>/dev/null && git remote -v | grep -qi http; then
+#        gitbrowse "$@"
+#    else
+#        browser "$@"
+#    fi
+#}
 
 brave(){
     if [ -x "$bash_tools/internet/brave.sh" ]; then
@@ -49,10 +51,10 @@ brave(){
     elif is_mac; then
         # opens in most recent Brave window
         # could use one of these: --new --args --incognito --new-window
-        open -a 'Brave' "${*:-https://www.google.com}"
+        open -a 'Brave' "${*:-"$DEFAULT_SEARCH"}"
     else
         checkprog brave || return 1
-        brave "${*:-https://search.brave.com}" &
+        brave "${*:-"$DEFAULT_SEARCH"}" &
     fi
 }
 
@@ -65,7 +67,7 @@ chrome(){
         open -a 'Google Chrome' "${*:-https://www.google.com}"
     else
         checkprog google-chrome || return 1
-        google-chrome "${*:-https://www.google.com}" &
+        google-chrome "${*:-"$DEFAULT_SEARCH"}" &
     fi
 }
 
@@ -73,10 +75,10 @@ ff(){
     if [ -x "$bash_tools/internet/firefox.sh" ]; then
         "$bash_tools/internet/firefox.sh" "$@"
     elif is_mac; then
-        open -a 'Firefox' "https://${*:-www.google.com}"
+        open -a 'Firefox' "https://${*:-"$DEFAULT_SEARCH"}"
     else
         checkprog firefox || return 1
-        firefox "${*:-https://www.google.com}" &
+        firefox "${*:-"$DEFAULT_SEARCH"}" &
     fi
 }
 
