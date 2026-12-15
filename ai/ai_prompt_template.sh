@@ -185,4 +185,6 @@ tee /dev/stderr |
 echo >&2
 echo >&2
 
-timestamp "AI prompt copied to clipboard"
+timestamp "AI prompt copied to clipboard for"
+timestamp "Template: $template"
+timestamp "Files: ${quoted_filepaths[*]}"
