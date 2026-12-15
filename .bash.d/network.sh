@@ -9,7 +9,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback to help steer this or other code I publish
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
@@ -239,52 +240,6 @@ downorjustme(){
 # directs to the same as downorjustme
 isupme(){
     browser "https://www.isup.me/$1"
-}
-
-brave(){
-    if [ -x "$bash_tools/internet/brave.sh" ]; then
-        "$bash_tools/internet/brave.sh" "$@"
-    elif is_mac; then
-        # opens in most recent Brave window
-        # could use one of these: --new --args --incognito --new-window
-        open -a 'Brave' "${*:-https://www.google.com}"
-    else
-        checkprog brave || return 1
-        brave "${*:-https://search.brave.com}" &
-    fi
-}
-
-chrome(){
-    if [ -x "$bash_tools/internet/chrome.sh" ]; then
-        "$bash_tools/internet/chrome.sh" "$@"
-    elif is_mac; then
-        # opens in most recent Chrome window
-        # could use one of these: --new --args --incognito --new-window
-        open -a 'Google Chrome' "${*:-https://www.google.com}"
-    else
-        checkprog google-chrome || return 1
-        google-chrome "${*:-https://www.google.com}" &
-    fi
-}
-
-ff(){
-    if [ -x "$bash_tools/internet/firefox.sh" ]; then
-        "$bash_tools/internet/firefox.sh" "$@"
-    elif is_mac; then
-        open -a 'Firefox' "https://${*:-www.google.com}"
-    else
-        checkprog firefox || return 1
-        firefox "${*:-https://www.google.com}" &
-    fi
-}
-
-gg(){
-    if [ -z "$*" ]; then
-        browser &
-    else
-        searchterm="${*// /%20}"
-        browser "https://www.google.com/search?q=$searchterm" &
-    fi
 }
 
 netcraft(){
