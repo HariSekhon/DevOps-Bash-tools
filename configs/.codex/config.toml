@@ -18,6 +18,8 @@
 #                     O p e n A I   C o d e x   C o n f i g
 # ============================================================================ #
 
+# https://learn.chatgpt.com/docs/config-file/config-reference
+
 # Use the built-in OpenAI provider
 model_provider="openai"
 
@@ -43,7 +45,10 @@ writable_roots = [
   "/Users/hari/github",
 ]
 
-# newer config
+# newer permissions config
+#
+#   https://learn.chatgpt.com/docs/permissions
+#
 default_permissions = "custom-workspace"
 
 [permissions.custom-workspace]
