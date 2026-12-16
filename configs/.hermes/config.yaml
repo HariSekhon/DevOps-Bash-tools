@@ -20,27 +20,52 @@
 # ============================================================================ #
 
 ---
+_config_version: 56
+_default_plugins_installed:
+  - hermes-mobile-app-connector
 model:
   api_key: ollama
   base_url: http://127.0.0.1:11434/v1
   default: qwen4:35b-a3b-nvfp4
   provider: ollama-launch
-
+onboarding:
+  seen:
+    openclaw_residue_cleanup: true
+plugins:
+  disabled: []
+  enabled:
+    - hermes-mobile-app-connector
 providers:
   ollama-launch:
     api: http://127.0.0.1:11434/v1
     default_model: qwen4:35b-a3b-nvfp4
     models:
       - qwen4:35b-a3b-nvfp4
+      - qwen3.8:27b-mlx
+      - qwen3-coder:latest
+      - nemotron-3.5-lightning:30b-mlx
+      - muse-glimmer:30b-mlx
+      - mistral-small3.2:latest
+      - mistral:latest
+      - gpt-oss:20b
+      - glm4:latest
+      - glm-ocr:latest
+      - glm-4.7-flash:latest
       - gemma4:31b-mlx
+      - gemma3:27b
+      - devstral-small-2:latest
+      - devstral:latest
+      - deepseek-r1:latest
+      - deepseek-coder:6.7b
+      - deepseek-coder:33b
+      - deepseek-coder-v2:16b
+      - deepseek-coder:latest
     name: Ollama
-
-toolsets:
-  - hermes-cli
-  - web
-
 telemetry:
   shared_metrics:
     enabled: false
-    send: false
     offer_version: 2
+    send: false
+toolsets:
+  - hermes-cli
+  - web
