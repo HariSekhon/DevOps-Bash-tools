@@ -50,11 +50,19 @@ SECONDS=0
 
 mkdir -pv "$SPOTIFY_BACKUP_DIR/spotify"
 
+artists_followed_txt="$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
+artists_followed_txt_spotify="$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
+
+if file_newer_than_mins 5 "$artists_followed_txt"; then
+    timestamp "Artists followed backed up within last 5 mins, skipping, re-download"
+    exit 0
+fi
+
 timestamp "Backing up Spotify artists followed to: $SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
 tmp="$(mktemp)"
 "$srcdir/spotify_artists_followed_uri_name.sh" | sort -k2 -f > "$tmp"
-mv -f "$tmp" "$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
+mv -f "$tmp" "$artists_followed_txt_spotify"
 
 timestamp "Stripping Spotify artists followed URIs to create: $SPOTIFY_BACKUP_DIR/artists_followed.txt"
 awk '{$1=""; print}' "$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt" |
-sed 's/^[[:space:]]//' > "$SPOTIFY_BACKUP_DIR/artists_followed.txt"
+sed 's/^[[:space:]]//' > "$artists_followed_txt"
