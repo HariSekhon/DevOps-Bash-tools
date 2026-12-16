@@ -50,18 +50,27 @@ SECONDS=0
 
 mkdir -pv "$SPOTIFY_BACKUP_DIR/spotify"
 
+playlists_txt="$SPOTIFY_BACKUP_DIR/playlists.txt"
+playlists_txt_spotify="$SPOTIFY_BACKUP_DIR/spotify/playlists.txt"
+playlists_txt_spotify_metadata="$SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt"
+
+if file_newer_than_mins 5 "$playlists_txt"; then
+    timestamp "Playlists backed up within last 5 mins, skipping re-download"
+    exit 0
+fi
+
 timestamp "Dumping list of Spotify playlists to $SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt"
 tmp="$(mktemp)"
 SPOTIFY_PLAYLIST_SNAPSHOT_ID=1 "$srcdir/spotify_playlists.sh" > "$tmp"
-mv -f "$tmp" "$SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt"
+mv -f "$tmp" "$playlists_txt_spotify_metadata"
 
 timestamp "Stripping spotify playlist Snapshot IDs from $SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt => $SPOTIFY_BACKUP_DIR/spotify/playlists.txt"
 awk '{$2=""; print}' "$SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt" |
-sed 's/  / /' > "$SPOTIFY_BACKUP_DIR/spotify/playlists.txt"
+sed 's/  / /' > "$playlists_txt_spotify"
 
 timestamp "Stripping spotify playlist IDs from $SPOTIFY_BACKUP_DIR/spotify/playlists.txt => $SPOTIFY_BACKUP_DIR/playlists.txt"
 tmp="$(mktemp)"
 sed 's/^[^[:space:]]*[[:space:]]*//' "$SPOTIFY_BACKUP_DIR/spotify/playlists.txt" > "$tmp"
-mv -f "$tmp" "$SPOTIFY_BACKUP_DIR/playlists.txt"
+mv -f "$tmp" "$playlists_txt"
 
 timestamp "Spotify playlists list downloaded"
