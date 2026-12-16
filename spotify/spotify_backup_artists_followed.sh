@@ -54,7 +54,7 @@ artists_followed_txt="$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
 artists_followed_txt_spotify="$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
 
 if file_newer_than_mins 5 "$artists_followed_txt"; then
-    timestamp "Artists followed backed up within last 5 mins, skipping, re-download"
+    timestamp "Artists followed backed up within last 5 mins, skipping re-download"
     exit 0
 fi
 
