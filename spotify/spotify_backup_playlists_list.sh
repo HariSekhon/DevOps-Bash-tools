@@ -59,18 +59,18 @@ if file_newer_than_mins 5 "$playlists_txt"; then
     exit 0
 fi
 
-timestamp "Dumping list of Spotify playlists to $SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt"
+timestamp "Dumping list of Spotify playlists to $playlists_txt_spotify_metadata"
 tmp="$(mktemp)"
 SPOTIFY_PLAYLIST_SNAPSHOT_ID=1 "$srcdir/spotify_playlists.sh" > "$tmp"
 mv -f "$tmp" "$playlists_txt_spotify_metadata"
 
-timestamp "Stripping spotify playlist Snapshot IDs from $SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt => $SPOTIFY_BACKUP_DIR/spotify/playlists.txt"
-awk '{$2=""; print}' "$SPOTIFY_BACKUP_DIR/.spotify_metadata/playlists.txt" |
+timestamp "Stripping spotify playlist Snapshot IDs from $playlists_txt_spotify_metadata => $playlists_txt_spotify"
+awk '{$2=""; print}' "$playlists_txt_spotify_metadata" |
 sed 's/  / /' > "$playlists_txt_spotify"
 
-timestamp "Stripping spotify playlist IDs from $SPOTIFY_BACKUP_DIR/spotify/playlists.txt => $SPOTIFY_BACKUP_DIR/playlists.txt"
+timestamp "Stripping spotify playlist IDs from $playlists_txt_spotify => $playlists_txt"
 tmp="$(mktemp)"
-sed 's/^[^[:space:]]*[[:space:]]*//' "$SPOTIFY_BACKUP_DIR/spotify/playlists.txt" > "$tmp"
+sed 's/^[^[:space:]]*[[:space:]]*//' "$playlists_txt_spotify" > "$tmp"
 mv -f "$tmp" "$playlists_txt"
 
 timestamp "Spotify playlists list downloaded"
