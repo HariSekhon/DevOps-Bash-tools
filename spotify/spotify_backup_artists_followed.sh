@@ -58,11 +58,12 @@ if file_newer_than_mins 5 "$artists_followed_txt"; then
     exit 0
 fi
 
-timestamp "Backing up Spotify artists followed to: $SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt"
+timestamp "Backing up Spotify artists followed to: $artists_followed_txt_spotify"
 tmp="$(mktemp)"
+trap_cmd "rm -f '$tmp'"
 "$srcdir/spotify_artists_followed_uri_name.sh" | sort -k2 -f > "$tmp"
 mv -f "$tmp" "$artists_followed_txt_spotify"
 
-timestamp "Stripping Spotify artists followed URIs to create: $SPOTIFY_BACKUP_DIR/artists_followed.txt"
-awk '{$1=""; print}' "$SPOTIFY_BACKUP_DIR/spotify/artists_followed.txt" |
+timestamp "Stripping Spotify artists followed URIs to create: $artists_followed_txt"
+awk '{$1=""; print}' "$artists_followed_txt_spotify" |
 sed 's/^[[:space:]]//' > "$artists_followed_txt"
