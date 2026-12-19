@@ -14,6 +14,9 @@ Keep it as concise as possible and do not bother me about generalizations.
 Do not bother me about crime rates of homicide vs other crimes as we know this but homocide rate is one of the most
 accurate measure comparisons to compare countries in general since it is better recorded.
 
+Do not bother me about anecdotes, socioeconomic observations or personal preferences -
+we don't care about proof of what we see with our own eyes.
+
 # Validate Country-Specific Travel Tips Markdown
 
 Thoroughly audit the country-specific travel tips contained in the Markdown file specified by the filepath.
