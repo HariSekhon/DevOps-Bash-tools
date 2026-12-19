@@ -19,6 +19,8 @@ we don't care about proof of what we see with our own eyes.
 
 Do not bother me about price fluctuations.
 
+Do not waste my time confirming things that are correct.
+
 # Validate Country-Specific Travel Tips Markdown
 
 Thoroughly audit the country-specific travel tips contained in the Markdown file specified by the filepath.
