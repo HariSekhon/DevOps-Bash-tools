@@ -9,6 +9,11 @@ Read the file directly but do not modify the file.
 Return your findings individually numbered so I can address them concisely by integer and
 with specific markdown source line numbers in integer ranges only.
 
+Keep it as concise as possible and do not bother me about generalizations.
+
+Do not bother me about crime rates of homicide vs other crimes as we know this but homocide rate is one of the most
+accurate measure comparisons to compare countries in general since it is better recorded.
+
 # Validate Country-Specific Travel Tips Markdown
 
 Thoroughly audit the country-specific travel tips contained in the Markdown file specified by the filepath.
