@@ -153,7 +153,7 @@ Use this format:
 Requirements:
 
 - Place references immediately after the relevant sentence's punctuation.
-- Use sequential numbering within the document.
+- Use sequential numbering that resets per sentence as I don't want to have to renumber across large documents when I insert or move anything.
 - Link directly to the most relevant supporting source.
 - Prefer official and authoritative sources.
 - Avoid referencing every trivial statement.
