@@ -21,6 +21,8 @@ Do not bother me about price fluctuations.
 
 Do not waste my time confirming things that are correct.
 
+Do not give me any summaries or fluff, I want only quick simple fixes.
+
 # Validate Country-Specific Travel Tips Markdown
 
 Thoroughly audit the country-specific travel tips contained in the Markdown file specified by the filepath.
