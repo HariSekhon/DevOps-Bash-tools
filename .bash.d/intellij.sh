@@ -21,13 +21,22 @@
 
 # requires git.sh for git_root() function
 
-# so that you can open files in IntelliJ from the command line on Mac like so:
+# adds the right IntelliJ /Applications directory to the $PATH
+# so that you can open files in IntelliJ from the command line on Mac simply as:
 #
 #   idea <filename>
 #
-if [ -d "/Applications/IntelliJ IDEA CE.app/Contents/MacOS" ]; then
-    add_PATH "/Applications/IntelliJ IDEA CE.app/Contents/MacOS"
+intellij_idea_oss="/Applications/IntelliJ IDEA OSS.app/Contents/MacOS"
+intellij_idea_ce="/Applications/IntelliJ IDEA CE.app/Contents/MacOS"
+if [ -d "$intellij_idea_oss" ]; then
+    add_PATH "$intellij_idea_oss"
+    remove_PATH "$intellij_idea_ce"
+# CE is older and discontinued now, the newer OSS should take priority in the $PATH
+elif [ -d "$intellij_idea_ce" ]; then
+    add_PATH "$intellij_idea_ce"
 fi
+unset intellij_idea_oss
+unset intellij_idea_ce
 
 alias i='idea'
 alias ide='idea'
