@@ -36,11 +36,11 @@ Used by adjacent scripts:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args=""
+usage_args="[<files>]"
 
 help_usage "$@"
 
-num_args 0 "$@"
+#num_args 0 "$@"
 
 anonymize_perl_found=0
 anonymize_perl_found=0
@@ -58,6 +58,7 @@ if [ "$anonymize_perl_found" != 1 ] &&
     timestmap "WARNING: no anonymizers found in PATH, insecure, environment tokens may leak into the outputs"
 fi
 
+cat "$@" |
 if [ "$anonymize_perl_found" = 1 ]; then
     anonymize.pl --all
 else
