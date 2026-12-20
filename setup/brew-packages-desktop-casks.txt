@@ -37,7 +37,8 @@ grandperspective  # like Disk Inventory X - GUI disk space analysis
 hammerspoon  # system event handler
 hermes-desktop  # AI Desktop
 hiddenbar  # collapsable space to tuck away menu bar items
-#intellij-idea-ce  # in main packages now
+#intellij-idea-ce  # discontinued
+intellij-idea-oss  # replaces intellij-idea-ce
 #jetbrains-toolbox
 jordanbaird-ice  # menu bar manager
 keepassxc
