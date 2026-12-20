@@ -191,11 +191,6 @@ fi
 #    add_PATH /Applications/SnowSQL.app/Contents/MacOS
 #fi
 
-# so that you can open files in IntelliJ from the command line: idea <filename>
-if [ -d "/Applications/IntelliJ IDEA CE.app/Contents/MacOS" ]; then
-    add_PATH "/Applications/IntelliJ IDEA CE.app/Contents/MacOS"
-fi
-
 if [ -d "/Applications/Visual Studio Code.app" ]; then
     # don't need this one as you can just 'code /path/to/filename' to open the file in VS Code
     #add_PATH "/Applications/Visual Studio Code.app/Contents/MacOS"  # Electron IDE is here
