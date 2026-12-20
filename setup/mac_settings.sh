@@ -275,6 +275,9 @@ defaults write com.apple.dock autohide-delay         -float 0  # secs
 # disappear instantly
 defaults write com.apple.dock autohide-time-modifier -float 0
 
+defaults write com.apple.dock tilesize -int 96
+defaults write com.apple.dock largesize -int 71
+
 # speed up Mission Control animations
 defaults write com.apple.dock expose-animation-duration -float 0.12
 
