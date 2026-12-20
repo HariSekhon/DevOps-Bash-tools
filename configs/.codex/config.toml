@@ -37,7 +37,12 @@ enabled-reasoning-efforts = ["none","minimal","low","medium","high","xhigh","max
 
 # ============================================================================ #
 
+notify = ["/Users/hari/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+
 [projects."/Users/hari"]
+trust_level = "trusted"
+
+[projects."/Users/hari/github/knowledge"]
 trust_level = "trusted"
 
 [sandbox_workspace_write]
@@ -59,7 +64,6 @@ writable_roots = [
 
 # ============================================================================ #
 
-notify = ["/Users/hari/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 model = "gpt-6-luna"
 
 [marketplaces.openai-bundled]
