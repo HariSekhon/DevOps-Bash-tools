@@ -49,6 +49,6 @@ trace_file="$1"
 timestamp "Running bash interactive with shell tracing - output results to '$trace_file'"
 # the 'time' command outputs a separating space line already
 #echo >&2
-time bash -ix -c 'echo' 2>&1 | logger -s 2>"$trace_file"
+time bash -ix -c 'exit' 2>&1 | logger -s 2>"$trace_file"
 echo >&2
 timestamp "Bash profile trace can now be found in the trace file '$trace_file'"
