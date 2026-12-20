@@ -23,8 +23,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Runs both of my Anonymizers from DevOps-Python-tools and DevOps-Perl-tools in serial against the text input stream from
-stdin or given file(s) in separate subprocesses (so it can use a separate CPU core for each one)
+Runs both of my Anonymizers from DevOps-Python-tools and DevOps-Perl-tools in serial against the text input stream
+from stdin or given file(s) in separate subprocesses (so it can use a separate CPU core for each one)
 
 
 Used by adjacent scripts:
