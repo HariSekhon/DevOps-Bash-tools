@@ -32,6 +32,7 @@ flux-app
 google-chrome
 google-cloud-sdk
 #google-earth-pro
+google-gemini  # Google Gemini AI Desktop
 grandperspective  # like Disk Inventory X - GUI disk space analysis
 hammerspoon  # system event handler
 hermes-desktop  # AI Desktop
