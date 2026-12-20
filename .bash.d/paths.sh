@@ -77,6 +77,27 @@ add_PATH(){
     #export "${env_var?env_var not defined in add_PATH}"
 }
 
+remove_PATH(){
+    local remove="$1"
+    local dir
+    local new_path=""
+
+    IFS=: read -ra dirs <<< "$PATH"
+
+    for dir in "${dirs[@]}"; do
+        # exclude the exact dir from the newly constructed PATH
+        if [ "${dir%%/}" = "${remove%%/}" ]; then
+            continue
+        fi
+        if [ -n "$new_path" ]; then
+            new_path+=":"
+        fi
+        new_path+="$dir"
+    done
+
+    export PATH="$new_path"
+}
+
 # use 'which -a'
 #
 #binpaths(){
