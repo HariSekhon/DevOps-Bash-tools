@@ -33,13 +33,21 @@ done < <(
 #[ -n "${HOME:-}" ] || HOME=~
 HOME="${HOME:-$(cd && pwd)}"
 
+if uname -s | grep -q Darwin; then
+    readlink(){
+        command greadlink "$@"
+    }
+fi
+
 setup_file(){
     local filename="$1"
-    if grep -Eq "^[[:space:]]*(source|\\.)[[:space:]]+$bash_tools/$filename" "$HOME/$filename" 2>/dev/null; then
+    local filepath
+    filepath="$(readlink -f "$bash_tools/$filename")"
+    if grep -Eq "^[[:space:]]*(source|\\.)[[:space:]]+$filepath" "$HOME/$filename" 2>/dev/null; then
         echo "$filename already sourced in $HOME/$filename"
     else
-        echo "injecting into ~/$filename: source $bash_tools/$filename"
-        echo "source $bash_tools/$filename" >> "$HOME/$filename"
+        echo "injecting into ~/$filename: source $filepath"
+        echo "source $filepath" >> "$HOME/$filename"
     fi
 }
 
