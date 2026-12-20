@@ -9,7 +9,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback to help steer this or other code I publish
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
@@ -20,7 +21,8 @@
 
 # general path additions that aren't big enough to have their own <technology>.sh file
 
-# this is sourced in .bashrc before .bash.d/*.sh because add_PATH() is used extensively everywhere to deduplicate $PATHs across disparate code and also reloads before it gets to this point in the .bash.d/*.sh lexically ordered list
+# this is sourced in .bashrc before .bash.d/*.sh because add_PATH() is used extensively everywhere to deduplicate
+# $PATHs across disparate code and also reloads before it gets to this point in the .bash.d/*.sh lexically ordered list
 
 if type add_PATH &>/dev/null && [ -n "${PATHS_SET:-}" ]; then
     return
@@ -46,7 +48,16 @@ repaths(){
 
 #export PATH="${PATH%%:~/github*}"
 add_PATH(){
-    export PATH="$PATH:$1"
+    local new_dir="$1"
+    #if ! [ -d "$new_dir" ]; then
+    #    return 0
+    #fi
+    if [[ "${new_dir%%/}" =~ :${new_dir%%/}(:|$) ]]; then
+        echo "Skipping adding new path: $new_dir"
+        return 0
+    fi
+    export PATH="$PATH:$new_dir"
+
     # this clever stuff kills performance and I want my shell to open faster
     # it's not worth saving a few duplicates in $PATH
     # was used by dedupe paths at the end of this file
