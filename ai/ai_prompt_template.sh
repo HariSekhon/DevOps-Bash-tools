@@ -175,10 +175,12 @@ timestamp "Replacing filenames and environment variables in template"
 echo >&2
 echo >&2
 
+completed_template="$(
 {
 
 echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
 echo
+
 sed "s|<FILENAMES>|${quoted_filepaths[*]}|" "$template" |
 perl -pe '
     s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
@@ -186,11 +188,12 @@ perl -pe '
     }gex
 '
 
-} |
+} | tee /dev/stderr
+)"
 
-tee /dev/stderr |
-
-"$srcdir/../bin/copy_to_clipboard.sh"
+# Don't copy a partial result to clipboard, only if we have completed the above successfully
+# as we now error out on <ENV_VAR> if $VAR is missing in the environment
+"$srcdir/../bin/copy_to_clipboard.sh" <<< "$completed_template"
 
 echo >&2
 echo >&2
