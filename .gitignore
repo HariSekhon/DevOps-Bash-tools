@@ -122,10 +122,12 @@
 # Circle CI API Token stored in here
 .circleci/cli.yml
 .circleci/update_check.yml
+.cline/data/settings/providers.json
 .Codefresh/agent/
 .compiz
 .conda/
-.copilot/
+!.copilot/settings.json
+.copilot/*
 #.config
 # contains repo_token / COVERALLS_REPO_TOKEN
 .coveralls.yml
