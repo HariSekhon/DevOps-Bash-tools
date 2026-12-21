@@ -53,7 +53,7 @@ add_PATH(){
     #    return 0
     #fi
     if [[ ":$PATH:" == *":${new_dir%%/}:"* ]]; then
-        #echo "Skipping adding new path: $new_dir"
+        #echo "Skipping adding new path: $new_dir" >&2
         return 0
     fi
     export PATH="$PATH:$new_dir"
