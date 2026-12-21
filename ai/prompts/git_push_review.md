@@ -7,12 +7,12 @@ Find the following issues:
 - factual mistakes
 - code bugs
 - syntax issues
-- security of any changes I made
-- find anything I shouldn't have committed, including leaked tokens or api keys or anything else that shouldn't be committed to Git
 - README mistakes
 - markdown issues
 - inconsistencies
 - formatting errors
+- security of any changes I made
+- find anything I shouldn't have committed, including leaked tokens or api keys or anything else that shouldn't be committed to Git
 
 Review the changes that will be pushed from the following Git checkout directory:
 
