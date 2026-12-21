@@ -12,7 +12,7 @@ Find the following issues:
 - inconsistencies
 - formatting errors
 - security of any changes I made
-- find anything I shouldn't have committed, including leaked tokens or api keys or anything else that shouldn't be committed to Git
+- find anything I shouldn't have committed, including leaked tokens or API keys or anything else that shouldn't be committed to Git
 
 Review the changes that will be pushed from the following Git checkout directory:
 
