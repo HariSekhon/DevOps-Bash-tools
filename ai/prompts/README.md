@@ -8,4 +8,12 @@ Using a simple `sed` or similar substitution of tags like:
 <FILENAMES>
 ```
 
-and then pass to your favourite AI Agent and Model.
+or Environment Variables like `$PWD`:
+
+```text
+<ENV_PWD>
+```
+
+and then pass the completed resulting prompt text to your favourite AI Agent and Model
+(see the [HariSekhon/Knowledge-Base AI page](https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md)
+for extensive notes on different models and agents).
