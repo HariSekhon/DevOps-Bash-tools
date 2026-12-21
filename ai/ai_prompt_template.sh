@@ -177,21 +177,22 @@ echo >&2
 
 # this discards trailing blank lines
 completed_template="$(
-{
+    echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
+    echo
 
-echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
-echo
-
-# efficient way to do all <ENV_VAR> replacements with contents of $VAR
-perl -pe '
-    s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
-        exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
-    }gex
-' "$template" |
-sed "s|<FILENAMES>|${quoted_filepaths[*]}|"
-
-} | tee /dev/stderr
+    # efficient way to do all <ENV_VAR> replacements with contents of $VAR
+    perl -pe '
+        s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
+            exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
+        }gex
+    ' "$template" |
+    #sed "s|<FILENAMES>|${quoted_filepaths[*]}|"
+    FILENAMES_REPLACEMENT="${quoted_filepaths[*]}" perl -pe '
+        s/<FILENAMES>/$ENV{FILENAMES_REPLACEMENT}/
+    '
 )"
+
+echo "$completed_template"
 
 # Don't copy a partial result to clipboard, only if we have completed the above successfully
 # as we now error out on <ENV_VAR> if $VAR is missing in the environment
