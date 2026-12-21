@@ -2,7 +2,7 @@
 
 Template AI Prompts used by adjacent AI scripts.
 
-The `ai_prompt_temoplate.sh` script uses simple substitution of tags like:
+The `ai_prompt_template.sh` script uses simple substitution of tags like:
 
 ```text
 <FILENAMES>
