@@ -170,7 +170,7 @@ echo >&2
 timestamp "Outputting file and prompt template basenames in first line"
 timestamp "because these instruct the session names in AI Desktop agents"
 echo >&2
-timestamp "Replacing filenames and environment variables in template"
+timestamp "Replacing environment variables and then filenames in template"
 
 echo >&2
 echo >&2
@@ -181,12 +181,12 @@ completed_template="$(
 echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
 echo
 
-sed "s|<FILENAMES>|${quoted_filepaths[*]}|" "$template" |
 perl -pe '
     s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
         exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
     }gex
-'
+' "$template" |
+sed "s|<FILENAMES>|${quoted_filepaths[*]}|"
 
 } | tee /dev/stderr
 )"
