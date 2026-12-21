@@ -26,6 +26,9 @@ Review each change and its surrounding context against the instructions above.
 git diff FETCH_HEAD..HEAD
 ```
 
+I am aware that this depends on me having done a `git pull` first and that the `FETCH_HEAD` is
+the remote I am going to push to so you don't need to waste my attention by mentioning that.
+
 Include file paths and line numbers so I can reference or approve fixes.
 
 Note for Humans only: this is useful to be used in combination with my
