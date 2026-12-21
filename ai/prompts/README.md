@@ -21,6 +21,6 @@ Encountering a token for which no matching environment variable is set causes an
 For example `<ENV_PWD>` will be replaced with the contents of `$PWD`.
 
 The script prints the resulting prompt text and also copies it into your clipboard for pasting
-into your favourite AI Agent and Model
+into your favourite AI Agent
 (see the [HariSekhon/Knowledge-Base AI page](https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md)
-for extensive notes on different models and agents).
+for extensive notes on different AI agents and models).
