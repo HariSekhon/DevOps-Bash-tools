@@ -7,7 +7,8 @@ Find the following issues:
 - factual mistakes
 - code bugs
 - syntax issues
-- security code review, including leaked tokens or api keys or anything else that shouldn't be committed to Git
+- security of any changes I made
+- find anything I shouldn't have committed, including leaked tokens or api keys or anything else that shouldn't be committed to Git
 - README mistakes
 - markdown issues
 - inconsistencies
