@@ -59,18 +59,22 @@ add_PATH(){
         return 0
     fi
 
+    # Performance trade-off as this iteration is expensive
+    # and multiplied by every invocation - assume this rarely happens
+    # and existing dirs with trailing slashes in $PATH are not a big deal
+    #
     # find dirs in $PATH that already have trailing slashes to compare if they should not be added
-    IFS=: read -ra dirs <<< "$PATH"
-
-    for dir in "${dirs[@]}"; do
-        while [[ "$dir" != / && "$dir" == */ ]]; do
-            dir="${dir%%/}"
-        done
-
-        if [[ "$dir" == "${new_dir%%/}" ]]; then
-            return 0
-        fi
-    done
+    #IFS=: read -ra dirs <<< "$PATH"
+    #
+    #for dir in "${dirs[@]}"; do
+    #    while [[ "$dir" != / && "$dir" == */ ]]; do
+    #        dir="${dir%%/}"
+    #    done
+    #
+    #    if [[ "$dir" == "${new_dir%%/}" ]]; then
+    #        return 0
+    #    fi
+    #done
 
     export PATH="$PATH:$new_dir"
 
