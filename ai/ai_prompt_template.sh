@@ -110,8 +110,7 @@ find_filepath(){
             # silence some \$PATH we might not have permission to read eg. /usr/sbin
             find "$dir" -maxdepth 2 -type f -iname "*${search_term}*" 2>/dev/null |
             sed '
-                /^\./d;
-                /\/\./d;
+                /\/\.[^\/]*$/d;
                 /\.swp$/d;
                 /#$/d;
             ' |
