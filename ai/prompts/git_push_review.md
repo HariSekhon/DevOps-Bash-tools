@@ -25,8 +25,8 @@ Review each change and its surrounding context against the instructions above.
 git diff FETCH_HEAD..HEAD
 ```
 
-I am aware that this depends on me having done a `git pull` first and that the `FETCH_HEAD` is
-the remote I am going to push to so you don't need to waste my attention by mentioning that.
+Assume I have already git pulled from the intended upstream branch.
+Use `FETCH_HEAD` as the comparison base without repeating this prerequisite.
 
 Do not mention any uncommitted or untracked files in the checkout.
 
@@ -34,6 +34,6 @@ I do NOT want an AI agent to fetch or modify my repository state in any way at t
 
 Include file paths and line numbers so I can reference or approve fixes.
 
-Note for Humans only: this is useful to be used in combination with my
+Note for Humans only: Use this alongside my
 [git_review_push.sh](https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/git/git_review_push.sh)
-which shows the outgoing changes and also generates some interesting stats too.
+script which also shows the outgoing changes as well as generating some interesting stats.
