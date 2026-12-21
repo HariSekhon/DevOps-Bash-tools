@@ -180,16 +180,16 @@ completed_template="$(
     echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
     echo
 
-    # efficient way to do all <ENV_VAR> replacements with contents of $VAR
+    # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
     perl -pe '
+        BEGIN { $filenames = shift @ARGV }
+
         s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
             exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
-        }gex
-    ' "$template" |
-    #sed "s|<FILENAMES>|${quoted_filepaths[*]}|"
-    FILENAMES_REPLACEMENT="${quoted_filepaths[*]}" perl -pe '
-        s/<FILENAMES>/$ENV{FILENAMES_REPLACEMENT}/
-    '
+        }gex;
+
+        s/<FILENAMES>/$filenames/;
+    ' -- "${quoted_filepaths[*]:-}" "$template"
 )"
 
 echo "$completed_template"
