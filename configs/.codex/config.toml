@@ -133,3 +133,6 @@ external-agent-import-sync-item-types = "all"
 external-agent-import-sync-enabled = true
 conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = true
+
+[tui]
+screen_reader_detection_done = true
