@@ -175,6 +175,7 @@ timestamp "Replacing environment variables and then filenames in template"
 echo >&2
 echo >&2
 
+# this discards trailing blank lines
 completed_template="$(
 {
 
@@ -193,6 +194,7 @@ sed "s|<FILENAMES>|${quoted_filepaths[*]}|"
 
 # Don't copy a partial result to clipboard, only if we have completed the above successfully
 # as we now error out on <ENV_VAR> if $VAR is missing in the environment
+# <<< adds on trailing newline which is insignificant
 "$srcdir/../bin/copy_to_clipboard.sh" <<< "$completed_template"
 
 echo >&2
