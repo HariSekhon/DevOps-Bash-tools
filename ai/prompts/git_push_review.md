@@ -29,6 +29,6 @@ git diff FETCH_HEAD..HEAD
 
 Ensure use of line numbers so I can easily reference or approve fixes.
 
-This is useful to be used in combination with my Git review push script
+This is useful to be used in combination with my
 [git_review_push.sh](https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/git/git_review_push.sh)
-and generates some interesting stats too.
+which shows the outgoing changes and also generates some interesting stats too.
