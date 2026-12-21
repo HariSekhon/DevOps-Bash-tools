@@ -112,7 +112,7 @@ find_filepath(){
             sed '
                 /^\./d;
                 /\/\./d;
-                /\.swp/d;
+                /\.swp$/d;
                 /#$/d;
             ' |
             sort |
