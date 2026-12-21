@@ -28,6 +28,7 @@ git diff FETCH_HEAD..HEAD
 
 I am aware that this depends on me having done a `git pull` first and that the `FETCH_HEAD` is
 the remote I am going to push to so you don't need to waste my attention by mentioning that.
+I do NOT want an AI agent to fetch or modify my repository state in any way at this time.
 
 Include file paths and line numbers so I can reference or approve fixes.
 
