@@ -7,7 +7,7 @@ Find the following issues:
 - factual mistakes
 - code bugs
 - syntax issues
-- security issues
+- defensive security issues, security bugs, leaked tokens etc.
 - README mistakes
 - markdown issues
 - inconsistencies
