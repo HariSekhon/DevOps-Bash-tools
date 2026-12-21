@@ -1,6 +1,6 @@
 # AI Prompts
 
-Template AI Prompts used by adajacent AI scripts.
+Template AI Prompts used by adjacent AI scripts.
 
 The `ai_prompt_temoplate.sh` script uses simple substitution of tags like:
 
