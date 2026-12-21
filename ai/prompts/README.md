@@ -11,13 +11,16 @@ The `ai_prompt_template.sh` script uses simple substitution of tags like:
 or
 
 ```text
-<ENV_PWD>
+<ENV_NAME>
 ```
 
-In this latter case, any environment variable matching after the ENV_ will be inferred as a replacement
-eg. the contents of `$PWD`.
+`<ENV_NAME>` is replaced with the value of the exported environment variable `NAME`.
 
-The script both prints and immediately copies resulting prompt text into your clipboard to be pasted
-in to your favourite AI Agent and Model
+Encountering a token for which no matching environment variable is set causes an error.
+
+For example `<ENV_PWD>` will be replaced with the contents of `$PWD`.
+
+The script prints the resulting prompt text and also copies it into your clipboard for pasting
+into your favourite AI Agent and Model
 (see the [HariSekhon/Knowledge-Base AI page](https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md)
 for extensive notes on different models and agents).
