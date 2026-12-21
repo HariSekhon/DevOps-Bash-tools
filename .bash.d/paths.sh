@@ -49,6 +49,7 @@ repaths(){
 #export PATH="${PATH%%:~/github*}"
 add_PATH(){
     local new_dir="$1"
+    local dirs
     #if ! [ -d "$new_dir" ]; then
     #    return 0
     #fi
@@ -57,6 +58,20 @@ add_PATH(){
         #echo "Skipping adding new path: $new_dir" >&2
         return 0
     fi
+
+    # find dirs in $PATH that already have trailing slashes to compare if they should not be added
+    IFS=: read -ra dirs <<< "$PATH"
+
+    for dir in "${dirs[@]}"; do
+        while [[ "$dir" != / && "$dir" == */ ]]; do
+            dir="${dir%%/}"
+        done
+
+        if [[ "$dir" == "${new_dir%%/}" ]]; then
+            return 0
+        fi
+    done
+
     export PATH="$PATH:$new_dir"
 
     # this clever stuff kills performance and I want my shell to open faster
