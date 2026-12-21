@@ -52,7 +52,7 @@ add_PATH(){
     #if ! [ -d "$new_dir" ]; then
     #    return 0
     #fi
-    if [[ "${new_dir%%/}" =~ :${new_dir%%/}(:|$) ]]; then
+    if [[ ":$PATH:" == *":${new_dir%%/}:"* ]]; then
         echo "Skipping adding new path: $new_dir"
         return 0
     fi
