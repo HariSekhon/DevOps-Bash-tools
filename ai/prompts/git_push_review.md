@@ -14,11 +14,9 @@ Find the following issues:
 - security of any changes I made
 - find anything I shouldn't have committed, including leaked tokens or API keys or anything else that shouldn't be committed to Git
 
-Review the changes that will be pushed from the following Git checkout directory:
+Review the changes that will be pushed from the following Git checkout directory before I push it to the upstream git remote:
 
 <ENV_PWD>
-
-Before I push it to the upstream git remote.
 
 Run the following command in the directory above to capture the outgoing diff.
 Review each change and its surrounding context against the instructions above.
