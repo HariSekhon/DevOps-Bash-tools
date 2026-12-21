@@ -109,6 +109,12 @@ find_filepath(){
         result="$(
             # silence some \$PATH we might not have permission to read eg. /usr/sbin
             find "$dir" -maxdepth 2 -type f -iname "*${search_term}*" 2>/dev/null |
+            sed '
+                /^\./d;
+                /\/\./d;
+                /\.swp/d;
+                /#$/d;
+            ' |
             sort |
             head -n 1 || :
             # the sort here both ensures predictability as well as sorts '.bak.*' files lower
@@ -165,16 +171,21 @@ echo >&2
 timestamp "Outputting file and prompt template basenames in first line"
 timestamp "because these instruct the session names in AI Desktop agents"
 echo >&2
-timestamp "Replacing filenames in template"
+timestamp "Replacing filenames and environment variables in template"
 
 echo >&2
 echo >&2
 
 {
 
-echo "Session: ${file_basenames[*]} ${template##*/}"
+echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
 echo
-sed "s|<FILENAMES>|${quoted_filepaths[*]}|" "$template"
+sed "s|<FILENAMES>|${quoted_filepaths[*]}|" "$template" |
+perl -pe '
+    s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
+        exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
+    }gex
+'
 
 } |
 
