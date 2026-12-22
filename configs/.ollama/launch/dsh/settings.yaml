@@ -1,6 +1,6 @@
 agent-default-model:
     provider: ollama
-    model: gemma4:31b-mlx
+    model: qwen4:35b-a3b-nvfp4
 llm-pi-ai:
     providers:
         ollama:
@@ -9,11 +9,11 @@ llm-pi-ai:
             api: openai-completions
             baseURL: http://127.0.0.1:11434/v1
             models:
-                - id: gemma4:31b-mlx
+                - id: qwen4:35b-a3b-nvfp4
                   input:
                     - text
                     - image
-                  name: gemma4:31b-mlx
+                  name: qwen4:35b-a3b-nvfp4
                 - contextWindow: 1048576
                   id: glm-5.3-flash:cloud
                   input:
@@ -47,7 +47,95 @@ llm-pi-ai:
                   input:
                     - text
                   name: qwen3.8:27b
+                - contextWindow: 16384
+                  id: deepseek-coder:latest
+                  input:
+                    - text
+                  name: deepseek-coder:latest
+                - contextWindow: 163840
+                  id: deepseek-coder-v2:16b
+                  input:
+                    - text
+                  name: deepseek-coder-v2:16b
+                - contextWindow: 16384
+                  id: deepseek-coder:33b
+                  input:
+                    - text
+                  name: deepseek-coder:33b
+                - contextWindow: 16384
+                  id: deepseek-coder:6.7b
+                  input:
+                    - text
+                  name: deepseek-coder:6.7b
+                - contextWindow: 131072
+                  id: devstral:latest
+                  input:
+                    - text
+                  name: devstral:latest
+                - contextWindow: 393216
+                  id: devstral-small-2:latest
+                  input:
+                    - text
+                    - image
+                  name: devstral-small-2:latest
+                - contextWindow: 131072
+                  id: gemma3:27b
+                  input:
+                    - text
+                    - image
+                  name: gemma3:27b
+                - id: gemma4:31b-mlx
+                  input:
+                    - text
+                    - image
+                  name: gemma4:31b-mlx
+                - contextWindow: 202752
+                  id: glm-4.7-flash:latest
+                  input:
+                    - text
+                  name: glm-4.7-flash:latest
+                - contextWindow: 131072
+                  id: glm-ocr:latest
+                  input:
+                    - text
+                    - image
+                  name: glm-ocr:latest
+                - contextWindow: 131072
+                  id: glm4:latest
+                  input:
+                    - text
+                  name: glm4:latest
+                - contextWindow: 131072
+                  id: gpt-oss:20b
+                  input:
+                    - text
+                  name: gpt-oss:20b
+                - contextWindow: 131072
+                  id: mistral-small3.2:latest
+                  input:
+                    - text
+                    - image
+                  name: mistral-small3.2:latest
+                - id: muse-glimmer:30b-mlx
+                  input:
+                    - text
+                    - image
+                  name: muse-glimmer:30b-mlx
+                - id: nemotron-3.5-lightning:30b-mlx
+                  input:
+                    - text
+                  name: nemotron-3.5-lightning:30b-mlx
+                - contextWindow: 262144
+                  id: qwen3-coder:latest
+                  input:
+                    - text
+                  name: qwen3-coder:latest
+                - id: qwen3.8:27b-mlx
+                  input:
+                    - text
+                    - image
+                  name: qwen3.8:27b-mlx
 web-search-deepseek:
-    model: gemma4:31b-mlx
+    model: qwen4:35b-a3b-nvfp4
     apiKeyEnv: OLLAMA_LAUNCH_DSH_API_KEY
     baseURL: http://127.0.0.1:11434/v1
