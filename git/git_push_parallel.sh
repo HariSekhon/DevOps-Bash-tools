@@ -59,11 +59,15 @@ remotes="$(tr '[:space:]' '\n' <<< "$remotes" | sort -u | tr '\n' ' ')"
 timestamp "Parallel Git Push to Remotes: $remotes"
 echo
 # want word splitting as git remotes do not contain spaces
-# shellcheck disable=SC2086
+# don't want expansion, want the timestamp generated at completion so I can see if one remote was slower
+# shellcheck disable=SC2086,SC2016
 parallel \
     --tagstring '[{1}]' \
     --halt never \
-    'git push {}' \
+    '
+        git push {}
+        #printf "%s  Push Completed: %s\n" "$(date "+%F %T")" "{}"
+    ' \
     ::: $remotes ||
 {
     echo
