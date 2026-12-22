@@ -57,3 +57,4 @@ parallel \
     --halt never \
     'git push {}' \
     ::: $remotes
+timestamp "Git Pushes Complete"
