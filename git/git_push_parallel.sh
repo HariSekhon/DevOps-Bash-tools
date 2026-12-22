@@ -46,7 +46,7 @@ remotes="$remotes_all"
 if [ $# -gt 0 ]; then
     remotes=""
     for arg; do
-        if ! grep -Fxq "$arg" "$remotes_all"; then
+        if ! grep -Fxq "$arg" <<< "$remotes_all"; then
             die "Invalid remote given, not found in list of local repo's remotes: $arg"
         fi
         remotes+=" $arg"
