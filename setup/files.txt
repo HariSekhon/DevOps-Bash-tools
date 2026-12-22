@@ -48,6 +48,7 @@ configs/.config/yamllint/config
 configs/.copilot/settings.json
 configs/.gemrc
 configs/.grype.yaml
+configs/.qwen/settings.json
 #configs/.hammerspoon  # moved to its own repo
 configs/.hermes/config.yaml
 configs/.inputrc
