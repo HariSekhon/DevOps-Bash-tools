@@ -275,9 +275,13 @@ defaults write com.apple.dock autohide-delay         -float 0  # secs
 # disappear instantly
 defaults write com.apple.dock autohide-time-modifier -float 0
 
+# the size of icons in the dock
 defaults write com.apple.dock tilesize -int 48
+
+# the size that icons grow to under magnification - should be bigger than tilesize
 defaults write com.apple.dock largesize -int 96
-# I find that icon zooming throws me off in quickly targeting opening apps
+
+# I find that icon magnification upon mouseover throws off my precision in quickly targeting opening apps
 defaults write com.apple.dock magnification -bool false
 
 # speed up Mission Control animations
