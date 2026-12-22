@@ -57,5 +57,9 @@ parallel \
     --halt never \
     'git push {}' \
     ::: $remotes ||
-{ timestamp "Git Pushes FAILED"; exit $?; }
+{
+    echo
+    timestamp "Git Pushes FAILED"
+    exit 1
+}
 timestamp "Git Pushes Completed"
