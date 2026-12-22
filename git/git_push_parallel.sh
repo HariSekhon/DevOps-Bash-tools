@@ -56,5 +56,6 @@ parallel \
     --tagstring '[{1}]' \
     --halt never \
     'git push {}' \
-    ::: $remotes
-timestamp "Git Pushes Complete"
+    ::: $remotes ||
+timestamp "Git Pushes FAILED"
+timestamp "Git Pushes Completed"
