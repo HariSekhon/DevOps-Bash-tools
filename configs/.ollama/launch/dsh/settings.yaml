@@ -1,0 +1,53 @@
+agent-default-model:
+    provider: ollama
+    model: gemma4:31b-mlx
+llm-pi-ai:
+    providers:
+        ollama:
+            displayName: Ollama
+            apiKeyEnv: OLLAMA_LAUNCH_DSH_API_KEY
+            api: openai-completions
+            baseURL: http://127.0.0.1:11434/v1
+            models:
+                - id: gemma4:31b-mlx
+                  input:
+                    - text
+                    - image
+                  name: gemma4:31b-mlx
+                - contextWindow: 1048576
+                  id: glm-5.3-flash:cloud
+                  input:
+                    - text
+                    - image
+                  maxTokens: 131072
+                  name: glm-5.3-flash:cloud
+                - contextWindow: 1048576
+                  id: kimi-k3.1-pro:cloud
+                  input:
+                    - text
+                    - image
+                  maxTokens: 131072
+                  name: kimi-k3.1-pro:cloud
+                - contextWindow: 1048576
+                  id: deepseek-v4.1-flash:cloud
+                  input:
+                    - text
+                    - image
+                  maxTokens: 131072
+                  name: deepseek-v4.1-flash:cloud
+                - id: qwen3.5:4b
+                  input:
+                    - text
+                  name: qwen3.5:4b
+                - id: gemma4:12b
+                  input:
+                    - text
+                  name: gemma4:12b
+                - id: qwen3.8:27b
+                  input:
+                    - text
+                  name: qwen3.8:27b
+web-search-deepseek:
+    model: gemma4:31b-mlx
+    apiKeyEnv: OLLAMA_LAUNCH_DSH_API_KEY
+    baseURL: http://127.0.0.1:11434/v1
