@@ -82,6 +82,7 @@ cursor  # AI editor
 cursor-cli
 #cyberduck  # GUI client for FTP, SFTP, WebDAV, Amazon S3, Google Drive etc.
 d2  # declarative diagram language
+darkline-cli  # PDF reading & editing tools
 dateutils  # strptime, dateadd, dateconv, datediff, dategrep, dateseq, datesort, datetest, datezone - https://www.fresse.org/dateutils/
 dbeaver-community
 dhcping
