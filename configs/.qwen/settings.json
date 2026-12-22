@@ -1,0 +1,28 @@
+{
+  "$version": 4,
+  "env": {
+    "OLLAMA_API_KEY": "ollama"
+  },
+  "model": {
+    "name": "qwen4:35b-a3b-nvfp4"
+  },
+  "modelProviders": {
+    "openai": [
+      {
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "envKey": "OLLAMA_API_KEY",
+        "id": "qwen4:35b-a3b-nvfp4",
+        "name": "qwen4:35b-a3b-nvfp4 (Ollama)"
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "selectedType": "openai"
+    }
+  },
+  "ui": {
+    "autoModeAcknowledged": true
+  }
+}
