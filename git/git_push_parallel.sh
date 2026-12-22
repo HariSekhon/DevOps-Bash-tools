@@ -41,13 +41,16 @@ help_usage "$@"
 
 #min_args 1 "$@"
 
-remotes=""
+remotes_all="$(git remote)"
+remotes="$remotes_all"
 if [ $# -gt 0 ]; then
+    remotes=""
     for arg; do
+        if ! grep -Fxq "$arg" "$remotes_all"; then
+            die "Invalid remote given, not found in list of local repo's remotes: $arg"
+        fi
         remotes+=" $arg"
     done
-else
-    remotes="$(git remote)"
 fi
 
 # deduplicate remotes in case CLI given args contain dups
