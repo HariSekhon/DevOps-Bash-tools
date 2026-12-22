@@ -275,8 +275,8 @@ defaults write com.apple.dock autohide-delay         -float 0  # secs
 # disappear instantly
 defaults write com.apple.dock autohide-time-modifier -float 0
 
-defaults write com.apple.dock tilesize -int 96
-defaults write com.apple.dock largesize -int 71
+defaults write com.apple.dock tilesize -int 48
+defaults write com.apple.dock largesize -int 96
 # I find that icon zooming throws me off in quickly targeting opening apps
 defaults write com.apple.dock magnification -bool false
 
