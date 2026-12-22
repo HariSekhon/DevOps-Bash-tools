@@ -24,7 +24,11 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Pushes to multiple Git remotes in parallel faster than the multi-origin remote trick I've used for years
 
-See my origin multi-origin trick in HariSekhon/Knowledge-Base's Git page:
+Called automatically by adjacent script if the environment variable GIT_PUSH_ALL_PARALLEL=true:
+
+    git_review_push.sh
+
+See my original multi-origin trick in HariSekhon/Knowledge-Base's Git page:
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/git.md#multi-origin-remotes
 "
