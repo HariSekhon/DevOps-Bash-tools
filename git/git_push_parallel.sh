@@ -50,6 +50,7 @@ fi
 remotes="$(tr '[:space:]' '\n' <<< "$remotes" | sort -u | tr '\n' ' ')"
 
 timestamp "Parallel Git Push to Remotes: $remotes"
+echo
 # want word splitting as git remotes do not contain spaces
 # shellcheck disable=SC2086
 parallel \
@@ -62,4 +63,5 @@ parallel \
     timestamp "Git Pushes FAILED"
     exit 1
 }
+echo
 timestamp "Git Pushes Completed"
