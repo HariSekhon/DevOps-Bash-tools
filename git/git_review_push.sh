@@ -87,7 +87,11 @@ echo >&2
 
 check_yes "${answer:-Y}"
 
-git push
+if [ "${GIT_PUSH_ALL_PARALLEL:-}" = true ]; then
+    "$srcdir/git_push_parallel.sh"
+else
+    git push
+fi
 
 echo >&2
 timestamp "Git Diff Review Push completed"
