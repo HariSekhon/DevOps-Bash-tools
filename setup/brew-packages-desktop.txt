@@ -43,7 +43,7 @@ ansible
 ansible-lint
 aria2  # optionally used by xcodes for downloading, supports resuming and segmented downloading
 archey4  # displays system info in text
-argocd
+argocd  # Kubernetes native app manager - see the ArgoCD page of HariSekhon/Knowledge-Base
 asciinema  # records terminal to asciicast
 asdf
 #atomicparsley  # mp4 cli tool
@@ -78,20 +78,20 @@ cowsay
 csshx
 #ctags
 ctop  # container top
-cursor  # AI editor
-cursor-cli
+cursor  # AI editor - see the Cursor page of HariSekhon/Knowledge-Base
+cursor-cli  # AI terminal AI agent - see the Cursor page of HariSekhon/Knowledge-Base
 #cyberduck  # GUI client for FTP, SFTP, WebDAV, Amazon S3, Google Drive etc.
 d2  # declarative diagram language
-darkline-cli  # PDF reading & editing tools
+darkline-cli  # PDF reading & editing tools - see the PDF page of HariSekhon/Knowledge-Base
 dateutils  # strptime, dateadd, dateconv, datediff, dategrep, dateseq, datesort, datetest, datezone - https://www.fresse.org/dateutils/
-dbeaver-community
+dbeaver-community  # SQL client - see the SQL page of HariSekhon/Knowledge-Base
 dhcping
 dhcpdump
 dialog  # create a curses interactive menu
 diff-so-fancy
 diff-pdf
 #diffutils  # GNU diff, diff3, sdiff, cmp commands - links to /opt/homebrew/bin/ and depending on $PATH ordering may supplant Mac's BSD diff
-direnv
+direnv  # environment variable auto-loader - see the DirEnv page of HariSekhon/Knowledge-Base
 disk-inventory-x
 dive  # analyze docker image layers
 dnsmasq
@@ -100,25 +100,25 @@ docker-completion
 docker-compose-completion
 doctl  # Digital Ocean CLI
 dos2unix
-drone-cli
+drone-cli  # CI/CD - see the CI-CD page of HariSekhon/Knowledge-Base
 duti  # displays or set the default application for a given file extension or URL
 e2fsprogs
 #ec2-api-tools
 eksctl
 entr  # execute commands upon file changes
-eslint  # Javascript linter
+eslint  # Javascript linter - see the JavaScript page of HariSekhon/Knowledge-Base
 expect
 etcd
-exiftool  # view image metadata
-exiv2     # view image metadata
+exiftool  # view image metadata - see the Image page of HariSekhon/Knowledge-Base
+exiv2     # view image metadata - see the Image page of HariSekhon/Knowledge-Base
 #ext4fuse  # to read Linux partitions eg. on external hard drives
-fastlane  # for Mobile CI/CD development
-ffmpeg
+fastlane  # for Mobile CI/CD development - see the Fastlane page of HariSekhon/Knowledge-Base
+ffmpeg  # video CLI metadata and editor - see the Video page of HariSekhon/Knowledge-Base
 #filezilla  # GUI ftp client - not found
 fio  # disk I/O speed test
-firebase-cli
+firebase-cli  # Google app development platform, often used with mobile apps
 fish
-flyscrape
+flyscrape  # web scaper - see the Web page of HariSekhon/Knowledge-Base
 fortune
 fping  # scriptable fast ping for multiple hosts
 fswatch
@@ -126,7 +126,7 @@ fzf
 gcc
 gem-completion
 #gh  # GitHub CLI - moved to core packages
-gimp
+gimp  # image editor - see the Image page of HariSekhon/Knowledge-Base
 #git  # comes with macOS XCode
 git-credential-manager  # prompts for HTTPS creds in browser and caches them locally to HTTPS checkouts
 git-lfs
@@ -134,7 +134,7 @@ git-filter-repo  # recommended to use instead of 'git filter-branch' in its man 
 #gnu-sed  # in brew-packages.txt
 #gnupg
 gnupg2
-gnuplot
+gnuplot  # graph generator
 gping  # graphs pings in terminal interactive ascii art
 gradle
 #gradle-completion  # forces bash-completion which slows down my shells
@@ -142,13 +142,13 @@ gradle
 #grc  # grcat generic colourizer with configurable rules to highlight patterns in command output (IP addresses, errors, numbers)
 graphviz  # for the 'dot' command (use with terraform graph), and also github.com/HariSekhon/Diagrams-as-Code
 gron  # flattens JSON to be greppable
-#groovy  # see near end
+#groovy  # see near end - excellent JVM language - see the Groovy page of HariSekhon/Knowledge-Base
 #groovysdk  # see near end
 gtop
-hadolint
+hadolint  # Dockerfile linter - see the Dockerfile page of HariSekhon/Knowledge-Base
 haproxy
-helm
-hermes-agent  # AI
+helm  # Kubernetes application packager and manager - see the Helm page of HariSekhon/Knowledge-Base
+hermes-agent  # AI Coding Agent - see the Hermes page of HariSekhon/Knowledge-Base
 hexyl  # hex command line viewer - https://github.com/sharkdp/hexyl
 htop
 httping  # ping-like tool for HTTP requests
@@ -158,12 +158,12 @@ hugo  # static website generator - https://gohugo.io/getting-started/quick-start
 id3v2  # mp3 tag cli editor
 #id3lib  # mp3 tag manipulation
 iftop
-imagemagick
+imagemagick  # CLI image editor - see the Image page of HariSekhon/Knowledge-Base
 #inetutils  # GNU telnet, ftp, tftp, inetd, syslog, ping, traceroute, whois - prefixed with g
 infracost  # Cloud cost estimator for Terraform code
 ipcalc
 ioping  # monitor I/O latency in real-time
-iperf
+iperf  # network performance tester - see the Networking page of HariSekhon/Knowledge-Base
 ipython
 #isc-dhcp  # the classic DHCP daemon, use for bootstrapping PXE installing Debian Linux or similar as per https://github.com/HariSekhon/Knowledge-Base/blob/main/dhcp.md
 jsonlint  # in brew-packages.txt
@@ -171,44 +171,44 @@ jenkins-x/jx/jx
 jnv  # json interactive viewer (pipe kubectl into it)
 #jpeg
 #jq  # in brew-packages.txt
-jruby
-jython
-k3d  # wrapper for k3s
+jruby   # JVM Ruby implementation, can use native Java libraries - see the Ruby page of HariSekhon/Knowledge-Base
+jython  # JVM Python implementation, can use native Java libraries - see the Python page of HariSekhon/Knowledge-Base
+k3d  # wrapper for k3s - see the K3d page of HariSekhon/Knowledge-Base
 k6
-kind  # Kubernetes in Docker
+kind  # Kubernetes in Docker - see the Kind page of HariSekhon/Knowledge-Base
 kompose
 knative/client/kn
 knative-sandbox/kn-plugins/quickstart
 kops
 kubecolor
 #kubectl  # old version, download binary or use GCloud SDK version
-kubernetes-cli
+kubernetes-cli  # see the Kubernetes page of HariSekhon/Knowledge-Base
 kubeseal  # Bitnami Sealed Secrets
 kubevious  # validation linter for Kubernetes yaml
-kustomize
+kustomize  # Kubernetes configuration tool - see the Kustomize page of HariSekhon/Knowledge-Base
 #lame  # mp3 encoder
 launchctl-completion
 #libpng
 #libtiff
 #libusb
 lolcat
-luacheck  # lua script linting
+luacheck  # lua script linting - see the Lua page of HariSekhon/Knowledge-Base
 lynx
 #lzo
 #lz4
 m4  # classic macro processor
 #makedepend  # Makefile dependencies for C
 mas  # command line interface to the App Store to install/upgrade apps
-#maven
+#maven  # Java build system - see the Maven page of HariSekhon/Knowledge-Base
 maven-completion
 maven-shell
 #md5sha1sum  # clashes with coreutils
 media-info  # read mp3 tags
-mercurial
+mercurial  # revision control system similar to Git, written in Python
 #mermaid-cli  # old version - see instead https://github.com/HariSekhon/Knowledge-Base/blob/main/mermaidjs.md
 ubuntu/microk8s/microk8s
-midnight-commander
-minio
+midnight-commander  # terminal file manager
+minio  # open source AWS-S3-compatible server - see the MinIO page of HariSekhon/Knowledge-Base
 #mitmproxy
 mkcert  # simple tool to make locally trusted development certificates - used by spotify_api_token.sh for https localhost callback
 mosh
@@ -219,35 +219,35 @@ mpssh
 mpv
 mtr
 mycli
-mysql
+mysql  # popular free open source RDBMS - see the MySQL page of HariSekhon/Knowledge-Base
 ncdu  # ncurse disk usage - interactive disk space analysis
 neovim
-netcat
+netcat  # network socket tool
 ngrep
-nmap
+nmap  # network map scanner
 #node  # NodeJS
 nss
 #ntfstool  # for accessing NTFS volumes - unsigned requires Security approval and installing kernel driver
-#octave
-ollama
+#octave  # statistical language similar to R - see the Octave page of HariSekhon/Knowledge-Base
+ollama  # excellent open source AI model manager - see the Ollama page of HariSekhon/Knowledge-Base
 #oniguruma  # regex library
 #openjpeg
-openai-whisper
-opencode  # AI agent
-openclaw-cli  # AI agent
+openai-whisper  # AI speech-to-text - see the AI Speech-to-Text page of HariSekhon/Knowledge-Base
+opencode  # AI agent - see the OpenCode page of HariSekhon/Knowledge-Base
+openclaw-cli  # AI agent - see the OpenClaw page of HariSekhon/Knowledge-Base
 #osxfuse  # required to be installed before 'ext4fuse' package
 p7zip
-packer-completion
-pandoc
+packer-completion  # see the Packer page of HariSekhon/Knowledge-Base
+pandoc  # PDF tool - see the PDF page of HariSekhon/Knowledge-Base
 #parallel  # in brew-packages.txt
-parquet-tools
+parquet-tools  # efficient columnar Big Data storage format and CLI tools - see  the Parquet page of HariSekhon/Knowledge-Base
 #pastel  # generate, analyze, convert and manipulate colors
 #pcre
 #pcre2
 perltidy
 pgcli
 pgformatter
-pi-coding-agent  # AI coding agent
+pi-coding-agent  # AI coding agent - see the Pi page of HariSekhon/Knowledge-Base
 pigz  # parallel gzip
 pinentry
 pinentry-mac
@@ -268,20 +268,20 @@ pwgen
 #python  # in brew-packages.txt
 #pipenv
 #pyenv
-qemu
-qwen-code  # AI Coding Agent
-r
-rancher-cli
+qemu  # local VM - see the Virtualization page of HariSekhon/Knowledge-Base
+qwen-code  # AI Coding Agent - see the Qwen page of HariSekhon/Knowledge-Base
+r  # R statistical programming language - see the R page of HariSekhon/Knowledge-Base
+rancher-cli  # local Kubernetes distribution - see the Rancher page of HariSekhon/Knowledge-Base
 rbenv
 #rclone  # like rsync for S3 / GCS / SFTP / HDFS / SMB / HTTP
 rdesktop
-#redis
+#redis  # see the Redis page of HariSekhon/Knowledge-Base
 #readline  # in brew-packages.txt
 #restic  # backup program, tracks versions, backups to a local repo dir / SFTP / Restic server http(s) / S3 / GCS / MinIO / Rclone
 rlwrap  # gives readline wrapping support (commonly used with Oracle SQL*Plus)
 rsync  # newer rsync 3 than macOS rsync 2 - has new/different switches
 #rtmpdump
-ruby  # Mac ruby is too old to install Travis CI
+ruby  # Mac ruby is too old to install Travis CI - see the Ruby page of HariSekhon/Knowledge-Base
 ruby-completion
 #sbt  # see near end
 #scala  # see near end
@@ -290,7 +290,7 @@ s3cmd
 scalastyle
 scc  # Succinct Code Counter - lines and Cocomo man effort estimate
 semgrep
-siege
+siege  # stress tester
 #six  # Python 2 to 3 conversion
 skaffold
 skopeo
@@ -299,7 +299,7 @@ smartmontools
 snappy
 sonar-completion
 sonar-scanner
-sqlite
+sqlite  # local SQL db - see the SQLite page of HariSekhon/Knowledge-Base
 sqlfluff  # linter
 sqlparse  # SQL reformatter
 squirrelsql
@@ -314,12 +314,12 @@ tcpping  # ping-like tool for TCP requests
 #terraform  # use tfenv with direnv to match your company's version and avoid accidentally upgrading the tfstate
 #terragrunt  # old, use install/install_terragrunt.sh to grab latest version to ~/bin instead
 #terraformer  # large, install only if actively using
-tfenv  # Terraform version manager inspired by rbenv
+tfenv  # Terraform version manager inspired by rbenv - see the tfenv page of HariSekhon/Knowledge-Base
 tflint # Terraform linter
 tfsec  # Terraform static analysis by AquaSec
 thrift
 tidy-html5
-tmux
+tmux  # terminal multiplexer - see the Tmux page of HariSekhon/Knowledge-Base
 tokei  # lines of code counter
 tree
 ttygif  # records terminal and creates gif
@@ -329,7 +329,7 @@ unix2dos
 #unrar  # no longer available
 utimer
 vagrant-completion
-vault  # Hashicorp
+vault  # Hashicorp Vault - open source local secrets manager - see the Vault page of HariSekhon/Knowledge-Base
 # old Mac vim not
 vim  # Mac's vim not syntax highlighting Bash properly on macOS Big Sur 11.7 https://github.com/vim/vim/issues/11937 - watch brew version pulls in a lot of dependencies though including Perl which breaks library installations due to this horror - https://github.com/toddr/IO-Tty/issues/25
 vint  # vim script linter (for me to lint my big .vimrc)
@@ -341,7 +341,7 @@ watchexec  # run commands when files change
 #whois  # in brew-packages.txt
 #windows-app  # replaces microsoft-remote-desktop
 wireshark  # only install tshark CLI, must --cask for Wireshark
-#webp
+webp  # image format and tool to edit it - see the Image page of HariSekhon/Knowledge-Base
 #x264
 #x265
 xclip
