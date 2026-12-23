@@ -20,7 +20,7 @@ claude-code  # Anthropic AI Agent - see the Claude page of HariSekhon/Knowledge-
 codeship/taps/jet
 codex  # OpenAI terminal AI coding agent - see the Codex page of HariSekhon/Knowledge-Base
 copilot-cli  # GitHub CoPilot AI coding agent
-#cursor  # AI Coding agent - see the Cursor page of HariSekhon/Knowledge-Base
+cursor-cli  # terminal AI Coding Agent - see the Cursor page of HariSekhon/Knowledge-Base
 docker  # Containerization - see the Docker page of HariSekhon/Knowledge-Base
 #deepseek-harness  # AI Coding Agent - pointless, 0.2 in preview and Ollama doesn't pick up cask app, Ollama needs to install it itself via NPM. see the DeepSeek page of HariSekhon/Knowledge-Base
 #droid  # AI Coding Agent - requires a Factory.ai login just to use Ollama, urgh
