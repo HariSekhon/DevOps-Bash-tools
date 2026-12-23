@@ -84,7 +84,7 @@ Examples:
         https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/ai/prompts/git_push_review.md
 
 
-See the HariSekhon/Knowledge-Base pages on AI and the best Desktop AI Agents I used this with:
+See the HariSekhon/Knowledge-Base pages on AI and the best AI Agents I used this with:
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
 "
@@ -176,7 +176,7 @@ fi
 echo >&2
 
 timestamp "Outputting file and prompt template basenames in first line"
-timestamp "because these instruct the session names in AI Desktop agents"
+timestamp "because these instruct the session names in AI agents"
 echo >&2
 timestamp "Replacing environment variables and then filenames in template"
 
@@ -185,7 +185,7 @@ echo >&2
 
 # this discards trailing blank lines
 completed_template="$(
-    echo "Session: ${template##*/} ${file_basenames[*]:-$PWD}"
+    echo "Use this exact Chat Session Name: ${template##*/} ${file_basenames[*]:-$PWD}"
     echo
 
     # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
