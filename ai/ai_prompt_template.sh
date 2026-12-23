@@ -41,7 +41,7 @@ done
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Prints and clipboards an AI prompt from template for pasting straight into a desktop AI Agent
+Prints and clipboards an AI prompt from template for pasting straight into an AI Agent
 
 Injects full filepaths replacing <FILENAMES> and adds session name of file and template basenames
 for clearer management in the session history
