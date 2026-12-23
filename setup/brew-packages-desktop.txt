@@ -36,10 +36,10 @@ https://raw.githubusercontent.com/jingweno/spotctl/master/Formula/spotctl.rb
 ack
 act  # runs GitHub Actions locally
 agg  # converts asciicast terminal recording to gif
-aider  # use online AI models against local files
+aider  # AI Coding Agent - see the Aider page of HariSekhon/Knowledge-Base
 amazon-ecs-cli
 #amazon-sam-cli  # no longer found
-ansible
+ansible  # configuration management - see the Ansible page of HariSekhon/Knowledge-Base
 ansible-lint
 aria2  # optionally used by xcodes for downloading, supports resuming and segmented downloading
 archey4  # displays system info in text
