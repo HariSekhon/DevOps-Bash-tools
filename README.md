@@ -1766,7 +1766,8 @@ See also [Knowledge Base notes for MultiMedia](https://github.com/HariSekhon/Kno
 - `check_*.sh` - extensive collection of 60+ generalized tests
   - run against all my GitHub repos via [CI](https://harisekhon.github.io/CI-CD/)
   - `check_internet.sh` - useful, waits for internet connectivity before proceeding, multiple levels of checks on gateway, DNS, public IP and public domains
-    - I use in my [HariSekhon/Spotify-Playlists](https://github.com/HariSekhon/Spotify-Playlists) API downloads
+    - I use as a connection check latch before running network processes like downloads or my [HariSekhon/Spotify-Playlists](https://github.com/HariSekhon/Spotify-Playlists) API exports
+    - excellent when combined with `sleepuntil.sh` as I often set processes when out to start in the evening when I get back after verifying network connection
   - Programming language linting:
     - [Python](https://www.python.org/) (syntax, pep8, byte-compiling, reliance on asserts which can be disabled at runtime, except/pass etc.)
     - [Perl](https://www.perl.org/)
