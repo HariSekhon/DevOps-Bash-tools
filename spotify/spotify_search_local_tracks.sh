@@ -47,7 +47,7 @@ $usage_auth_help
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="'[<local_track_uri> <local_track_uri2> ...]"
+usage_args="[<local_track_uri> <local_track_uri2> ...]"
 
 help_usage "$@"
 
