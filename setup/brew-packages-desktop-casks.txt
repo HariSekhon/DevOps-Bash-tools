@@ -33,6 +33,9 @@ google-cloud-sdk
 #google-earth-pro
 google-gemini  # Google Gemini AI Desktop - see the Gemini page of HariSekhon/Knowledge-Base
 grandperspective  # like Disk Inventory X - GUI disk space analysis
+grok-bot        # AI Bot - see the Grok page of HariSekhon/Knowledge-Base
+grok-build      # terminal AI Coding Agent see the Grok page of HariSekhon/Knowledge-Base
+grok-build-app  # GUI AI Coding Agent - see the Grok page of HariSekhon/Knowledge-Base
 hammerspoon  # system event handler - see the Hammerspoon page of HariSekhon/Knowledge-Base
 hermes-desktop  # AI Desktop - see the Hermes page of HariSekhon/Knowledge-Base
 hiddenbar  # collapsable space to tuck away menu bar items
