@@ -44,7 +44,7 @@ ansible-lint
 aria2  # optionally used by xcodes for downloading, supports resuming and segmented downloading
 archey4  # displays system info in text
 argocd  # Kubernetes native app manager - see the ArgoCD page of HariSekhon/Knowledge-Base
-asciinema  # records terminal to asciicast
+asciinema  # records terminal to asciicast - see the Documentation page of HariSekhon/Knowledge-Base
 asdf
 #atomicparsley  # mp4 cli tool
 autoconf
