@@ -192,7 +192,13 @@ completed_template="$(
         *)         short_pwd="$PWD" ;;
     esac
     echo "SESSION_NAME: ${template##*/} ${file_basenames[*]:-$short_pwd}"
-    echo
+    cat << EOF
+
+Set the current conversation's title to exactly the value of SESSION_NAME.
+Do not generate an alternative title or modify the supplied name.
+If you cannot rename the current session, explicitly report that limitation.
+
+EOF
 
     # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
     perl -pe '
