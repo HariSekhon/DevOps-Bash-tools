@@ -1445,7 +1445,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 
 `ai/` and `ipaas/` directories:
 
-- `ai/prompts/` - reusable prompt templates
+- `ai/prompts/` - reusable AI prompt templates
 - `ai_prompt_template.sh` - prints and clipboards an AI prompt from template for pasting straight into an
   [AI Agent](https://github.com/HariSekhon/Knowledge-Base/blob/main/ai-agents.md).
   Injects full filepaths replacing `<FILENAMES>`, adds session name of template and file(s),
