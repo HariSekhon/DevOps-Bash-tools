@@ -73,9 +73,15 @@ Example:
 
     ${0##*/} travel korea
 
-    which resolves to the $srcdir/prompts/travel.md AI prompt template
-    and /Users/hari/github/knowledge/travel/south-korea.md from my Knowledge-Base local repo checkout
-    which gets injected into the template before it's copied into the clipboard
+        Resolves to the $srcdir/prompts/travel.md AI prompt template and
+        /Users/hari/github/knowledge/travel/south-korea.md from my Knowledge-Base local repo checkout
+        which gets injected into the template before it's copied into the clipboard for AI pasting
+
+    ${0##*/} push
+
+        Generates an AI prompt for pasting to an agent instructing it to generate the outgoing Git
+        push changeset for the current repo and review it according to the instructions at
+        https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/ai/prompts/git_push_review.md
 
 
 See the HariSekhon/Knowledge-Base pages on AI and the best Desktop AI Agents I used this with:
