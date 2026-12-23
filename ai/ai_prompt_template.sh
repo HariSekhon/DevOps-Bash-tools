@@ -191,7 +191,7 @@ completed_template="$(
         "$HOME"/*) short_pwd="~${PWD#"$HOME"}" ;;
         *)         short_pwd="$PWD" ;;
     esac
-    echo "Use this exact Chat Session Name: ${template##*/} ${file_basenames[*]:-$short_pwd}"
+    echo "SESSION_NAME: ${template##*/} ${file_basenames[*]:-$short_pwd}"
     echo
 
     # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
