@@ -67,3 +67,4 @@ virtualbox  # VM manager - see the VirtualBox page of HariSekhon/Knowledge-Base
 vlc  # excellent video player - see the Video page of HariSekhon/Knowledge-Base
 vnc-viewer
 wireshark  # installs GUI, without cask only install CLI utils like tshark
+zcode  # Z.ai's AI Coding Agent to work alongside GLM - see the GLM page of HariSekhon/Knowledge-Base
