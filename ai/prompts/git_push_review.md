@@ -28,9 +28,7 @@ git diff FETCH_HEAD..HEAD
 Assume I have already git pulled from the intended upstream branch.
 Use `FETCH_HEAD` as the comparison base without repeating this prerequisite.
 
-Do not mention any uncommitted or untracked files in the checkout.
-
-Do not list the changes and do not mention when no issues are found for each change.
+Do not mention changes with no issues, or any uncommitted or untracked files in the checkout.
 
 I want absolutely minimal output showing only actual actionable issues.
 
