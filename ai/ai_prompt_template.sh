@@ -43,7 +43,7 @@ done
 usage_description="
 Prints and clipboards an AI prompt from template for pasting straight into an AI Agent
 
-Injects full filepaths replacing <FILENAMES> and adds session name of file and template basenames
+Injects full filepaths replacing <FILENAMES> and adds session name of template and file(s)
 for clearer management in the session history
 
 Replaces any <ENV_NAME> placeholders with the contents of a corresponding \$NAME environment variable
