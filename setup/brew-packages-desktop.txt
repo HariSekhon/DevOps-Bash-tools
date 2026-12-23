@@ -78,8 +78,8 @@ cowsay
 csshx
 #ctags
 ctop  # container top
-cursor  # AI editor - see the Cursor page of HariSekhon/Knowledge-Base
-cursor-cli  # AI terminal AI agent - see the Cursor page of HariSekhon/Knowledge-Base
+cursor      # AI Coding Agent IDE - rebranded to Grok Build now - see the Cursor page of HariSekhon/Knowledge-Base
+cursor-cli  # terminal AI Coding Agent - see the Cursor page of HariSekhon/Knowledge-Base
 #cyberduck  # GUI client for FTP, SFTP, WebDAV, Amazon S3, Google Drive etc.
 d2  # declarative diagram language
 darkline-cli  # PDF reading & editing tools - see the PDF page of HariSekhon/Knowledge-Base
@@ -106,7 +106,7 @@ e2fsprogs
 #ec2-api-tools
 eksctl
 entr  # execute commands upon file changes
-eslint  # Javascript linter - see the JavaScript page of HariSekhon/Knowledge-Base
+eslint  # JavaScript linter - see the JavaScript page of HariSekhon/Knowledge-Base
 expect
 etcd
 exiftool  # view image metadata - see the Image page of HariSekhon/Knowledge-Base
@@ -118,7 +118,7 @@ ffmpeg  # video CLI metadata and editor - see the Video page of HariSekhon/Knowl
 fio  # disk I/O speed test
 firebase-cli  # Google app development platform, often used with mobile apps
 fish
-flyscrape  # web scaper - see the Web page of HariSekhon/Knowledge-Base
+flyscrape  # web scraper - see the Web page of HariSekhon/Knowledge-Base
 fortune
 fping  # scriptable fast ping for multiple hosts
 fswatch
@@ -238,9 +238,9 @@ openclaw-cli  # AI agent - see the OpenClaw page of HariSekhon/Knowledge-Base
 #osxfuse  # required to be installed before 'ext4fuse' package
 p7zip
 packer-completion  # see the Packer page of HariSekhon/Knowledge-Base
-pandoc  # PDF tool - see the PDF page of HariSekhon/Knowledge-Base
+pandoc  # universal document converter - see the PDF page of HariSekhon/Knowledge-Base
 #parallel  # in brew-packages.txt
-parquet-tools  # efficient columnar Big Data storage format and CLI tools - see  the Parquet page of HariSekhon/Knowledge-Base
+parquet-tools  # efficient columnar Big Data storage format and CLI tools - see the Parquet page of HariSekhon/Knowledge-Base
 #pastel  # generate, analyze, convert and manipulate colors
 #pcre
 #pcre2
@@ -271,7 +271,7 @@ pwgen
 qemu  # local VM - see the Virtualization page of HariSekhon/Knowledge-Base
 qwen-code  # AI Coding Agent - see the Qwen page of HariSekhon/Knowledge-Base
 r  # R statistical programming language - see the R page of HariSekhon/Knowledge-Base
-rancher-cli  # local Kubernetes distribution - see the Rancher page of HariSekhon/Knowledge-Base
+rancher-cli  # CLI for a Rancher server - see the Rancher page of HariSekhon/Knowledge-Base
 rbenv
 #rclone  # like rsync for S3 / GCS / SFTP / HDFS / SMB / HTTP
 rdesktop
@@ -314,7 +314,7 @@ tcpping  # ping-like tool for TCP requests
 #terraform  # use tfenv with direnv to match your company's version and avoid accidentally upgrading the tfstate
 #terragrunt  # old, use install/install_terragrunt.sh to grab latest version to ~/bin instead
 #terraformer  # large, install only if actively using
-tfenv  # Terraform version manager inspired by rbenv - see the tfenv page of HariSekhon/Knowledge-Base
+tfenv  # Terraform version manager inspired by rbenv - see the Tfenv page of HariSekhon/Knowledge-Base
 tflint # Terraform linter
 tfsec  # Terraform static analysis by AquaSec
 thrift
@@ -329,7 +329,7 @@ unix2dos
 #unrar  # no longer available
 utimer
 vagrant-completion
-vault  # Hashicorp Vault - open source local secrets manager - see the Vault page of HariSekhon/Knowledge-Base
+vault  # HashiCorp Vault - secrets manager - see the Vault page of HariSekhon/Knowledge-Base
 # old Mac vim not
 vim  # Mac's vim not syntax highlighting Bash properly on macOS Big Sur 11.7 https://github.com/vim/vim/issues/11937 - watch brew version pulls in a lot of dependencies though including Perl which breaks library installations due to this horror - https://github.com/toddr/IO-Tty/issues/25
 vint  # vim script linter (for me to lint my big .vimrc)
