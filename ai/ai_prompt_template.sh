@@ -46,6 +46,8 @@ Prints and clipboards an AI prompt from template for pasting straight into a des
 Injects full filepaths replacing <FILENAMES> and adds session name of file and template basenames
 for clearer management in the session history
 
+Replaces any <ENV_NAME> placeholders with the contents of a corresponding \$NAME environment variable
+
 
 Searches for the fully qualified template and filename paths in \$PWD,
 then the following directories,
