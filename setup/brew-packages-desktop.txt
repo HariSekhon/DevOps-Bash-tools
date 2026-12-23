@@ -78,8 +78,6 @@ cowsay
 csshx
 #ctags
 ctop  # container top
-cursor      # AI Coding Agent IDE - rebranded to Grok Build now - see the Cursor page of HariSekhon/Knowledge-Base
-cursor-cli  # terminal AI Coding Agent - see the Cursor page of HariSekhon/Knowledge-Base
 #cyberduck  # GUI client for FTP, SFTP, WebDAV, Amazon S3, Google Drive etc.
 d2  # declarative diagram language
 darkline-cli  # PDF reading & editing tools - see the PDF page of HariSekhon/Knowledge-Base
