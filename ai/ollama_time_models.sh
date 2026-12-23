@@ -30,7 +30,7 @@ Environment Variables:
 
     OLLAMA_AI_MODELS   Uses this space separated list of models instead of all detected models
                        This is different from the official Ollama env var OLLAMA_MODELS
-                       which is to the models storage path so we cannot use that
+                       which points to models storage path so we cannot use that
 
 Uses adajacent script:
 
