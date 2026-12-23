@@ -32,7 +32,7 @@ Environment Variables:
                        This is different from the official Ollama env var OLLAMA_MODELS
                        which points to models storage path so we cannot use that
 
-Uses adajacent script:
+Uses adjacent script:
 
     ollama_prompt.sh
 "
