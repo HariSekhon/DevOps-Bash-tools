@@ -191,12 +191,14 @@ completed_template="$(
         "$HOME"/*) short_pwd="~${PWD#"$HOME"}" ;;
         *)         short_pwd="$PWD" ;;
     esac
-    echo "SESSION_NAME: ${template##*/} ${file_basenames[*]:-$short_pwd}"
     cat << EOF
+SESSION_NAME: ${template##*/} ${file_basenames[*]:-$short_pwd}
 
 Set the current conversation's title to exactly the value of SESSION_NAME.
 Do not generate an alternative title or modify the supplied name.
 If you cannot rename the current session, explicitly report that limitation.
+
+Instructions for this chat:
 
 EOF
 
