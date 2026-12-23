@@ -188,8 +188,8 @@ completed_template="$(
 
     # Strip template path and file extension to make session name shorter
     # and more readable in AI chats pane
-    template_shortname=${template##*/}
-    template_shortname="${template_shortname%.*}"
+    short_template=${template##*/}
+    short_template="${short_template%.*}"
 
     # Shorten PWD to make session name shorter and more readable in AI chats pane
     case "$PWD" in
@@ -199,7 +199,7 @@ completed_template="$(
     esac
 
     cat << EOF
-SESSION_NAME: $template_shortname ${file_basenames[*]:-$short_pwd}
+SESSION_NAME: $short_template ${file_basenames[*]:-$short_pwd}
 
 Set the current conversation's title to exactly the value of SESSION_NAME.
 Do not generate an alternative title or modify the supplied name.
