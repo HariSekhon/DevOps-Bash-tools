@@ -30,6 +30,8 @@ Use `FETCH_HEAD` as the comparison base without repeating this prerequisite.
 
 Do not mention any uncommitted or untracked files in the checkout.
 
+Do not mention when no issues are found, I want absolutely minimal output, only actual issues.
+
 I do NOT want an AI agent to fetch or modify my repository state in any way at this time.
 
 Include file paths and line numbers so I can reference or approve fixes.
