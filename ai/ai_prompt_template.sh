@@ -69,7 +69,7 @@ $(
 )
 
 
-Example:
+Examples:
 
     ${0##*/} travel korea
 
