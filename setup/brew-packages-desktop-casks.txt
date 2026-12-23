@@ -7,60 +7,61 @@
 
 #airstats
 alfred
-anaconda
-atom
+anaconda  # Python managed environment - see the Anaconda page of HariSekhon/Knowledge-Base
+#atom  # discontinued editor
 barrier
 blackhole-2ch  # to create multi-output sound device to shazam songs from shows while using headphones
 blurred  # dims background apps to let you focus on the in-focus window
 ccmenu
 #claude-code  # use native installer which auto-updates: curl -fsSL https://claude.ai/install.sh | bash
-chatgpt  # OpenAI Desktop
-claude       # Anthropic AI Desktop
-claude-code  # Anthropic AI Agent
+chatgpt  # OpenAI Desktop - see the ChatGPT page of HariSekhon/Knowledge-Base
+claude       # Anthropic AI Desktop - see the Claude page of HariSekhon/Knowledge-Base
+claude-code  # Anthropic AI Agent - see the Claude page of HariSekhon/Knowledge-Base
 #cline-app  # AI Coding agent
 codeship/taps/jet
-codex  # OpenAI terminal AI coding agent
+codex  # OpenAI terminal AI coding agent - see the Codex page of HariSekhon/Knowledge-Base
 copilot-cli  # GitHub CoPilot AI coding agent
-#cursor  # AI Coding agent
-docker
-#deepseek-harness  # AI Coding Agent - pointless, 0.2 in preview and Ollama doesn't pick up cask app, Ollama needs to install it itself via NPM
+#cursor  # AI Coding agent - see the Cursor page of HariSekhon/Knowledge-Base
+docker  # Containerization - see the Docker page of HariSekhon/Knowledge-Base
+#deepseek-harness  # AI Coding Agent - pointless, 0.2 in preview and Ollama doesn't pick up cask app, Ollama needs to install it itself via NPM. see the DeepSeek page of HariSekhon/Knowledge-Base
 #droid  # AI Coding Agent - requires a Factory.ai login just to use Ollama, urgh
-flux-app
+flux-app  # screen dimmer - see the Mac page of HariSekhon/Knowledge-Base
 #insomnia  # Kong Rest API testing client desktop app
 #iterm2
 #firefox-developer-edition
 google-chrome
 google-cloud-sdk
 #google-earth-pro
-google-gemini  # Google Gemini AI Desktop
+google-gemini  # Google Gemini AI Desktop - see the Gemini page of HariSekhon/Knowledge-Base
 grandperspective  # like Disk Inventory X - GUI disk space analysis
-hammerspoon  # system event handler
-hermes-desktop  # AI Desktop
+hammerspoon  # system event handler - see the Hammerspoon page of HariSekhon/Knowledge-Base
+hermes-desktop  # AI Desktop - see the Hermes pages of HariSekhon/Knowledge-Base
 hiddenbar  # collapsable space to tuck away menu bar items
 #intellij-idea-ce  # discontinued
-intellij-idea-oss  # replaces intellij-idea-ce
+intellij-idea-oss  # replaces intellij-idea-ce - best IDE IMO - see the IntelliJ page of HariSekhon/Knowledge-Base
 #jetbrains-toolbox
 jordanbaird-ice  # menu bar manager
 keepassxc
 keka
-minikube
-minishift
+minikube   # local Kubernetes
+minishift  # local dev Kubernetes
+mistral-vibe-app  # AI Chat & Coding Agent - see the Mistal page of HariSekhon/Knowledge-Base
 multipass  # instant Ubuntu VMs
-ollama-app
+ollama-app  # AI manager - see the Ollama page of HariSekhon/Knowledge-Base
 #omnidisksweeper  # GUI disk space analysis
 #only-switch
-openclaw  # AI agent
+openclaw  # AI agent - see the OpenClaw page of HariSekhon/Knowledge-Base
 podman
 postman
 powershell
 protonvpn
-raycast
+raycast  # macOS Spotlight replacement - see the Mac page of HariSekhon/Knowledge-Base
 rectangle
 spotify
-transmission
+transmission  # BitTorrent client - see the Transmision page of HariSekhon/Knowledge-Base
 tor-browser
-vagrant
-virtualbox
-vlc
+vagrant  # VM manager - see the Vagrant page of HariSekhon/Knowledge-Base
+virtualbox  # VM manager - see the VirtualBox page of HariSekhon/Knowledge-Base
+vlc  # excellent video player - see the Video page of HariSekhon/Knowledge-Base
 vnc-viewer
 wireshark  # installs GUI, without cask only install CLI utils like tshark
