@@ -62,6 +62,7 @@ timings_file="$(mktemp)"
 trap_cmd "rm -f '$tmpfile' '$timings_file'"
 
 export BASH_XTRACEFD=2
+# GNU date - function in lib/utils.sh
 export PS4='+$(date +%s.%N) '
 
 timestamp "Profiling: $script $*"
