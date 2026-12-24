@@ -54,6 +54,7 @@ ollama-app  # AI manager - see the Ollama page of HariSekhon/Knowledge-Base
 #omnidisksweeper  # GUI disk space analysis
 #only-switch
 openclaw  # AI agent - see the OpenClaw page of HariSekhon/Knowledge-Base
+opendisk  # disk space analyzer, fast, light, nice diagram, easy keyboard navigation
 podman
 postman
 powershell
