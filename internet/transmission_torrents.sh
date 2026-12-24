@@ -43,6 +43,7 @@ max_args 1 "$@"
 
 name="${1:-}"
 
+timestamp "Getting Transmission Torrents"
 torrents="$("$srcdir/transmission_remote.sh" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
 
 if is_blank "$torrents"; then
