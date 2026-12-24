@@ -44,27 +44,31 @@ max_args 1 "$@"
 name="${1:-}"
 
 timestamp "Getting Transmission Torrents"
-torrents="$("$srcdir/transmission_remote.sh" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
+
+if ! is_blank "$name"; then
+    timestamp "Filtering matches for: $name"
+    # --list table columns are not reliably parseable,
+    # so filter name field in jq, extract the matching IDs, then re-fetch that subset of the table
+    id_list="$("$srcdir/transmission_remote.sh" -j --list |
+        jq -r --arg name "$name" '
+            [
+                .arguments.torrents[]
+                | select(((.name // "") | ascii_downcase) | contains(($name | ascii_downcase)))
+                | .id
+            ] | join(",")
+        ' || :)"
+    if is_blank "$id_list"; then
+        timestamp "No Transmission Torrents found matching: $name"
+        exit 0
+    fi
+    torrents="$("$srcdir/transmission_remote.sh" -t "$id_list" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
+else
+    torrents="$("$srcdir/transmission_remote.sh" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
+fi
 
 if [ -z "$torrents" ]; then
     timestamp "No Transmission Torrents found"
     exit 0
-fi
-
-if ! is_blank "$name"; then
-    timestamp "Filtering matches for: $name"
-    matches="$(
-        awk -v name="$name" '
-            index(tolower($0), tolower(name)) {
-                print
-            }
-        ' <<< "$torrents"
-    )"
-    if is_blank "$matches"; then
-        timestamp "No Transmission Torrents found matching: $name"
-        exit 0
-    fi
-    torrents="$matches"
 fi
 
 count="$(wc -l <<< "$torrents" | tr -d '[:space:]')"
