@@ -86,10 +86,10 @@ add_remote_repo(){
         log "inferring $name URL to be $url"
         log "adding remote $name with url $url"
         if [[ "$url" =~ ^https:// ]]; then
-        #    if [ -n "${user:-}" ] && [ -n "${token:-}" ]; then
-        #        log "added authentication credentials from environment"
-        #        url="https://$user:$token@${url##https://}"
-        #    fi
+            #if [ -n "${user:-}" ] && [ -n "${token:-}" ]; then
+            #    log "added authentication credentials from environment"
+            #    url="https://$user:$token@${url##https://}"
+            #fi
             if [ -n "${user:-}" ] && [ "$name" = bitbucket ]; then
                 log "added username to Bitbucket URL as it is needed to resolve creds properly"
                 url="https://$user@${url##https://}"
