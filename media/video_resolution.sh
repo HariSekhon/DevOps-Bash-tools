@@ -26,7 +26,7 @@ usage_description="
 Prints resolution and size of given video files
 
 
-Ouput:
+Output:
 
 <HxV>   <size>  <filename1>
 <HxV>   <size>  <filename2>
