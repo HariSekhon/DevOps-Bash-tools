@@ -33,6 +33,11 @@ Ouput:
 
 
 Uses ffmpeg and attempts to install it if it's not already installed
+
+
+See the Resolution and Downscaling sections of the Video page in HariSekhon/Knowledge-Base:
+
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/video.md
 "
 
 # used by usage() in lib/utils.sh
