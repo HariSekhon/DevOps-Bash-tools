@@ -30,7 +30,7 @@ Substring matching is case insensitive
 
 Uses adjacent scripts (see their --help):
 
-    transmission_torrent.sh     handles matchin
+    transmission_torrents.sh    handles getting torrents and name match filtering them
 
     transmission_remote.sh      handles binary check, URL and authentication
 "
