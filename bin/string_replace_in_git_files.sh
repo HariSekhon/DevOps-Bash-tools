@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Replaces a string in all files which have it
+Replaces a string in all Git files which have it
 
 Must be run inside a Git repo and only edits Git tracked unchanged files for safety
 
