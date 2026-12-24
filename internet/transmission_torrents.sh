@@ -55,7 +55,7 @@ if ! is_blank "$name"; then
     timestamp "Filtering matches for: $name"
     matches="$(
         awk -v name="$name" '
-            NR > 1 && index(tolower($0), tolower(name)) {
+            index(tolower($0), tolower(name)) {
                 print
             }
         ' <<< "$torrents"
