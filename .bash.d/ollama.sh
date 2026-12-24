@@ -36,5 +36,5 @@ ostop(){
     ollama ps |
     grep -v "NAME" |
     awk '{print $1}' |
-    xargs -L1 ollama stop
+    xargs -L1 --no-run-if-empty ollama stop
 }
