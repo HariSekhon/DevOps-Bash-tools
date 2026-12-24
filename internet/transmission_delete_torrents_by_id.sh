@@ -51,4 +51,5 @@ for torrent_id; do
     "$srcdir/transmission_remote.sh" --torrent "$torrent_id" --remove-and-delete
 done
 
+echo >&2
 timestamp "Deleted $count torrent(s) and their files"
