@@ -58,7 +58,7 @@ if ! is_blank "$name"; then
                 | select(((.name // "") | ascii_downcase) | contains(($name | ascii_downcase)))
                 | .id
             ] | join(",")
-        ' || :)"
+        ')" || die "ERROR: failed to get Transmission torrent list"
     if is_blank "$id_list"; then
         timestamp "No Transmission Torrents found matching: $name"
         exit 0
