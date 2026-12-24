@@ -27,7 +27,7 @@ Replaces a string in all Git files which have it
 
 Must be run inside a Git repo and only edits unmodified Git tracked files for safety
 
-Useful to fix something in many files at once such a header, URL or function call
+Useful to fix something in many files at once such as a header, URL or function call
 "
 
 # used by usage() in lib/utils.sh
