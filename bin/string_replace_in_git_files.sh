@@ -45,7 +45,7 @@ if ! is_in_git_repo; then
     die "ERROR: must be run inside a Git repo for safety"
 fi
 
-git grep -l -z -F -e "$old_string" -- |
+{ git grep -l -z -F -e "$old_string" -- || : ; } |
 # use perl to efficiently exclude any modified files for safety
 perl -0e '
     local $/ = "\0";
