@@ -39,7 +39,7 @@ min_args 1 "$@"
 script="$1"
 shift
 
-script="$(which "$script" || :)"
+script="$(which "$script")"
 
 if [ ! -f "$script" ]; then
     die "ERROR: script not found: $script"
