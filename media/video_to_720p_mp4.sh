@@ -23,9 +23,9 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Converts one or more video files to 720p mp4 format using ffmpeg
+Downscales one or more video files to a new 720p mp4 using ffmpeg
 
-Useful to make good trade-off of quality vs size for social media sharing
+Useful to trade-off size vs quality for storage or social media sharing
 
 If the environment variable FORMAT_480 is set to any value, it will downscale it to 480p
 instead of 720p and adjust the naming accordingly
