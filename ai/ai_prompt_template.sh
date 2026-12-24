@@ -197,6 +197,9 @@ completed_template="$(
         "$HOME"/*) short_pwd="~${PWD#"$HOME"}" ;;
         *)         short_pwd="$PWD" ;;
     esac
+    # make it even shorter by removing the ~/github or ~/git prefixes which are just wasted chars
+    short_pwd="${short_pwd#\~/github/}"
+    short_pwd="${short_pwd#\~/git/}"
 
     cat << EOF
 SESSION_NAME: $short_template ${file_basenames[*]:-$short_pwd}
