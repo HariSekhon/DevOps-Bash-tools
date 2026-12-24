@@ -25,8 +25,14 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Finds Transmission torrents by name matching the given substring and prompts to delete them
 
+Substring matching is case insensitive
 
-Requires transmission-remote to be in \$PATH
+
+Uses adjacent scripts (see their --help):
+
+    transmission_torrent.sh     handles matchin
+
+    transmission_remote.sh      handles binary check, URL and authentication
 "
 
 # used by usage() in lib/utils.sh
@@ -39,44 +45,29 @@ num_args 1 "$@"
 
 name="$1"
 
-check_bin transmission-remote
+torrents="$("$srcdir/transmission_torrents.sh" "$name")"
 
-timestamp "Getting torrents"
-torrents="$(transmission-remote --list)"
-
-timestamp "Filtering matches"
-matches="$(
-    awk -v name="$name" '
-        NR > 1 && index(tolower($0), tolower(name)) {
-            print
-        }
-    ' <<< "$torrents"
-)"
-
-if is_blank "$matches"; then
-    timestamp "No torrents found matching: $name"
+if is_blank "$torrents"; then
+    # printed in transmission_torrents.sh now
+    #timestamp "No Transmission Torrents found matching: $name"
     exit 0
 fi
 
-timestamp "Torrents matching '$name':"
+timestamp "Torrents Matching '$name':"
 echo
-echo "$matches"
+echo "$torrents"
 echo
 
 # extract torrent IDs
-ids="$(awk '{ print $1 }' <<< "$matches")"
+ids="$(awk '/^[[:digit:]]+[[:space:]]/ { print $1 }' <<< "$torrents")"
 
 count="$(wc -l <<< "$ids" | tr -d '[:space:]')"
 
 timestamp "Found $count matching torrent(s)"
 echo
 
-ask_yes "Delete these torrents AND their downloaded files"
+ask_yes "Delete these Transmission Torrents AND their downloaded files"
 
-while IFS= read -r id; do
-    [ -n "$id" ] || continue
-    echo "Removing torrent ID $id..."
-    echo transmission-remote --torrent "$id" --remove-and-delete
-done <<< "$ids"
-
-timestamp "Deleted $count torrent(s) and their files"
+# want splitting
+# shellcheck disable=SC2086
+"$srcdir/transmission_delete_torrents_by_id.sh" $ids
