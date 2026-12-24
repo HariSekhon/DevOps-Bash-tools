@@ -23,7 +23,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Deletes Transmission torrents by their name substring match after review and prompting for confirmation
+Deletes Transmission torrents selected by name substring match after review and prompting for confirmation
 
 Substring matching is case insensitive
 
