@@ -46,7 +46,7 @@ name="${1:-}"
 timestamp "Getting Transmission Torrents"
 torrents="$("$srcdir/transmission_remote.sh" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
 
-if is_blank "$torrents"; then
+if [ -z "$torrents" ]; then
     timestamp "No Transmission Torrents found"
     exit 0
 fi
