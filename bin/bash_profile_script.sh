@@ -39,6 +39,8 @@ min_args 1 "$@"
 script="$1"
 shift
 
+# the script may not be set executable, in which case ignore this
+# and we test for its existance more explicitly
 script="$(which "$script" || :)"
 
 if [ ! -f "$script" ]; then
