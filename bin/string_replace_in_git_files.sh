@@ -65,7 +65,7 @@ perl -0e '
     while (defined(my $file = <STDIN>)) {
         chomp $file;
         if(exists $modified{$file}){
-            print STDERR "Skipping modified file: $file\n";
+            print STDERR "Skipping Git modified file: $file\n";
         } else {
             print "$file\0";
         }
