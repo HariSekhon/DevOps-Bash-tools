@@ -54,17 +54,12 @@ if is_blank "$torrents"; then
 fi
 
 timestamp "Torrents Matching '$name':"
-echo
+echo >&2
 echo "$torrents"
-echo
+echo >&2
 
 # extract torrent IDs
 ids="$(awk '/^[[:digit:]]+[[:space:]]/ { print $1 }' <<< "$torrents")"
-
-count="$(wc -l <<< "$ids" | tr -d '[:space:]')"
-
-timestamp "Found $count matching torrent(s)"
-echo
 
 ask_yes "Delete these Transmission Torrents AND their downloaded files"
 
