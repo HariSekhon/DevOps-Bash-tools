@@ -64,6 +64,10 @@ if ! is_blank "$name"; then
         timestamp "No Transmission Torrents found matching: $name"
         exit 0
     fi
-else
-    echo "$torrents"
+    count="$(wc -l <<< "$matches" | tr -d '[:space:]')"
+
+    timestamp "Found $count matching torrent(s)"
+    echo
+    torrents="$matches"
 fi
+echo "$torrents"
