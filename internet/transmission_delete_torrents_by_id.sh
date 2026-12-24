@@ -42,7 +42,7 @@ count="$#"
 
 for torrent_id; do
     if ! is_int "$torrent_id"; then
-        die "Invalid torrent ID passed: $torrent_id"
+        die "Invalid torrent ID passed, must be an integer: $torrent_id"
     fi
 done
 
