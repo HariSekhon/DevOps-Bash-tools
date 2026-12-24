@@ -112,6 +112,7 @@ git_diff_commit(){
             echo
             echo "committing added file $added_filename"
             git commit -m "added $basename" -- "$added_filename"
+            untrap
         done <<< "$added_files"
         changed_files="$(
             grep -e '^M' -e '^.M' <<< "$git_status_porcelain" |
@@ -143,6 +144,7 @@ git_diff_commit(){
             echo
             echo "committing updated file $changed_filename"
             git commit -m "updated $basename" -- "$changed_filename"
+            untrap
         done <<< "$changed_files"
         popd >&/dev/null || :
     done
