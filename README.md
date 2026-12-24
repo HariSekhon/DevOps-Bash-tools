@@ -1537,7 +1537,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `transmission_remote.sh` - runs transmission-remote CLI while handling URL and auto-adding authentication from environment. Unifies handling for adjacent scripts
 - `transmission_torrents.sh` - finds Transmission torrents by name matching the given substring. Substring matching is case insensitive
 - `transmission_large_torrents.sh` - finds torrents that will download more than N GB (default: 3 GB) using Transmission RPC (`transmission_rpc.sh`)
-- `transmission_delete_torrents.sh` - deletes Transmission torrents by their name substring match after showing and prompting for confirmation
+- `transmission_delete_torrents.sh` - deletes Transmission torrents by their name substring match after review and prompting for confirmation
 - `transmission_delete_torrents_by_id.sh` - deletes given Transmission torrents by their transmission IDs including their data
 - `wordpress.sh` - boots Wordpress in docker with a MySQL backend, and increases the upload_max_filesize to be able to restore a real world sized export backup
 - `wordpress_api.sh` - queries the Wordpress API with authentication
