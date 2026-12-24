@@ -23,6 +23,7 @@ copilot-cli  # GitHub CoPilot AI coding agent
 cursor-cli  # terminal AI Coding Agent - see the Cursor page of HariSekhon/Knowledge-Base
 docker  # Containerization - see the Docker page of HariSekhon/Knowledge-Base
 #deepseek-harness  # AI Coding Agent - pointless, 0.2 in preview and Ollama doesn't pick up cask app, Ollama needs to install it itself via NPM. see the DeepSeek page of HariSekhon/Knowledge-Base
+disk-inventory-x  # discontinued, use one of the forks for macOS 27+
 #droid  # AI Coding Agent - requires a Factory.ai login just to use Ollama, urgh
 flux-app  # screen dimmer - see the Mac page of HariSekhon/Knowledge-Base
 #insomnia  # Kong Rest API testing client desktop app
