@@ -24,6 +24,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Profiles the execution time of each command in a given bash script
+
+Lists the Top 20 most expensive commands or function calls at the end
 "
 
 # used by usage() in lib/utils.sh
