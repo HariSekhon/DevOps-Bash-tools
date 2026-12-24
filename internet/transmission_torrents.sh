@@ -26,8 +26,8 @@ usage_description="
 Finds Transmission torrents by name matching the given substring
 
 Custom substring matching is case insensitive
-(tranmission-remote -F n:str is supposed to be case sensitive only
-but didn't filter for me at all no matter what string I used)
+(tranmission-remote -F n:str is case sensitive only so it isn't good enough
+ps. it only works when it comes before --list in the arg list)
 
 
 Uses adjacent script transmission_remote.sh to handle binary check, URL and authentication. See:
