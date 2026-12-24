@@ -25,7 +25,9 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Finds Transmission torrents by name matching the given substring
 
-Custom substring matching is case insensitive (tranmission-remote -F n:str is case sensitive)
+Custom substring matching is case insensitive
+(tranmission-remote -F n:str is supposed to be case sensitive only
+but didn't filter for me at all no matter what string I used)
 
 
 Uses adjacent script transmission_remote.sh to handle binary check, URL and authentication. See:
