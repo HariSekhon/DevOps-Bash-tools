@@ -1442,6 +1442,7 @@ parse_export_key_value(){
 # extremely poor performance on large 3MB json string from https://updates.jenkins.io/current/update-center.actual.json
 # seems to hang, not sure why yet, avoid and use a simpler test in that case
 is_blank(){
+    # XXX: expensive to pass large inputs - bash_profile_script.sh caught this
     local arg="${*:-}"
     arg="${arg##[[:space:]]}"
     arg="${arg%%[[:space:]]}"
