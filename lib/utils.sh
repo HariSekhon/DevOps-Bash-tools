@@ -390,6 +390,9 @@ is_golang_min_version(){
     local target_version="$1"
     local go_version
     go_version="$(go_version)"
+    if is_blank "$go_version"; then
+        die "ERROR: failed to determine Golang version"
+    fi
     is_min_version "$go_version" "$target_version"
 }
 is_go_min_version(){
