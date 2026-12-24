@@ -57,4 +57,6 @@ if [ -d "$KB_LOCAL_REPO" ]; then
     page="$page_path"
 fi
 
-echo "$KB_GITHUB_URL/blob/$KB_DEFAULT_BRANCH/$page"
+echo -n "$KB_GITHUB_URL/blob/$KB_DEFAULT_BRANCH/$page" |
+tee >("$srcdir/../bin/copy_to_clipboard.sh")
+echo
