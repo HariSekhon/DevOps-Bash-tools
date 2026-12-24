@@ -23,11 +23,11 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Finds Transmission torrents by name matching the given substring
+Finds Transmission torrents by name matching the given regular expression
 
-Custom substring matching is case insensitive
-(transmission-remote -F n:str is case sensitive only so it isn't good enough
-ps. it only works when it comes before --list in the arg list)
+Regex matching is case insensitive and uses jq regular expression syntax
+(transmission-remote -F n:str is case sensitive only so it is not sufficient
+and only works when it comes before --list in the arg list)
 
 
 Uses adjacent script transmission_remote.sh to handle binary check, URL and authentication. See:
@@ -37,35 +37,35 @@ Uses adjacent script transmission_remote.sh to handle binary check, URL and auth
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<substring>"
+usage_args="<name_regex>"
 
 help_usage "$@"
 
 max_args 1 "$@"
 
-name="${1:-}"
+name_regex="${1:-}"
 
 timestamp "Getting Transmission Torrents"
 
 id_list=""
 
-if ! is_blank "$name"; then
-    timestamp "Filtering matches for: $name"
+if ! is_blank "$name_regex"; then
+    timestamp "Filtering torrent names matching regex: $name_regex"
     # --list table columns are not reliably parseable,
     # so filter name field in jq, extract the matching IDs, then re-fetch that subset of the table
     # further down as a unified --list action so the output and any further dependent parsing is always consistent
     id_list="$(
         "$srcdir/transmission_remote.sh" -j --list |
-        jq -r --arg name "$name" '
+        jq -r --arg name "$name_regex" '
             [
                 .arguments.torrents[]
-                | select(((.name // "") | ascii_downcase) | contains(($name | ascii_downcase)))
+                | select((.name // "") | test($name; "i"))
                 | .id
             ] | join(",")
         '
     )" || die "ERROR: failed to get Transmission torrent list"
     if is_blank "$id_list"; then
-        timestamp "No Transmission Torrents found matching: $name"
+        timestamp "No Transmission Torrents found matching regex: $name_regex"
         exit 0
     fi
 fi
@@ -84,6 +84,10 @@ fi
 
 count="$(wc -l <<< "$torrents" | tr -d '[:space:]')"
 
-timestamp "Found $count ${name:+matching }torrent(s)"
+if is_blank "$name_regex"; then
+    timestamp "Found $count torrent(s)"
+else
+    timestamp "Found $count torrent(s) matching regex: $name_regex"
+fi
 echo >&2
 echo "$torrents"
