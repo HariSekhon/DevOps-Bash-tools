@@ -4,7 +4,7 @@
 #  Author: Hari Sekhon
 #  Date: 2024-11-28 20:19:46 +0700 (Thu, 28 Nov 2024)
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #

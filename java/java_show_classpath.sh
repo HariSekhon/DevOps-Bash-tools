@@ -7,7 +7,7 @@
 #  Ported from Perl version
 #  Original Date: 2013-02-11 11:50:00 +0000 (Mon, 11 Feb 2013)
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #

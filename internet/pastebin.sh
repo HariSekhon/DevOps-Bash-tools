@@ -5,7 +5,7 @@
 #  Date: 2010-05-18 10:40:36 +0100 (Tue, 18 May 2010)
 #  (just discovered in private repo and ported here)
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
