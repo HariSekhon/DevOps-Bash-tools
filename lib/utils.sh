@@ -1332,6 +1332,14 @@ check_yes(){
     fi
 }
 
+ask_yes(){
+    local question="$1"
+    local answer
+    question="${question%\?}"
+    read -r -p "$question? (y/N) " answer
+    check_yes "$answer"
+}
+
 is_alnum(){
     local arg="$1"
     [[ "$arg" =~ ^[[:alnum:]_]+$ ]]
