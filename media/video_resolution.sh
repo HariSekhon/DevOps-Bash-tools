@@ -23,13 +23,13 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Prints resolution of given video files
+Prints resolution and size of given video files
 
 
 Ouput:
 
-<HxV>   <filename1>
-<HxV>   <filename2>
+<HxV>   <size>  <filename1>
+<HxV>   <size>  <filename2>
 
 
 Uses ffmpeg and attempts to install it if it's not already installed
@@ -57,5 +57,6 @@ for filename; do
     if is_blank "$resolution"; then
         die "ERROR: failed to get resolution for file: $filename"
     fi
-    printf '%9s\t%s\n' "$resolution" "$filename"
+    size="$(du -sh -- "$filename" | cut -f 1)"
+    printf '%9s\t%4s\t%s\n' "$resolution" "$size" "$filename"
 done
