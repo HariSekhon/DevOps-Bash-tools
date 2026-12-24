@@ -19,7 +19,7 @@ set -euo pipefail
 srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC1090,SC1091
-. "$srcdir/lib/utils.sh"
+. "$srcdir/lib/git.sh"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
@@ -41,16 +41,33 @@ num_args 2 "$@"
 old_string="$1"
 new_string="$2"
 
-git ls-files -z |
-while IFS= read -r -d '' file; do
-    git diff --quiet -- "$file" &&
-    git diff --cached --quiet -- "$file" &&
-    printf '%s\n' "$file" || :
-done |
-while read -r filename; do
-    git grep -l --fixed-strings "$old_string" -- "$filename" || :
-done |
-while read -r filename; do
+if ! is_in_git_repo; then
+    die "ERROR: must be run inside a Git repo for safety"
+fi
+
+git grep -l -z -F -e "$old_string" -- |
+# use perl to efficiently exclude any modified files for safety
+perl -0e '
+    local $/ = "\0";
+
+    open my $diff, "-|", "git", "diff", "--name-only", "-z", "HEAD"
+        or die "ERROR: git diff failed: $!\n";
+
+    my %modified;
+
+    while (defined(my $file = <$diff>)) {
+        chomp $file;
+        $modified{$file} = 1;
+    }
+
+    close $diff or die "ERROR: git diff failed\n";
+
+    while (defined(my $file = <STDIN>)) {
+        chomp $file;
+        print "$file\0" unless exists $modified{$file};
+    }
+' |
+while IFS= read -r -d '' filename; do
     timestamp "Editing: $filename"
     # fails with:
     #
