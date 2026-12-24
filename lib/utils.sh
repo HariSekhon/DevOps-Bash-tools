@@ -390,6 +390,7 @@ is_golang_min_version(){
     local target_version="$1"
     local go_version
     go_version="$(go_version)"
+    # should not reach here under set -e, but leave as an extra safety check
     if is_blank "$go_version"; then
         die "ERROR: failed to determine Golang version"
     fi
