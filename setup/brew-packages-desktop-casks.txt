@@ -46,6 +46,7 @@ intellij-idea-oss  # replaces intellij-idea-ce - best IDE IMO - see the IntelliJ
 jordanbaird-ice  # menu bar manager
 keepassxc
 keka
+mangodisk  # disk analyzer with block visualization
 minikube   # local Kubernetes
 #minishift  # discontinued local OpenShift 3.x; Homebrew cask removed. Use OpenShift Local (formerly CodeReady Containers)
 mistral-vibe-app  # AI chat and coding agent, Apple Silicon and macOS 13+ only - see the Mistral page of HariSekhon/Knowledge-Base
