@@ -27,8 +27,9 @@ Downscales one or more video files to a new 720p mp4 using ffmpeg
 
 Useful to trade-off size vs quality for storage or social media sharing
 
-If the environment variable FORMAT_480 is set to any value, it will downscale it to 480p
-instead of 720p and adjust the naming accordingly
+
+If the environment variables FORMAT_480 or FORMAT_1080 are set to any value,
+will downscale it to 480p or 1080p instead of 720p and adjust the naming accordingly
 
 Names the generated files the same except with the file extension replaced with '.720p.mp4'
 
@@ -52,11 +53,11 @@ scriptname="${0##*/}"
 
 if [[ "$scriptname" =~ 480p ]]; then
     export FORMAT_480=1
-    usage_description="$(sed '/environment variable FORMAT_480\|instead of 720p/d' <<< "$usage_description")"
+    usage_description="$(sed '/environment variables FORMAT_480\|instead of 720p/d' <<< "$usage_description")"
     usage_description="${usage_description//720p/480p}"
 elif [[ "$scriptname" =~ 1080p ]]; then
     export FORMAT_1080=1
-    usage_description="$(sed '/environment variable FORMAT_1080\|instead of 1080p/d' <<< "$usage_description")"
+    usage_description="$(sed '/FORMAT_1080\|instead of 720p/d' <<< "$usage_description")"
     usage_description="${usage_description//720p/1080p}"
 fi
 
