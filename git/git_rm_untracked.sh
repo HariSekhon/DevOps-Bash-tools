@@ -6,7 +6,7 @@
 #  Original Date: 2019-10-23 15:28:13 +0100
 #  Migrated from .bash.d/git.sh function of the same name
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #

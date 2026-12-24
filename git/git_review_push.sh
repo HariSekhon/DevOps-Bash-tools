@@ -5,7 +5,7 @@
 #  Date: 2019-08-05 15:49:27 +0100
 #  (migrated out of .bash.d/git.sh and gitconfig for use in IntelliJ)
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
