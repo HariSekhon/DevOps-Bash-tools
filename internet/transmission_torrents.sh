@@ -53,7 +53,7 @@ if ! is_blank "$name"; then
     timestamp "Filtering matches for: $name"
     # --list table columns are not reliably parseable,
     # so filter name field in jq, extract the matching IDs, then re-fetch that subset of the table
-    # further down as a unified action so the output and any further dependent parsing is always the same
+    # further down as a unified --list action so the output and any further dependent parsing is always consistent
     id_list="$(
         "$srcdir/transmission_remote.sh" -j --list |
         jq -r --arg name "$name" '
