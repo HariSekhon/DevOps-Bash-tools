@@ -76,5 +76,5 @@ while IFS= read -r -d '' filename; do
     # with old string "https///" and new string "https://"
     #
     #sed -i "s{$old_string}{$new_string}" -- "$filename"
-    sed -i "s|${old_string//|/\\|}|${new_string//|/\\|}|g" "$filename"
+    sed -i'' -e "s|${old_string//|/\\|}|${new_string//|/\\|}|g" "$filename"
 done
