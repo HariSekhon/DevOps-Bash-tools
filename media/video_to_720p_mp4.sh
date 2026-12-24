@@ -54,6 +54,10 @@ if [[ "$scriptname" =~ 480p ]]; then
     export FORMAT_480=1
     usage_description="$(sed '/environment variable FORMAT_480\|instead of 720p/d' <<< "$usage_description")"
     usage_description="${usage_description//720p/480p}"
+elif [[ "$scriptname" =~ 1080p ]]; then
+    export FORMAT_1080=1
+    usage_description="$(sed '/environment variable FORMAT_1080\|instead of 1080p/d' <<< "$usage_description")"
+    usage_description="${usage_description//720p/1080p}"
 fi
 
 help_usage "$@"
@@ -79,6 +83,10 @@ if [ -n "${FORMAT_480:-}" ]; then
     format=480
     # -2 forces the auto-calculated width to be divisible by 2 to avoid breaking libx264
     scale="-2:$format"
+elif [ -n "${FORMAT_1080:-}" ]; then
+    format=1080
+    # -2 forces the auto-calculated width to be divisible by 2 to avoid breaking libx264
+    scale="-2:$format"
 fi
 
 time \
@@ -93,6 +101,10 @@ for filepath in "$@"; do
         # shellcheck disable=SC2016
         trap_cmd 'echo; echo "removing partially done file:"; rm -fv -- "$new_mp4_filepath"; untrap'
         timestamp "converting $filepath => $new_mp4_filepath"
+        # considered optimizing this to use GPU re-encoding by detecting what is available and adjusting
+        # the command, but there are trade offs in quality, compatibility and larger file size,
+        # working antagonistically to the purpose of downscaling,
+        # so leaving on CPU intensive software encoding for now
         time ffmpeg -i "$filepath" \
                     -loglevel "$FFMPEG_LOGLEVEL" \
                     -vf "scale=$scale" \
