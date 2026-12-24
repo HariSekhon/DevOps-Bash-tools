@@ -24,7 +24,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Deletes given Transmission torrents by their transmission IDs including their data
 
-Uses transmission-client
+
+Requires transmission-remote to be in \$PATH
 "
 
 # used by usage() in lib/utils.sh
@@ -35,6 +36,8 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+check_bin transmission-remote
+
 export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091/transmission}"
 
 transmission_args=()
@@ -43,9 +46,12 @@ if ! is_blank "${TRANSMISSION_USERNAME:-}" &&
     transmission_args+=(-n "$TRANSMISSION_USERNAME:$TRANSMISSION_PASSWORD")
 fi
 
+count="$#"
+
 for torrent_id; do
     timestamp "Deleting Transmission torrent with ID: $torrent_id"
     # -n user:pass must come before actions otherwise I got a 401 Unauthorized error
     transmission-remote "$TRANSMISSION_URL" "${transmission_args[@]}" --torrent "$torrent_id" --remove-and-delete
 done
-timestamp "Transmission torrents deleted"
+
+timestamp "Deleted $count torrent(s) and their files"
