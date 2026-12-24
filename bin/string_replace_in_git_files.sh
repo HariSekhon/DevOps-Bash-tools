@@ -64,17 +64,18 @@ perl -0e '
 
     while (defined(my $file = <STDIN>)) {
         chomp $file;
-        print "$file\0" unless exists $modified{$file};
+        if(exists $modified{$file}){
+            print STDERR "Skipping modified file: $file\n";
+        } else {
+            print "$file\0";
+        }
     }
 ' |
 while IFS= read -r -d '' filename; do
     timestamp "Editing: $filename"
-    # fails with:
-    #
-    #   gsed: -e expression #1, char 21: unterminated 's' command
-    #
-    # with old string "https///" and new string "https://"
-    #
-    #sed -i "s{$old_string}{$new_string}" -- "$filename"
-    sed -i'' -e "s|${old_string//|/\\|}|${new_string//|/\\|}|g" "$filename"
+    # use perl rather than sed for literal string replacement - sed would
+    # interpret metacharacters in the strings (e.g. "." in URLs and "&" in
+    # the replacement), making both the match and the output incorrect
+    OLD_STRING="$old_string" NEW_STRING="$new_string" \
+        perl -0777 -pi -e 's/\Q$ENV{OLD_STRING}\E/$ENV{NEW_STRING}/g' "$filename"
 done
