@@ -55,6 +55,9 @@ $HOME/go/bin
 $HOME/go/pkg
 $HOME/go/src/github.com
 $HOME/go/src/golang.org
+$HOME/github/go-tools/bin
+$HOME/github/go-tools/pkg
+$HOME/github/go-tools/src
 /usr/local/texlive
 /Library/Application Support/GarageBand
 /Library/AssetsV2/com_apple_MobileAsset_MacSoftwareUpdate
