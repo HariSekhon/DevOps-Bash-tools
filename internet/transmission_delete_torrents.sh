@@ -23,37 +23,37 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Deletes Transmission torrents selected by name substring match after review and prompting for confirmation
+Deletes Transmission torrents selected by name regex match after review and prompting for confirmation
 
-Substring matching is case insensitive
+Regex matching is case insensitive
 
 
 Uses adjacent scripts (see their --help):
 
-    transmission_torrents.sh    handles getting torrents and name match filtering them
+    transmission_torrents.sh    handles getting torrents and filtering them by name regex match
 
     transmission_remote.sh      handles binary check, URL and authentication
 "
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<substring>"
+usage_args="<name_regex>"
 
 help_usage "$@"
 
 num_args 1 "$@"
 
-name="$1"
+name_regex="$1"
 
-torrents="$("$srcdir/transmission_torrents.sh" "$name")"
+torrents="$("$srcdir/transmission_torrents.sh" "$name_regex")"
 
 if [ -z "$torrents" ]; then
     # printed in transmission_torrents.sh now
-    #timestamp "No Transmission Torrents found matching: $name"
+    #timestamp "No Transmission Torrents found matching: $name_regex"
     exit 0
 fi
 
-timestamp "Torrents Matching '$name':"
+timestamp "Torrents Matching '$name_regex':"
 echo >&2
 echo "$torrents"
 echo >&2
