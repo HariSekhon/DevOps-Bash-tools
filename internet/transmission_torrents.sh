@@ -51,14 +51,16 @@ if ! is_blank "$name"; then
     timestamp "Filtering matches for: $name"
     # --list table columns are not reliably parseable,
     # so filter name field in jq, extract the matching IDs, then re-fetch that subset of the table
-    id_list="$("$srcdir/transmission_remote.sh" -j --list |
+    id_list="$(
+        "$srcdir/transmission_remote.sh" -j --list |
         jq -r --arg name "$name" '
             [
                 .arguments.torrents[]
                 | select(((.name // "") | ascii_downcase) | contains(($name | ascii_downcase)))
                 | .id
             ] | join(",")
-        ')" || die "ERROR: failed to get Transmission torrent list"
+        '
+    )" || die "ERROR: failed to get Transmission torrent list"
     if is_blank "$id_list"; then
         timestamp "No Transmission Torrents found matching: $name"
         exit 0
