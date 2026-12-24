@@ -25,6 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Prints a video file's resolution
 
+
 Ouput:
 
 <HxV>   <filename1>
