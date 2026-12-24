@@ -29,7 +29,7 @@ else
     fi
 fi
 
-git_base_dir="${GIT_BASE_DIR:-~/github}"
+git_base_dir="${GIT_BASE_DIR:-$HOME/github}"
 
 mkdir -pv "$git_base_dir"
 
