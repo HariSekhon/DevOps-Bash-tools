@@ -24,9 +24,9 @@ if [ "${USE_GIT_SSH:-}" ]; then
     git_url="${GIT_URL:-git@github.com:}"
 else
     git_url="${GIT_URL:-https://github.com/}"
-    if [ -n "${GITHUB_TOKEN:-}" ] && ! [[ "$git_url" =~ @ ]]; then
-        git_url="https://$GITHUB_TOKEN@${git_url#https://}"
-    fi
+    #if [ -n "${GITHUB_TOKEN:-}" ] && ! [[ "$git_url" =~ @ ]]; then
+    #    git_url="https://$GITHUB_TOKEN@${git_url#https://}"
+    #fi
 fi
 
 git_base_dir="${GIT_BASE_DIR:-$HOME/github}"
