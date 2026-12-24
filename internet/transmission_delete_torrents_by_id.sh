@@ -41,6 +41,12 @@ min_args 1 "$@"
 count="$#"
 
 for torrent_id; do
+    if ! is_int "$torrent_id"; then
+        die "Invalid torrent ID passed: $torrent_id"
+    fi
+done
+
+for torrent_id; do
     timestamp "Deleting Transmission torrent with ID: $torrent_id"
     "$srcdir/transmission_remote.sh" --torrent "$torrent_id" --remove-and-delete
 done
