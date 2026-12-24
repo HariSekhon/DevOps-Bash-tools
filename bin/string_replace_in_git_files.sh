@@ -25,7 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Replaces a string in all Git files which have it
 
-Must be run inside a Git repo and only edits Git tracked unchanged files for safety
+Must be run inside a Git repo and only edits unmodified Git tracked files for safety
 
 Useful to fix something in many files at once such a header, URL or function call
 "
