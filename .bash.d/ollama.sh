@@ -31,6 +31,7 @@ if [ -n "${AI_MODEL:-}" ]; then
     export OLLAMA_AIDER_MODEL="$OLLAMA_CHAT_MODEL"
 fi
 
+# stop all models
 ostop(){
     ollama ps |
     grep -v "NAME" |
