@@ -47,6 +47,8 @@ name="${1:-}"
 
 timestamp "Getting Transmission Torrents"
 
+id_list=""
+
 if ! is_blank "$name"; then
     timestamp "Filtering matches for: $name"
     # --list table columns are not reliably parseable,
@@ -65,10 +67,14 @@ if ! is_blank "$name"; then
         timestamp "No Transmission Torrents found matching: $name"
         exit 0
     fi
-    torrents="$("$srcdir/transmission_remote.sh" -t "$id_list" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
-else
-    torrents="$("$srcdir/transmission_remote.sh" --list | grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' || :)"
 fi
+
+# capture the list first so daemon/auth failures propagate via die,
+# as grep's exit 1 on no match is a legitimate empty result
+torrent_list="$("$srcdir/transmission_remote.sh" ${id_list:+-t "$id_list"} --list)" ||
+    die "ERROR: failed to get Transmission torrent list"
+
+torrents="$(grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' <<< "$torrent_list" || :)"
 
 if [ -z "$torrents" ]; then
     timestamp "No Transmission Torrents found"
