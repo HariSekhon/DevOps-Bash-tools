@@ -40,7 +40,8 @@ check_bin transmission-remote
 
 export TRANSMISSION_URL="${TRANSMISSION_URL:-http://localhost:9091/transmission}"
 
-transmission_args=()
+transmission_args=("$TRANSMISSION_URL")
+
 if ! is_blank "${TRANSMISSION_USERNAME:-}" &&
    ! is_blank "${TRANSMISSION_PASSWORD:-}"; then
     transmission_args+=(-n "$TRANSMISSION_USERNAME:$TRANSMISSION_PASSWORD")
@@ -51,7 +52,7 @@ count="$#"
 for torrent_id; do
     timestamp "Deleting Transmission torrent with ID: $torrent_id"
     # -n user:pass must come before actions otherwise I got a 401 Unauthorized error
-    transmission-remote "$TRANSMISSION_URL" "${transmission_args[@]}" --torrent "$torrent_id" --remove-and-delete
+    transmission-remote "${transmission_args[@]}" --torrent "$torrent_id" --remove-and-delete
 done
 
 timestamp "Deleted $count torrent(s) and their files"
