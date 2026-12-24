@@ -70,7 +70,7 @@ brew_update_opts=""
 if [ -n "${TRAVIS:-}" ]; then
     brew_update_opts="-v"
 fi
-if [ -z "${NO_UPDATE:-}" ]; then
+if [ -z "${HOMEBREW_NO_AUTO_UPDATE:-${NO_UPDATE:-}}" ]; then
     if [ -n "${NO_FAIL:-}" ]; then
         set +e #o pipefail  # undefined in /bin/sh
     fi
