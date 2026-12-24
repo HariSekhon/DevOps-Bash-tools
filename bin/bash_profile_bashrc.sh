@@ -26,6 +26,7 @@ Dumps a trace of the bash profile, .bashrc and all related shell startup costs t
 
 Useful to find out why spawning new bash shells gets slow
 
+
 I've used this to cut down from 20 seconds to 2 seconds
 
 Tips:
