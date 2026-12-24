@@ -26,7 +26,7 @@ usage_description="
 Finds Transmission torrents by name matching the given substring
 
 Custom substring matching is case insensitive
-(tranmission-remote -F n:str is case sensitive only so it isn't good enough
+(transmission-remote -F n:str is case sensitive only so it isn't good enough
 ps. it only works when it comes before --list in the arg list)
 
 
