@@ -82,6 +82,7 @@ Examples:
         Generates an AI prompt for pasting to an agent instructing it to generate the outgoing Git
         push changeset for the current repo and review it according to the instructions at
         https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/ai/prompts/git_push_review.md
+        and fills in the local repo directory into the template from environment variable PWD
 
 
 See the HariSekhon/Knowledge-Base pages on AI and the best AI Agents I used this with:
