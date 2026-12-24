@@ -8,7 +8,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback to help improve or steer this or other code I publish
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
@@ -19,16 +20,16 @@ set -euo pipefail
 [ -n "${DEBUG:-}" ] && set -x
 srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [ "${GIT_HTTPS:-}" ]; then
+if [ "${USE_GIT_SSH:-}" ]; then
+    git_url="${GIT_URL:-git@github.com:}"
+else
     git_url="${GIT_URL:-https://github.com/}"
     if [ -n "${GITHUB_TOKEN:-}" ] && ! [[ "$git_url" =~ @ ]]; then
         git_url="https://$GITHUB_TOKEN@${git_url#https://}"
     fi
-else
-    git_url="${GIT_URL:-git@github.com:}"
 fi
 
-git_base_dir=~/github
+git_base_dir="${GIT_BASE_DIR:-~/github}"
 
 mkdir -pv "$git_base_dir"
 
@@ -39,12 +40,13 @@ while read -r repo dir; do
     if [ -z "$dir" ]; then
         dir="$repo"
     fi
-    if ! echo "$repo" | grep -q "/"; then
+    if ! grep -q "/" <<< "$repo"; then
         repo="HariSekhon/$repo"
     fi
     if [ -d "$dir" ]; then
         pushd "$dir"
-        # make update does git pull but if that mechanism is broken then this first git pull will allow the repo to self-fix itself
+        # make update does git pull but if that mechanism is broken
+        # then this first git pull will allow the repo to self-fix itself
         git pull --no-edit
         popd
     else
