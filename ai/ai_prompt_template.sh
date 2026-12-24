@@ -202,7 +202,7 @@ completed_template="$(
     short_pwd="${short_pwd#\~/git/}"
 
     cat << EOF
-SESSION_NAME: $short_template ${file_basenames[*]:-$short_pwd}
+SESSION_NAME="$short_template ${file_basenames[*]:-$short_pwd}"
 
 Set the current conversation's title to exactly the value of SESSION_NAME.
 Do not generate an alternative title or modify the supplied name.
