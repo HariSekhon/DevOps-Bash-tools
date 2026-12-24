@@ -47,7 +47,7 @@ name="$1"
 
 torrents="$("$srcdir/transmission_torrents.sh" "$name")"
 
-if is_blank "$torrents"; then
+if [ -z "$torrents" ]; then
     # printed in transmission_torrents.sh now
     #timestamp "No Transmission Torrents found matching: $name"
     exit 0
@@ -59,7 +59,7 @@ echo "$torrents"
 echo >&2
 
 # extract torrent IDs
-ids="$(awk '/^[[:digit:]]+[[:space:]]/ { print $1 }' <<< "$torrents")"
+ids="$(awk '/^[[:space:]]*[[:digit:]]+[[:space:]]/ { print $1 }' <<< "$torrents")"
 
 ask_yes "Delete these Transmission Torrents AND their downloaded files"
 
