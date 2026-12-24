@@ -46,6 +46,8 @@ usage_args="<files>"
 
 help_usage "$@"
 
+min_args 1 "$@"
+
 if ! type -P ffprobe &>/dev/null; then
     timestamp "ffprobe not found in \$PATH, attempting to install ffmpeg package..."
     echo
