@@ -90,7 +90,6 @@ diff-so-fancy
 diff-pdf
 #diffutils  # GNU diff, diff3, sdiff, cmp commands - links to /opt/homebrew/bin/ and depending on $PATH ordering may supplant Mac's BSD diff
 direnv  # environment variable auto-loader - see the DirEnv page of HariSekhon/Knowledge-Base
-disk-inventory-x
 dive  # analyze docker image layers
 dnsmasq
 dnstop
