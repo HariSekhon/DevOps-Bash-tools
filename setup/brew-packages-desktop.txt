@@ -195,7 +195,6 @@ lynx
 #lz4
 m4  # classic macro processor
 #makedepend  # Makefile dependencies for C
-mangodisk  # disk analyzer with block visualization
 mas  # command line interface to the App Store to install/upgrade apps
 #maven  # Java build system - see the Maven page of HariSekhon/Knowledge-Base
 maven-completion
