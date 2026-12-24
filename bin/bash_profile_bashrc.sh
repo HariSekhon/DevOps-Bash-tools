@@ -22,7 +22,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Dumps a trace of the bash profile, .bashrc and all related shell startup costs to a given file
+Dumps a trace of the .bash_profile, .bashrc and all related shell startup costs to a given file
 
 Useful to find out why spawning new bash shells gets slow
 
