@@ -90,8 +90,8 @@ awk -v timings_file="$timings_file" '
             elapsed = timestamp - previous_timestamp
 
             if (elapsed >= 0) {
-                printf "TIMED\t%.6f\t%s\n", elapsed, previous_command
-                printf "%.6f\t%s\n", elapsed, previous_command >> timings_file
+                printf "TIMED\t%.6f\t%s\t%s\n", elapsed, previous_timestamp, previous_command
+                printf "%.6f\t%s\t%s\n", elapsed, previous_timestamp, previous_command >> timings_file
             }
         }
 
@@ -107,7 +107,7 @@ echo >&2
 sort -nr -k1,1 "$timings_file" |
 awk -F '\t' '
     NR <= 20 {
-        printf "%2d. %10.3f seconds  %s\n", NR, $1, $2
+        printf "%2d. %9.3fs  %s  %s\n", NR, $1, $2, $3
     }
 '
 
