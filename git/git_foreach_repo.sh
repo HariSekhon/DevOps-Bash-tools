@@ -61,7 +61,7 @@ min_args 1 "$@"
 
 #git_url="${GIT_URL:-https://github.com}"
 
-#git_base_dir=~/github
+git_base_dir="${GIT_BASE_DIR:-$HOME/github}"
 
 #mkdir -pv "$git_base_dir"
 
@@ -98,7 +98,7 @@ execute_repo(){
     local repo="${owner_repo##*/}"
     repo_dir="$repo"
     repo_dir="${repo_dir##*:}"
-    repo_dir="$srcdir/../../$repo_dir"
+    repo_dir="$git_base_dir/$repo_dir"
     repo="${repo%%:*}"
     if ! [ -d "$repo_dir" ]; then
         #git clone "$git_url/$repo" "$repo_dir"
