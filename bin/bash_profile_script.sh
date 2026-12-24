@@ -47,9 +47,15 @@ if [ ! -r "$script" ]; then
     die "ERROR: script not readable: $script"
 fi
 
-tmpfile="$(mktemp)"
+# must catch /bin/bash as well as '/usr/bin/env bash' so do not match /bash
+if ! grep -q '^#!.*bash' <(head -n 1 "$script"); then
+    die "ERROR: no bash shebang line found, refusing to run for safety"
+fi
 
-trap_cmd "rm -f '$tmpfile'"
+tmpfile="$(mktemp)"
+timings_file="$(mktemp)"
+
+trap_cmd "rm -f '$tmpfile' '$timings_file'"
 
 export BASH_XTRACEFD=2
 export PS4='+$(date +%s.%N) '
@@ -59,8 +65,11 @@ echo >&2
 
 start_time="$(date +%s)"
 
-bash -x "$script" "$@" 2> >(tee "$tmpfile" >&2)
-exit_code=$?
+if bash -x "$script" "$@" 2> >(tee "$tmpfile" >&2); then
+    exit_code=0
+else
+    exit_code=$?
+fi
 
 end_time="$(date +%s)"
 
@@ -68,20 +77,39 @@ echo >&2
 timestamp "Execution trace:"
 echo >&2
 
-awk '
-    /^\+/ {
-        timestamp = substr($0, 2, index($0, " ") - 2)
-        command = substr($0, index($0, " ") + 1)
+awk -v timings_file="$timings_file" '
+    /^\+[0-9]+\.[0-9]+ / {
+        line = substr($0, 2)
+        timestamp = line
+        sub(/ .*/, "", timestamp)
+
+        command = line
+        sub(/^[^ ]+ /, "", command)
 
         if (previous_timestamp != "") {
             elapsed = timestamp - previous_timestamp
-            printf "TIMED\t%8.3fs  %s\n", elapsed, previous_command
+
+            if (elapsed >= 0) {
+                printf "TIMED\t%.6f\t%s\n", elapsed, previous_command
+                printf "%.6f\t%s\n", elapsed, previous_command >> timings_file
+            }
         }
 
         previous_timestamp = timestamp
         previous_command = command
     }
 ' "$tmpfile"
+
+echo >&2
+timestamp "Top 20 most expensive commands:"
+echo >&2
+
+sort -nr -k1,1 "$timings_file" |
+awk -F '\t' '
+    NR <= 20 {
+        printf "%2d. %10.3f seconds  %s\n", NR, $1, $2
+    }
+'
 
 echo >&2
 timestamp "Total execution time: $((end_time - start_time))s"
