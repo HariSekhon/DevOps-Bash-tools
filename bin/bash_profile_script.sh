@@ -76,7 +76,7 @@ fi
 end_time="$(date +%s)"
 
 echo >&2
-timestamp "Execution trace:"
+timestamp "Execution Trace:"
 echo >&2
 
 awk -v timings_file="$timings_file" '
@@ -114,7 +114,7 @@ awk -F '\t' '
 '
 
 echo >&2
-timestamp "Total execution time: $((end_time - start_time))s"
-timestamp "Exit code: $exit_code"
+timestamp "Total Execution Time: $((end_time - start_time))s"
+timestamp "Exit Code: $exit_code"
 
 exit "$exit_code"
