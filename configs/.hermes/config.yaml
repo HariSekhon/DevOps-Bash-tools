@@ -20,9 +20,12 @@
 # ============================================================================ #
 
 ---
-_config_version: 56
+_config_version: 59
 _default_plugins_installed:
+  - google
   - hermes-mobile-app-connector
+  - qqbot
+  - weixin
 model:
   api_key: ollama
   base_url: http://127.0.0.1:11434/v1
@@ -34,7 +37,10 @@ onboarding:
 plugins:
   disabled: []
   enabled:
+    - google
     - hermes-mobile-app-connector
+    - qqbot
+    - weixin
 providers:
   ollama-launch:
     api: http://127.0.0.1:11434/v1
@@ -61,6 +67,7 @@ providers:
       - deepseek-coder-v2:16b
       - deepseek-coder:latest
     name: Ollama
+    models_discovered: true
 telemetry:
   shared_metrics:
     enabled: false
@@ -69,3 +76,5 @@ telemetry:
 toolsets:
   - hermes-cli
   - web
+voice:
+  voice_chat_mode: chained
