@@ -4,7 +4,7 @@
 #  Author: Hari Sekhon
 #  Date: 2026-05-10 01:32:39 +0200 (Sun, 10 May 2026)
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
@@ -95,14 +95,22 @@ bookmarks_db="$profile_dir/places.sqlite"
 [ -f "$bookmarks_db" ] ||
     die "Firefox bookmarks database not found: $bookmarks_db"
 
-# Firefox locks the DB while running, so copy it first
+# Firefox locks the DB while running, so copy it first, along with any WAL / SHM
+# files so recent bookmarks still in the write-ahead log are included
 tmpdb="$(mktemp)"
-cp "$bookmarks_db" "$tmpdb"
 
 cleanup(){
-    rm -f "$tmpdb"
+    rm -f "$tmpdb" "$tmpdb-wal" "$tmpdb-shm"
 }
 trap cleanup EXIT
+
+cp "$bookmarks_db" "$tmpdb"
+if [ -f "$bookmarks_db-wal" ]; then
+    cp "$bookmarks_db-wal" "$tmpdb-wal"
+fi
+if [ -f "$bookmarks_db-shm" ]; then
+    cp "$bookmarks_db-shm" "$tmpdb-shm"
+fi
 
 if [ "$folder_path" = "." ] || [ -z "$folder_path" ]; then
 
@@ -123,6 +131,8 @@ else
     parent_id=1
     target_id=""
     for folder in "${folders[@]}"; do
+        # escape single quotes for SQL string literal (SQLite doubles single quotes)
+        folder_sql="${folder//\'/''}"
         target_id="$(
             sqlite3 -noheader -list "$tmpdb" "
                 SELECT id
@@ -132,7 +142,7 @@ else
                         AND
                     type = 2
                         AND
-                    lower(title) = lower('$folder')
+                    lower(title) = lower('$folder_sql')
                 LIMIT 1
             "
         )"
