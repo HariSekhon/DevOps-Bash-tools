@@ -74,10 +74,6 @@ elif [ $# -gt 2 ]; then
     usage
 fi
 
-#if is_blank "$profile"; then
-#    profile="$("$srcdir/chrome_profiles.sh" | awk '{print $1; exit}')"
-#fi
-
 if is_mac; then
     chrome_dir="$HOME/Library/Application Support/Google/Chrome"
 else
