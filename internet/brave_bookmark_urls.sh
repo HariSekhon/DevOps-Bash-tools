@@ -56,7 +56,7 @@ You can call this script like this to give only the URLs under there:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="[<profile>] [<folder.subfolder2.subfolder3>]"
+usage_args="[<folder.subfolder2.subfolder3>] [<profile>]"
 
 help_usage "$@"
 
@@ -68,8 +68,8 @@ folder_path="."
 if [ $# -eq 1 ]; then
     folder_path="$1"
 elif [ $# -eq 2 ]; then
-    profile="$1"
-    folder_path="$2"
+    folder_path="$1"
+    profile="$2"
 elif [ $# -gt 2 ]; then
     usage
 fi
