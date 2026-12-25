@@ -219,7 +219,7 @@ else
     target_id=""
     for folder in "${folders[@]}"; do
         # escape single quotes for SQL string literal (SQLite doubles single quotes)
-        folder_sql="${folder//\'/''}"
+        folder_sql="$(printf '%s' "$folder" | sed "s/'/''/g")"
         target_id="$(
             sqlite3 -noheader -list "$tmpdb" "
                 SELECT id
