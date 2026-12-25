@@ -28,6 +28,8 @@ Replaces a string in all Git files which have it
 Must be run inside a Git repo and only edits unmodified Git tracked files for safety
 
 Useful to fix something in many files at once such as a header, URL or function call
+
+Excludes binaries to avoid corrupting them
 "
 
 # used by usage() in lib/utils.sh
@@ -45,7 +47,8 @@ if ! is_in_git_repo; then
     die "ERROR: must be run inside a Git repo for safety"
 fi
 
-{ git grep -l -z -F -e "$old_string" -- || : ; } |
+# -I to avoid touching binary files as we would otherwise corrupt them
+{ git grep -l -I -z -F -e "$old_string" -- || : ; } |
 # use perl to efficiently exclude any modified files for safety
 perl -0e '
     local $/ = "\0";
