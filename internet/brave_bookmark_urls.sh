@@ -51,7 +51,7 @@ For example if you have a Bookmarks folder structure like this:
 
 You can call this script like this to give only the URLs under there:
 
-    ${0##*/} 'Profile 5' 'Cities.Czechia.Prague'
+    ${0##*/} 'DevOps.Books'
 "
 
 # used by usage() in lib/utils.sh
