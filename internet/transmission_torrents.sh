@@ -72,9 +72,8 @@ fi
 
 # capture the list first so daemon/auth failures propagate via die,
 # as grep's exit 1 on no match is a legitimate empty result
-torrent_list="$(
-    "$srcdir/transmission_remote.sh" ${id_list:+-t "$id_list"} --list
-)" || die "ERROR: failed to get Transmission torrent list"
+torrent_list="$("$srcdir/transmission_remote.sh" ${id_list:+-t "$id_list"} --list)" ||
+die "ERROR: failed to get Transmission torrent list"
 
 torrents="$(grep -E '^[[:space:]]*[[:digit:]]+[[:space:]]' <<< "$torrent_list" || :)"
 
