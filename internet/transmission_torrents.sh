@@ -89,5 +89,9 @@ if is_blank "$name_regex"; then
 else
     timestamp "Found $count torrent(s) matching regex: $name_regex"
 fi
+
 echo >&2
-echo "$torrents"
+
+cat <<EOF
+$torrents
+EOF
