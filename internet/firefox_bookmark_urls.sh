@@ -62,7 +62,7 @@ help_usage "$@"
 
 max_args 2 "$@"
 
-profile_glob="*.default-*"
+profile_glob="*.default*"
 folder_path="."
 
 if [ $# -eq 2 ]; then
