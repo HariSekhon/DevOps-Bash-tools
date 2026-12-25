@@ -51,7 +51,7 @@ For example if you have a bookmarks structure like this:
 
 You can call this script like this:
 
-    ${0##*/} 'Cities.Czechia.Prague' '*.default-*'
+    ${0##*/} 'Bookmarks Toolbar.DevOps'
 "
 
 # used by usage() in lib/utils.sh
