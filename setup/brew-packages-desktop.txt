@@ -172,6 +172,7 @@ jruby   # JVM Ruby implementation, can use native Java libraries - see the Ruby 
 jython  # JVM Python implementation, can use native Java libraries - see the Python page of HariSekhon/Knowledge-Base
 k3d  # wrapper for k3s - see the K3d page of HariSekhon/Knowledge-Base
 k6
+kimi-code  # AI Coding Agent - see the Kimi page of HariSekhon/Knowledge-Base
 kind  # Kubernetes in Docker - see the Kind page of HariSekhon/Knowledge-Base
 kompose
 knative/client/kn
