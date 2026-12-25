@@ -70,7 +70,7 @@ if [ $# -eq 1 ]; then
 elif [ $# -eq 2 ]; then
     profile="$1"
     folder_path="$2"
-else
+elif [ $# -gt 2 ]; then
     usage
 fi
 
