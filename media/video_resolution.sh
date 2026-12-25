@@ -59,7 +59,8 @@ for filename; do
     resolution="$(
         ffprobe -- "$filename" 2>&1 |
         grep 'Stream.*Video' |
-        grep -Eo '[1-9][[:digit:]]+x[[:digit:]]+' || :
+        grep -Eo '[1-9][[:digit:]]+x[[:digit:]]+' |
+        head -n 1 || :
     )"
     if is_blank "$resolution"; then
         die "ERROR: failed to get resolution for file: $filename"
