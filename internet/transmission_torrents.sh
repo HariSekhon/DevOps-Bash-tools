@@ -37,7 +37,7 @@ Uses adjacent script transmission_remote.sh to handle binary check, URL and auth
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<name_regex>"
+usage_args="[<name_regex>]"
 
 help_usage "$@"
 
