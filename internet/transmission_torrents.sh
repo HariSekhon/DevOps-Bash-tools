@@ -91,7 +91,4 @@ else
 fi
 
 echo >&2
-
-cat <<EOF
-$torrents
-EOF
+echo "$torrents"
