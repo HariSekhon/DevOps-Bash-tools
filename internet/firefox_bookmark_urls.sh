@@ -51,12 +51,12 @@ For example if you have a bookmarks structure like this:
 
 You can call this script like this:
 
-    ${0##*/} '*.default-*' 'Cities.Czechia.Prague'
+    ${0##*/} 'Cities.Czechia.Prague' '*.default-*'
 "
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="[<profile>] [<folder.subfolder2.subfolder3>]"
+usage_args="[<folder.subfolder2.subfolder3>] [<profile>]"
 
 help_usage "$@"
 
@@ -66,8 +66,8 @@ profile_glob="*.default-*"
 folder_path="."
 
 if [ $# -eq 2 ]; then
-    profile_glob="$1"
-    folder_path="$2"
+    folder_path="$1"
+    profile_glob="$2"
 elif [ $# -eq 1 ]; then
     folder_path="$1"
 fi
@@ -143,12 +143,30 @@ else
     done
 
     sqlite3 -noheader -list "$tmpdb" "
+        WITH RECURSIVE subtree(id) AS (
+            SELECT id
+            FROM moz_bookmarks
+            WHERE
+                id = $target_id
+
+            UNION ALL
+
+            SELECT b.id
+            FROM moz_bookmarks b
+            JOIN subtree s
+                ON b.parent = s.id
+            WHERE
+                b.type = 2
+        )
         SELECT p.url
         FROM moz_bookmarks b
         JOIN moz_places p
             ON b.fk = p.id
         WHERE
-            b.parent = $target_id
+            b.parent IN (
+                SELECT id
+                FROM subtree
+            )
                 AND
             p.url IS NOT NULL
         ORDER BY p.url
