@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
+#  args: ../internet/transmission_torrents.sh
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-24 14:53:47 +0700 (Thu, 24 Dec 2026)
@@ -70,19 +71,32 @@ echo >&2
 
 start_time="$(date +%s)"
 
-if bash -x "$script" "$@" 2> >(tee "$tmpfile" >&2); then
+# redirect trace directly to file rather than an async process substitution so the
+# trace file is guaranteed to be complete before awk reads it
+if bash -x "$script" "$@" 2>"$tmpfile"; then
     exit_code=0
 else
     exit_code=$?
 fi
 
 end_time="$(date +%s)"
+end_trace_ts="$(date +%s.%N)"
 
 echo >&2
 timestamp "Execution Trace:"
 echo >&2
 
-awk -v timings_file="$timings_file" '
+cat "$tmpfile" >&2
+
+awk -v timings_file="$timings_file" -v end_trace_ts="$end_trace_ts" '
+    function emit_timing(ts) {
+        elapsed = ts - previous_timestamp
+
+        if (elapsed >= 0) {
+            printf "TIMED\t%.6f\t%s\t%s\n", elapsed, previous_timestamp, previous_command
+            printf "%.6f\t%s\t%s\n", elapsed, previous_timestamp, previous_command >> timings_file
+        }
+    }
     /^\+[0-9]+\.[0-9]+ / {
         line = substr($0, 2)
         timestamp = line
@@ -92,16 +106,17 @@ awk -v timings_file="$timings_file" '
         sub(/^[^ ]+ /, "", command)
 
         if (previous_timestamp != "") {
-            elapsed = timestamp - previous_timestamp
-
-            if (elapsed >= 0) {
-                printf "TIMED\t%.6f\t%s\t%s\n", elapsed, previous_timestamp, previous_command
-                printf "%.6f\t%s\t%s\n", elapsed, previous_timestamp, previous_command >> timings_file
-            }
+            emit_timing(timestamp)
         }
 
         previous_timestamp = timestamp
         previous_command = command
+    }
+    END {
+        # flush the final command which has no subsequent trace line
+        if (previous_timestamp != "") {
+            emit_timing(end_trace_ts)
+        }
     }
 ' "$tmpfile"
 
