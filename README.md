@@ -1485,6 +1485,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
     - `catbox.sh` - uploads a file to <https://catbox.moe/> with permanent retention (slow)
     - `litterbox.sh` - uploads a file to <https://litterbox.catbox.moe/> with temporary retention (slow)
 - `brave.sh` - opens URL(s) in the Brave browser in a portable way between Linux and Mac for use from other scripts from args or stdin. You may want to combine this with the `command_return_to_current_window.sh` script when automating opening tabs
+- `brave_profiles.sh` - parses Brave browser's local state and lists profile directories and profile names to be passed to the brave command when using automation like `brave.sh` multi-url stdin staggered opening
 - `brave_bookmark_urls.sh` - parses the Brave browser bookmark URLs and prints them one per line. Supports different profiles and querying specific Bookmarks subfolders. Useful to combine with another tool like `brave.sh` to open all those tabs in a staggered throttled way in order to avoid overloading a website, which often results in HTTP 429 Too Many Requests errors and time banning
 - `digital_ocean_api.sh` / `doapi.sh` - queries the [Digital Ocean](https://www.digitalocean.com/) API with authentication
   - see also the Digital Ocean CLI `doctl` (`install/install_doctl.sh`)
@@ -1518,6 +1519,7 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `domains_subdomains_environments.sh` - for a given list of domains, deduplicate and print dev / staging subdomains as well as root domain for prod. Used to generate a whole bunch of Ad Tech domains and pixel tracker subdomains for a project. Combine with `markdown_columns_to_table.sh` to generate the markdown documentation for your domains and subomains per project and environment
 - `gitguardian_api.sh` - queries the [GitGuardian](https://www.gitguardian.com/) API with authentication
 - `firefox.sh` - opens URL(s) in the Firefox browser in a portable way between Linux and Mac for use from other scripts from args or stdin. You may want to combine this with the `command_return_to_current_window.sh` script when automating opening tabs
+- `firefox_profiles.sh` - parses Firefox's `profiles.ini` and lists the profile paths and names to be passed to the firefox command when using automation like `firefox.sh` multi-url stdin staggered opening
 - `firefox_bookmark_urls.sh` - parses Firefox bookmark URLs and prints them one per line. Supports different Firefox profiles and querying specific bookmark folders. Useful to combine with another tool like `firefox.sh` to open all those tabs in a staggered throttled way in order to avoid HTTP 429 Too Many Requests errors and time banning
 - `google_maps_link.sh` - queries for a search string, returns the first hit and then generates a stable fixed place ID url to the result. Useful for sharing in documentation links to places like [HariSekhon/Knowledge-Base](https://github.com/HariSekhon/Knowledge-Base) Travel pages
 - `jira_api.sh` - queries [Jira](https://www.atlassian.com/software/jira) API with authentication
