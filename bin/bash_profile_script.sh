@@ -71,9 +71,7 @@ echo >&2
 
 start_time="$(date +%s)"
 
-# redirect trace directly to file rather than an async process substitution so the
-# trace file is guaranteed to be complete before awk reads it
-if bash -x "$script" "$@" 2>"$tmpfile"; then
+if bash -x "$script" "$@" 2> >(tee "$tmpfile" >&2); then
     exit_code=0
 else
     exit_code=$?
@@ -85,8 +83,6 @@ end_trace_ts="$(date +%s.%N)"
 echo >&2
 timestamp "Execution Trace:"
 echo >&2
-
-cat "$tmpfile" >&2
 
 awk -v timings_file="$timings_file" -v end_trace_ts="$end_trace_ts" '
     function emit_timing(ts) {
