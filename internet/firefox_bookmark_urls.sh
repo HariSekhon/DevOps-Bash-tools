@@ -60,18 +60,16 @@ usage_args="[<profile>] [<folder.subfolder2.subfolder3>]"
 
 help_usage "$@"
 
-#min_args 1 "$@"
+min_args 2 "$@"
 
 profile_glob="*.default-*"
 folder_path="."
 
-if [ $# -eq 1 ]; then
-    folder_path="$1"
-elif [ $# -eq 2 ]; then
+if [ $# -eq 2 ]; then
     profile_glob="$1"
     folder_path="$2"
-else
-    usage
+elif [ $# -eq 1 ]; then
+    folder_path="$1"
 fi
 
 profiles_dir="$HOME/.mozilla/firefox"
@@ -108,12 +106,13 @@ trap cleanup EXIT
 
 if [ "$folder_path" = "." ] || [ -z "$folder_path" ]; then
 
-    sqlite3 "$tmpdb" '
+    sqlite3 -noheader -list "$tmpdb" '
         SELECT moz_places.url
         FROM moz_bookmarks
         JOIN moz_places
             ON moz_bookmarks.fk = moz_places.id
-        WHERE moz_places.url IS NOT NULL
+        WHERE
+            moz_places.url IS NOT NULL
         ORDER BY moz_places.url
     '
 
@@ -121,45 +120,38 @@ else
 
     IFS='.' read -r -a folders <<< "$folder_path"
 
-    query='
-WITH RECURSIVE folder_path(id, level) AS (
-    SELECT id, 0
-    FROM moz_bookmarks
-    WHERE
-        parent = 1
-            AND
-        lower(title) = lower('"'""${folders[0]}""'"')
-
-    UNION ALL
-
-    SELECT b.id, fp.level + 1
-    FROM moz_bookmarks b
-    JOIN folder_path fp
-        ON b.parent = fp.id
-    WHERE b.type = 2
-'
-
-    for ((i=1; i<${#folders[@]}; i++)); do
-        query+="
-      AND lower(b.title) = lower('${folders[$i]}')
-"
+    parent_id=1
+    target_id=""
+    for folder in "${folders[@]}"; do
+        target_id="$(
+            sqlite3 -noheader -list "$tmpdb" "
+                SELECT id
+                FROM moz_bookmarks
+                WHERE
+                    parent = $parent_id
+                        AND
+                    type = 2
+                        AND
+                    lower(title) = lower('$folder')
+                LIMIT 1
+            "
+        )"
+        if [ -z "$target_id" ]; then
+            die "ERROR: bookmark folder not found: '$folder' under parent id $parent_id (folder path: $folder_path)"
+        fi
+        parent_id="$target_id"
     done
 
-    query+='
-)
-
-SELECT p.url
-FROM moz_bookmarks b
-JOIN moz_places p
-    ON b.fk = p.id
-WHERE b.parent IN (
-    SELECT id
-    FROM folder_path
-)
-AND p.url IS NOT NULL
-ORDER BY p.url;
-'
-
-    sqlite3 "$tmpdb" "$query"
+    sqlite3 -noheader -list "$tmpdb" "
+        SELECT p.url
+        FROM moz_bookmarks b
+        JOIN moz_places p
+            ON b.fk = p.id
+        WHERE
+            b.parent = $target_id
+                AND
+            p.url IS NOT NULL
+        ORDER BY p.url
+    "
 
 fi
