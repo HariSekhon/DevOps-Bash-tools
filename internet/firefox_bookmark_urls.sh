@@ -33,7 +33,10 @@ which often results in HTTP 429 Too Many Requests errors and time banning
 
 Firefox stores bookmarks in a SQLite database called places.sqlite
 
-You can specify a Firefox profile name.
+You can specify a Firefox profile directory name or glob (eg. 'abcd1234.default-release'
+or '*.default-release') or a profile Name from profiles.ini (eg. 'Work').
+By default it uses the Default=1 profile in profiles.ini, falling back to the first
+matching profile directory that contains a places.sqlite database.
 
 On Linux profiles are typically under:
 
@@ -56,38 +59,122 @@ You can call this script like this:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="[<folder.subfolder2.subfolder3>] [<profile>]"
+usage_args="[<folder.subfolder2.subfolder3>] [<profile_dir_glob_or_name>]"
 
 help_usage "$@"
 
 max_args 2 "$@"
 
-profile_glob="*.default*"
+profile_query=""
 folder_path="."
 
 if [ $# -eq 2 ]; then
     folder_path="$1"
-    profile_glob="$2"
+    profile_query="$2"
 elif [ $# -eq 1 ]; then
     folder_path="$1"
 fi
 
 profiles_dir_base="$HOME/.mozilla/firefox"
+firefox_profiles_ini="$HOME/.mozilla/firefox/profiles.ini"
 
 if is_mac; then
     profiles_dir_base="$HOME/Library/Application Support/Firefox/Profiles"
+    firefox_profiles_ini="$HOME/Library/Application Support/Firefox/profiles.ini"
 fi
 
-profile_dir="$(
-    find "$profiles_dir_base" \
-        -maxdepth 1 \
-        -type d \
-        -name "$profile_glob" |
-    head -n1
-)"
+# first matching profile directory (for a glob) that actually has a places.sqlite database
+first_db_dir_for_glob(){
+    local glob="$1" dir
+    while IFS= read -r dir; do
+        if [ -n "$dir" ] && [ -f "$dir/places.sqlite" ]; then
+            printf '%s\n' "$dir"
+            return 0
+        fi
+    done < <(find "$profiles_dir_base" -maxdepth 1 -type d -name "$glob" 2>/dev/null | sort)
+    return 0
+}
 
-if [ -z "$profile_dir" ]; then
-    die "Firefox profile matching '$profile_glob' not found under: $profiles_dir_base"
+resolve_profile_from_ini(){
+    local target_name="$1" default_only="$2"
+    [ -f "$firefox_profiles_ini" ] || return 0
+    local ini_dir
+    ini_dir="$(cd "$(dirname "$firefox_profiles_ini")" && pwd)"
+    awk -F= \
+        -v target_name="$target_name" \
+        -v default_only="$default_only" \
+        -v ini_dir="$ini_dir" '
+        function resolve() {
+            if (!found && section ~ /^Profile[0-9]+$/ && path != "") {
+                if ((default_only == "1" && is_default == "1") ||
+                    (default_only == "0" && name == target_name)) {
+                    if (is_relative == "1") {
+                        print ini_dir "/" path
+                    } else {
+                        print path
+                    }
+                    found = 1
+                }
+            }
+        }
+        /^\[/ {
+            resolve()
+            section = $0
+            gsub(/[\[\]]/, "", section)
+            path = ""
+            name = ""
+            is_relative = "1"
+            is_default = "0"
+            next
+        }
+        section ~ /^Profile[0-9]+$/ {
+            value = substr($0, index($0, "=") + 1)
+            if ($1 == "Path") path = value
+            else if ($1 == "Name") name = value
+            else if ($1 == "IsRelative") is_relative = value
+            else if ($1 == "Default") is_default = value
+        }
+        END { resolve() }
+    ' "$firefox_profiles_ini"
+}
+
+profile_dir=""
+
+if [ -n "$profile_query" ]; then
+    # first try matching the profile directory name / glob (skipping dirs without places.sqlite)
+    profile_dir="$(first_db_dir_for_glob "$profile_query")"
+
+    # otherwise look up the profile's display Name in profiles.ini
+    if [ -z "$profile_dir" ]; then
+        profile_dir="$(resolve_profile_from_ini "$profile_query" 0)"
+        if [ -n "$profile_dir" ] && ! [ -f "$profile_dir/places.sqlite" ]; then
+            die "Firefox places.sqlite database not found for profile '$profile_query' at: $profile_dir"
+        fi
+    fi
+
+    if [ -z "$profile_dir" ]; then
+        die "Firefox profile with places.sqlite not found matching directory glob '$profile_query' under $profiles_dir_base or Name '$profile_query' in $firefox_profiles_ini"
+    fi
+else
+    # default to the profiles.ini Default=1 profile if it has a database
+    profile_dir="$(resolve_profile_from_ini "" 1)"
+    if [ -n "$profile_dir" ] && ! [ -f "$profile_dir/places.sqlite" ]; then
+        profile_dir=""
+    fi
+
+    # otherwise fall back to default profile directory patterns, requiring places.sqlite
+    if [ -z "$profile_dir" ]; then
+        for default_glob in '*.default-release' '*.default' '*.default*'; do
+            profile_dir="$(first_db_dir_for_glob "$default_glob")"
+            if [ -n "$profile_dir" ]; then
+                break
+            fi
+        done
+    fi
+
+    if [ -z "$profile_dir" ]; then
+        die "Firefox default profile with places.sqlite not found under: $profiles_dir_base"
+    fi
 fi
 
 bookmarks_db="$profile_dir/places.sqlite"
