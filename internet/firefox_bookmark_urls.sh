@@ -60,7 +60,7 @@ usage_args="[<profile>] [<folder.subfolder2.subfolder3>]"
 
 help_usage "$@"
 
-min_args 2 "$@"
+max_args 2 "$@"
 
 profile_glob="*.default-*"
 folder_path="."
