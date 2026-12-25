@@ -77,6 +77,10 @@ else
     exit_code=$?
 fi
 
+# guarantee that tee has finished flushing to tmp file before we allow awk to read it
+tee_pid="$!"
+wait "$tee_pid"
+
 end_time="$(date +%s)"
 end_trace_ts="$(date +%s.%N)"
 
