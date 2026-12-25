@@ -62,8 +62,6 @@ help_usage "$@"
 
 #min_args 1 "$@"
 
-# there is not an obvious Default profile like in Brave
-# so we will take the first profile as the default if none is specified
 profile="Default"
 folder_path="."
 
