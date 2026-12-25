@@ -15,11 +15,11 @@ blurred  # dims background apps to let you focus on the in-focus window
 ccmenu
 chatgpt  # OpenAI Desktop - see the ChatGPT page of HariSekhon/Knowledge-Base
 claude       # Anthropic AI Desktop - see the Claude page of HariSekhon/Knowledge-Base
-claude-code  # Anthropic AI Agent - see the Claude page of HariSekhon/Knowledge-Base
+claude-code  # Anthropic AI Coding Agent - see the Claude page of HariSekhon/Knowledge-Base
 #cline-app  # AI Coding agent
 codeship/taps/jet
-codex  # OpenAI terminal AI coding agent - see the Codex page of HariSekhon/Knowledge-Base
-copilot-cli  # GitHub CoPilot AI coding agent
+codex  # OpenAI terminal AI Coding Agent - see the Codex page of HariSekhon/Knowledge-Base
+copilot-cli  # GitHub CoPilot AI Coding Agent
 cursor-cli  # terminal AI Coding Agent - see the Cursor page of HariSekhon/Knowledge-Base
 docker  # Containerization - see the Docker page of HariSekhon/Knowledge-Base
 #deepseek-harness  # AI Coding Agent - pointless, 0.2 in preview and Ollama doesn't pick up cask app, Ollama needs to install it itself via NPM. see the DeepSeek page of HariSekhon/Knowledge-Base
@@ -46,15 +46,16 @@ intellij-idea-oss  # replaces intellij-idea-ce - best IDE IMO - see the IntelliJ
 jordanbaird-ice  # menu bar manager
 keepassxc
 keka
+kimi  # Desktop AI Coding Agent - see the Kimi page of HariSekhon/Knowledge-Base
 mangodisk  # disk analyzer with block visualization
 minikube   # local Kubernetes
 #minishift  # discontinued local OpenShift 3.x; Homebrew cask removed. Use OpenShift Local (formerly CodeReady Containers)
-mistral-vibe-app  # AI chat and coding agent, Apple Silicon and macOS 13+ only - see the Mistral page of HariSekhon/Knowledge-Base
+mistral-vibe-app  # AI Desktop chat and Coding Agent, Apple Silicon and macOS 13+ only - see the Mistral page of HariSekhon/Knowledge-Base
 multipass  # instant Ubuntu VMs
 ollama-app  # AI manager - see the Ollama page of HariSekhon/Knowledge-Base
 #omnidisksweeper  # GUI disk space analysis
 #only-switch
-openclaw  # AI agent - see the OpenClaw page of HariSekhon/Knowledge-Base
+openclaw  # AI Coding Agent - see the OpenClaw page of HariSekhon/Knowledge-Base
 opendisk  # disk space analyzer, fast, light, nice diagram, easy keyboard navigation
 podman
 postman
