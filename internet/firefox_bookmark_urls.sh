@@ -72,14 +72,14 @@ elif [ $# -eq 1 ]; then
     folder_path="$1"
 fi
 
-profiles_dir="$HOME/.mozilla/firefox"
+profiles_dir_base="$HOME/.mozilla/firefox"
 
 if is_mac; then
-    profiles_dir="$HOME/Library/Application Support/Firefox/Profiles"
+    profiles_dir_base="$HOME/Library/Application Support/Firefox/Profiles"
 fi
 
 profile_dir="$(
-    find "$profiles_dir" \
+    find "$profiles_dir_base" \
         -maxdepth 1 \
         -type d \
         -name "$profile_glob" |
@@ -87,7 +87,7 @@ profile_dir="$(
 )"
 
 if [ -z "$profile_dir" ]; then
-    die "Firefox profile matching '$profile_glob' not found under: $profiles_dir"
+    die "Firefox profile matching '$profile_glob' not found under: $profiles_dir_base"
 fi
 
 bookmarks_db="$profile_dir/places.sqlite"
