@@ -1452,7 +1452,8 @@ See also [Knowledge Base notes for CI/CD](https://github.com/HariSekhon/Knowledg
 - `ai/prompts/` - reusable AI prompt templates
 - `ai_prompt_template.sh` - prints and clipboards an AI prompt from template for pasting straight into an
   [AI Agent](https://github.com/HariSekhon/Knowledge-Base/blob/main/ai-agents.md).
-  Injects full filepaths replacing `<FILENAMES>`, adds session name of template and file(s),
+  Injects full filepaths replacing `<FILE1>`, `<FILE2>` etc or all `<FILENAMES>`,
+  adds session name of template and file(s),
   and replaces any `<ENV_NAME>` placeholders with the contents of the corresponding `$NAME` environment variable
 - `openai_api.sh` - queries the [OpenAI](https://openai.com/) (ChatGPT) API with authentication
 - `ollama_agents_installed.sh` - lists all installed AI Agents supported by Ollama. Returns the names that can be used by the Ollama launch command. Written to make it easy to pick an available one if the user doesn't specify which agent to use in adjacent scripts
