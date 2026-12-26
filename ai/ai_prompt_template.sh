@@ -262,8 +262,8 @@ EOF
             exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
         }gex;
 
-        s{<FILE([A-Za-z_][A-Za-z0-9_]*)>}{
-            exists $filenames{$1} ? $filenames{$1} : die "Missing filename arg: $1\n"
+        s{<FILE([1-9][0-9]*)>}{
+            exists $filenames[$1] ? $filenames[$1] : die "Missing filename arg: $1\n"
         }gex;
 
         s/<FILENAMES>/$filenames/;
