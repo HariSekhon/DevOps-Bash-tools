@@ -215,10 +215,9 @@ completed_template="$(
     cat << EOF
 SESSION_NAME="$short_template ${file_basenames[*]:-$short_pwd}"
 
-Set the current conversation's title to exactly the value of SESSION_NAME.
+Set the current conversation's title to the complete quoted value of SESSION_NAME or as close to it as you can.
 You can use an increment of ' #<number>' if the session name is already taken.
-Do not generate any other alternative title or modify the supplied name in any other way.
-If you cannot rename the current session, explicitly report that limitation.
+If you cannot rename the current session, explicitly report that limitation and why.
 
 
 Instructions for this chat:
