@@ -47,9 +47,8 @@ get_github_repo(){
 }
 
 is_github_origin(){
-    git remote -v |
     # permitting generic domain regex for those self-hosting their own github enterprise servers
-    grep -Eq "^origin[[:space:]].+github\.[[:alnum:].-]+[/:]"
+    grep -Eq "^origin[[:space:]].+github\.[[:alnum:].-]+[/:]" < <(git remote -v)
 }
 
 is_github_fork(){
