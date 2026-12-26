@@ -146,11 +146,11 @@ is_git_hashref_short(){
 }
 
 git_commit_short_sha(){
-    git rev-parse --short HEAD
+    git rev-parse --short HEAD || die "ERROR: failed to find latest Git commit short sha, is $PWD a Git repo?"
 }
 
 current_branch(){
-    git rev-parse --abbrev-ref HEAD
+    git rev-parse --abbrev-ref HEAD || die "ERROR: failed to find current branch, is $PWD a Git repo?"
 }
 
 default_branch(){
