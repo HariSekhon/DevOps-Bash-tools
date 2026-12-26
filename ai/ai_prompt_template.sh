@@ -25,6 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Add prompt template locations here
 prompt_template_locations=(
     "$srcdir/prompts"
+    "$srcdir/../../ai/prompts"
+    "$srcdir/../../ai-configs/prompts"
 )
 
 # we also search the \$PATH as this is an easy way to find scripts to QA
@@ -51,7 +53,7 @@ Replaces any <ENV_NAME> placeholders with the contents of a corresponding \$NAME
 
 Searches for the fully qualified template and filename paths in \$PWD,
 then the following directories,
-then all directories in \$PATH (on the assumption we want QA code in our \$PATH):
+then all directories in \$PATH (on the assumption we want QA code scripts in our \$PATH):
 
 $(
     for dir in "${filename_locations[@]}"; do
@@ -92,7 +94,7 @@ See the HariSekhon/Knowledge-Base pages on AI and the best AI Agents I used this
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<template_substring> [<filename_substrings>]"
+usage_args="<template_substring> [<filename_substrings> -- <args>]"
 
 help_usage "$@"
 
@@ -167,11 +169,16 @@ file_basenames=()
 
 if [ $# -gt 0 ]; then
     for arg; do
+        if [ "$arg" = "--" ]; then
+            shift || :
+            break
+        fi
         timestamp "Looking for file matching search term: *${arg}*"
         filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${paths[@]}")"
         timestamp "Found file path: $filepath"
         quoted_filepaths+=( "\"$filepath\"" )
         file_basenames+=( "$( basename "$filepath" )" )
+        shift || :
     done
 fi
 echo >&2
@@ -184,7 +191,10 @@ timestamp "Replacing environment variables and then filenames in template"
 echo >&2
 echo >&2
 
-# this discards trailing blank lines
+# collect the template in a variable rather than piping it directly so that if there is a failure
+# a partial result is not copied to the system clipboard as we now error out
+# on <ENV_VAR> if $VAR is missing in the environment
+# discards trailing blank lines
 completed_template="$(
 
     # Strip template path and file extension to make session name shorter
@@ -215,21 +225,42 @@ Instructions for this chat:
 EOF
 
     # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
+    # and <ARGn> with position args
     perl -pe '
-        BEGIN { $filenames = shift @ARGV }
+        BEGIN {
+            @args = @ARGV[0..$#ARGV - 1];
+            $filenames = shift @ARGV;
+            while($#ARGV > 0){
+                shift @ARGV;
+            }
+        }
+
+        #print STDERR "ARGV: @ARGV\n";
+        #print STDERR "args: @args\n";
+        #print STDERR $args[1] . "\n";
+        #print STDERR $args[2] . "\n";
+
+        s{<ARG([1-9][0-9]*)>}{
+            # @args is being 1 indexed instead of zero indexed
+            #my $index = $1 - 1;
+            my $index = $1;
+            #my $value = defined $args[$index] ? $args[$index] : "UNDEF";
+            #print STDERR "DEBUG: Match $1 detected. Index required: $index. Value found: $value\n";
+            exists $args[$index] ? $args[$index] : die "Missing argument number $1 to this script\n"
+        }gex;
 
         s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
             exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
         }gex;
 
         s/<FILENAMES>/$filenames/;
-    ' -- "${quoted_filepaths[*]:-}" "$template"
+
+
+    ' -- "${quoted_filepaths[*]:-}" "$@" "$template"
 )"
 
 echo "$completed_template"
 
-# Don't copy a partial result to clipboard, only if we have completed the above successfully
-# as we now error out on <ENV_VAR> if $VAR is missing in the environment
 # <<< adds on trailing newline which is insignificant
 "$srcdir/../bin/copy_to_clipboard.sh" <<< "$completed_template"
 
@@ -238,4 +269,5 @@ echo >&2
 
 timestamp "AI prompt copied to clipboard for"
 timestamp "Template: $template"
+timestamp "Args: $*"
 timestamp "Files: ${quoted_filepaths[*]:-}"
