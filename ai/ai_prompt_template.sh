@@ -55,7 +55,7 @@ Uses simple substitution of tags like:
 - <ENV_NAME> - replaced with the value of the exported environment variable \$NAME
   eg. <ENV_PWD> is replaced with the contents of \$PWD
 
-Encountering a token for which no matching file, arg or environment variable is set causes an error.
+Encountering a token for which no matching file, arg or environment variable is set causes an error
 
 
 Written primarily for the AI prompts I keep here:
