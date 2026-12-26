@@ -51,6 +51,11 @@ adds session name of template and file(s) for clearer management in the session 
 Replaces any <ENV_NAME> placeholders with the contents of a corresponding \$NAME environment variable
 
 
+Written primarily for the AI prompts I keep here:
+
+    https://github.com/HariSekhon/AI-Configs/tree/main/prompts
+
+
 Searches for the fully qualified template and filename paths in \$PWD,
 then the following directories,
 then all directories in \$PATH (on the assumption we want QA code scripts in our \$PATH):
