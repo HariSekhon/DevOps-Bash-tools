@@ -222,6 +222,7 @@ If you cannot rename the current session, explicitly report that limitation and 
 
 Instructions for this chat:
 
+
 EOF
 
     # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
