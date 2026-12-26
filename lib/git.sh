@@ -88,7 +88,7 @@ git_repo_name_lowercase(){
 }
 
 git_root(){
-    git rev-parse --show-toplevel
+    git rev-parse --show-toplevel || die "ERROR: failed to determine Git root"
 }
 
 git_root_basedir(){
@@ -155,7 +155,8 @@ current_branch(){
 
 default_branch(){
     git remote show origin |
-    sed -n '/HEAD branch/ s/.\+:[[:space:]]\+//p'
+    sed -n '/HEAD branch/ s/.\+:[[:space:]]\+//p' ||
+    die "ERROR: failed to determin default branch - is $PWD in a Git repo?"
 }
 
 allbranches(){
