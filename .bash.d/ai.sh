@@ -23,7 +23,7 @@
 # want this expanded once up front
 # shellcheck disable=SC2139,SC2154
 alias ai="cd $bash_tools/ai"
-alias aic="ai_critique.sh"
+alias aic="cd $github/ai"
 alias aip="ai_prompt_template.sh"
 
 export AI_MODEL_NAME_DEFAULT="qwen4"
