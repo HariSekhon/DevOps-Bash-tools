@@ -154,8 +154,11 @@ current_branch(){
 }
 
 default_branch(){
-    git remote show origin |
-    sed -n '/HEAD branch/ s/.\+:[[:space:]]\+//p' ||
+    #git remote show origin |
+    #sed -n '/HEAD branch/ s/.\+:[[:space:]]\+//p' ||
+    # much faster
+    git symbolic-ref --short refs/remotes/origin/HEAD |
+    sed 's|^origin/||' ||
     die "ERROR: failed to determin default branch - is $PWD in a Git repo?"
 }
 
