@@ -45,10 +45,17 @@ done
 usage_description="
 Prints and clipboards an AI prompt from template for pasting straight into an AI Agent
 
-Injects full filepaths replacing <FILE1>, <FILE2> etc or all <FILENAMES> and
-adds session name of template and file(s) for clearer management in the session history
+Uses simple substitution of tags like:
 
-Replaces any <ENV_NAME> placeholders with the contents of a corresponding \$NAME environment variable
+- <FILENAMES> - all args passed before --
+- <FILE1>, <FILE2> .. <FILEn> - first, second or Nth file arg passed before --
+  These can be partial file basename substring matches
+  Find the code file from \$PATH or markdown template from a list of adjacent directories
+- <ARG1>, <ARG2> .. <ARGn> - first, second or Nth explicit arg passed after --
+- <ENV_NAME> - replaced with the value of the exported environment variable \$NAME
+  eg. <ENV_PWD> is replaced with the contents of \$PWD
+
+Encountering a token for which no matching file, arg or environment variable is set causes an error.
 
 
 Written primarily for the AI prompts I keep here:
