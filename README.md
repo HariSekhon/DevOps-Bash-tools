@@ -346,6 +346,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
   the exact same checksum for safety. Prompts to delete per file. To auto-accept deletions, do
   `yes | delete_duplicate_files.sh`. This is a fast way of cleaning up your `~/Downloads` directory and can be put your
   user crontab
+- `desktop_notify.sh` - sends a desktop notification in a portable way by detecting the operating system. and calling the right notifier. Only supports macOS at this time
 - `diff_line_threshold.sh` - compares two files vs a line count diff threshold to determine if they are radically different. Used to avoid overwriting files which are not mere updates but completely different files
 - `disk_speed_read_sequential_dd.sh` - runs a sequential read speed test from the given file using dd and bypassing filesystem cache for a more accurate test
 - `disk_speed_read_random_dd.sh` - runs a random I/O read speed test from the given file using dd and bypassing filesystem cache for a more accurate test
@@ -430,7 +431,7 @@ Mac automation scripts to automate the Mac UI and settings
 
 `bin/` directory:
 
-- `emptytrash.sh` - empties the Trash portably on Linux and Mac. On Mac, combine with a post-run of `mac_delete_local_snapshots.sh` to ensure space is reclaimed
+- `macnotify.sh` - generates a macOS Desktop temporary pop-up notification in the top right corner. Useful to call from scripts to notify you of actions such as a scheduled backup run or. awaiting a user input such as verifying a Git commit review or Git push review
 - `mac_diff_settings.sh` - takes before and after snapshots of UI setting changes and diffs them to make it easy to find `defaults` keys to add to `setup/mac_settings.sh` to save settings
 - `mac_restore_file.sh` - checks all the backup mount points for the latest backup that has a given file and then restores it
 - `mac_backup_du_in_progress.sh` - find large files in the currently in-progress Time Machine backup to find out what is taking so long and racking up so many more GB of changes than you expect. This helps discover large but unnecessary files that you might want to exclude using the adjacent script `mac_backup_exclude_paths.sh`
@@ -444,9 +445,6 @@ Mac automation scripts to automate the Mac UI and settings
 - `mac_delete_local_snapshots.sh` - deletes local macOS snapshots to free up disk space. When there is a substantial discrepancy between what the `df -h` command and the Finder UI shows, this is often the cause. Recommended to first run `emptytrash.sh`
 - `mac_terminal_to_stdout.sh` - dumps the macOS Terminal frontmost window contents to stdout. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 - `mac_terminal_to_clipboard.sh` - dumps the mac Terminal frontmost window contents to the clipboard for debug paste sharing. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
-- `copy_to_clipboard.sh` - copies stdin or string arg to system clipboard on Linux or Mac
-- `paste_from_clipboard.sh` - pastes from system clipboard to stdout on Linux or Mac
-- `paste_from_clipboard_upon_changes.sh` - pastes from system clipboard to stdout on Linux or Mac whenever the clipboard changes
 - `paste_diff_settings.sh` - takes snapshots of before and after clipboard changes and diffs them to show config changes. Useful to figure out how to backport UI generated changes that are exportable to a global Config-as-Code such as in Jenkins JCasC
 
 `applescript/` directory:
