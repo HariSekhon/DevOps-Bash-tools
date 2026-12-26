@@ -415,3 +415,4 @@ alias menu=mymenu
 alias mpvd="MPV_DELETE_ON_EOF=1 mpv --speed=2"
 
 alias kbpage='kb_page.sh'
+alias trav='cd ~/github/knowledge/travel'
