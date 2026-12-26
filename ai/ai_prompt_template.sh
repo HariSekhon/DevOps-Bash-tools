@@ -164,7 +164,7 @@ while read -r path; do
     paths+=("$path")
 done <<< "$paths_string"
 
-quoted_filepaths=()
+quoted_filepaths=""
 file_basenames=()
 
 if [ $# -gt 0 ]; then
@@ -176,7 +176,7 @@ if [ $# -gt 0 ]; then
         timestamp "Looking for file matching search term: *${arg}*"
         filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${paths[@]}")"
         timestamp "Found file path: $filepath"
-        quoted_filepaths+=( "\"$filepath\"" )
+        quoted_filepaths+=$'\t'"\"$filepath\""
         file_basenames+=( "$( basename "$filepath" )" )
         shift || :
     done
@@ -231,22 +231,30 @@ EOF
         BEGIN {
             @args = @ARGV[0..$#ARGV - 1];
             $filenames = shift @ARGV;
+            @filenames = split(/\t/, $filenames);
             while($#ARGV > 0){
                 shift @ARGV;
             }
         }
 
-        #print STDERR "ARGV: @ARGV\n";
-        #print STDERR "args: @args\n";
-        #print STDERR $args[1] . "\n";
-        #print STDERR $args[2] . "\n";
+        if ($ENV{"DEBUG"}){
+            print STDERR "ARGV: @ARGV\n";
+            print STDERR "args: @args\n";
+            print STDERR "filenames: @filenames\n";
+            print STDERR $args[1] . "\n";
+            print STDERR $args[2] . "\n";
+            print STDERR $filenames[1] . "\n";
+            print STDERR $filenames[2] . "\n";
+        }
 
         s{<ARG([1-9][0-9]*)>}{
             # @args is being 1 indexed instead of zero indexed
             #my $index = $1 - 1;
             my $index = $1;
-            #my $value = defined $args[$index] ? $args[$index] : "UNDEF";
-            #print STDERR "DEBUG: Match $1 detected. Index required: $index. Value found: $value\n";
+            if ($ENV{"DEBUG"}){
+                my $value = defined $args[$index] ? $args[$index] : "UNDEF";
+                print STDERR "DEBUG: Match $1 detected. Index required: $index. Value found: $value\n";
+            }
             exists $args[$index] ? $args[$index] : die "Missing argument number $1 to this script\n"
         }gex;
 
@@ -254,10 +262,14 @@ EOF
             exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
         }gex;
 
+        s{<FILE([A-Za-z_][A-Za-z0-9_]*)>}{
+            exists $filenames{$1} ? $filenames{$1} : die "Missing filename arg: $1\n"
+        }gex;
+
         s/<FILENAMES>/$filenames/;
 
 
-    ' -- "${quoted_filepaths[*]:-}" "$@" "$template"
+    ' -- "${quoted_filepaths:-}" "$@" "$template"
 )"
 
 echo "$completed_template"
