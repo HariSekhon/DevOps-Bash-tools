@@ -8,7 +8,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback to help steer this or other code I publish
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
@@ -27,7 +28,7 @@ bash_tools="${bash_tools:-$(dirname "${BASH_SOURCE[0]}")/..}"
 type git_repo &>/dev/null || . "$bash_tools/.bash.d/git.sh"
 type browse &>/dev/null || . "$bash_tools/.bash.d/network.sh"
 
-alias trav='travis_browse'
+#alias trav='travis_browse'
 
 travis_browse(){
     local repo
