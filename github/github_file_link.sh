@@ -34,9 +34,6 @@ Quick prints the GitHub URL to a file in the path by finding its repo under ~/gi
 and then constructing the URL to it from the repo remote GitHub origin, printing and
 copying it to clipboard for fast pasting
 
-You can combine this with the adjacent script ../github/github_url_to_raw_url.sh
-to then extract the raw code if wanted
-
 
 Requires GitHub CLI to be in the \$PATH
 "
