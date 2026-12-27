@@ -54,4 +54,3 @@ sed '
     s|/blob/[^/]*/| |;
 ' <<< "[$github_url]($github_url)" |
 tee >("$srcdir/../bin/copy_to_clipboard.sh")
-echo
