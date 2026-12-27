@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
-#  args: ai_prompt_template.sh
+#  args: kb_script.sh
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-27 03:35:47 +0800 (Sun, 27 Dec 2026)
