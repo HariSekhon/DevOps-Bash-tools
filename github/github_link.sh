@@ -33,9 +33,6 @@ usage_description="
 Quick prints the GitHub URL to a file or directory in the path by finding its repo under ~/git or ~/github
 and then constructing the URL to it from the repo remote GitHub origin, printing and copying it to clipboard
 for fast pasting
-
-
-Requires GitHub CLI to be in the \$PATH
 "
 
 # used by usage() in lib/utils.sh
