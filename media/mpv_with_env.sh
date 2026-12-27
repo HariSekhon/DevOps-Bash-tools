@@ -43,7 +43,7 @@ Written to be used as a macOS QuickAction as documented in HariSekhon/Knowledge-
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md#quick-actions
 
-Logs to /tmp/mpv_with_env.log for debugging since it runs as a hidden script with no UI output
+Logs to $LOGFILE for debugging since it runs as a hidden script with no UI output
 when called as a macOS Quick Action
 "
 
