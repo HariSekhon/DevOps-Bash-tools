@@ -43,8 +43,8 @@ Written to be used as a macOS QuickAction as documented in HariSekhon/Knowledge-
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md#quick-actions
 
-Logs to $LOGFILE for debugging since it runs as a hidden script with no UI output
-when called as a macOS Quick Action
+Logs to $LOGFILE for debugging
+since it runs as a hidden script with no UI output when called as a macOS Quick Action
 "
 
 # used by usage() in lib/utils.sh
