@@ -53,6 +53,9 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+# on macOS mpv is installed here but it's not in the default Quick Actions $PATH
+export PATH+=":/opt/homebrew/bin"
+
 {
 for filename; do
     timestamp "Entering directory of video: $filename"
