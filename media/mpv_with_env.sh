@@ -61,8 +61,10 @@ for filename; do
     timestamp "Entering directory of video: $filename"
     pushd "$(dirname "$filename")"
     echo
-    timestamp "Running direnv allow"
+    timestamp "Running: direnv allow"
     direnv allow || :
+    timestamp "Running eval of: direnv export bash"
+    eval "$(direnv export bash)" || :
     echo
     timestamp "Running MPV against video file: $filename"
     mpv "${filename##*/}"
