@@ -346,7 +346,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
   the exact same checksum for safety. Prompts to delete per file. To auto-accept deletions, do
   `yes | delete_duplicate_files.sh`. This is a fast way of cleaning up your `~/Downloads` directory and can be put your
   user crontab
-- `desktop_notify.sh` - sends a desktop notification in a portable way by detecting the operating system. and calling the right notifier. Only supports macOS at this time
+- `desktop_notify.sh` - sends a desktop notification in a portable way by detecting the operating system and calling the right notifier. Only supports macOS at this time
 - `diff_line_threshold.sh` - compares two files vs a line count diff threshold to determine if they are radically different. Used to avoid overwriting files which are not mere updates but completely different files
 - `disk_speed_read_sequential_dd.sh` - runs a sequential read speed test from the given file using dd and bypassing filesystem cache for a more accurate test
 - `disk_speed_read_random_dd.sh` - runs a random I/O read speed test from the given file using dd and bypassing filesystem cache for a more accurate test
