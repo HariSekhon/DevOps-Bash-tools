@@ -32,7 +32,7 @@ copying it to clipboard for fast pasting
 
 Uses adjacent script:
 
-    github_file_link.sh
+    ../github/github_file_link.sh
 
 Requires GitHub CLI to be in the \$PATH
 "
@@ -47,7 +47,7 @@ num_args 1 "$@"
 
 filepath_substring="$1"
 
-github_url="$("github_file_link.sh" "$filepath_substring")"
+github_url="$("$srcdir/../github/github_file_link.sh" "$filepath_substring")"
 
 sed '
     s|https://github.com/|:octocat: |;
