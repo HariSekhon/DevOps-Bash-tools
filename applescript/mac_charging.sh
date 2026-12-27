@@ -30,7 +30,7 @@ Requires Charging to be Yes, and Wattage to be 45W+ otherwise exits with an erro
 
 Uses the adjacent script:
 
-    mac_charging.sh
+    mac_charging_stats.sh
 "
 
 # used by usage() in lib/utils.sh
