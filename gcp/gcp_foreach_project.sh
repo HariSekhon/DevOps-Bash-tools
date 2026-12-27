@@ -77,7 +77,7 @@ i=0
 while read -r project_id project_name; do
     (( i += 1 ))
     echo "# ============================================================================ #" >&2
-    echo "# ($i/$total_projects) GCP Project ID = $project_id -- Name = $project_name" >&2
+    echo "# ($i/$total_projects)  GCP Project ID = $project_id -- Name = $project_name" >&2
     echo "# ============================================================================ #" >&2
     # XXX: this would cause a concurrency race condition bug between other scripts and sessions that could be dangerous
     #gcloud config set project "$project_id"
