@@ -437,6 +437,7 @@ Mac automation scripts to automate the Mac UI and settings
 - `mac_backup_exclude_paths.sh` - excludes many common large caches, docker and VM paths from macOS Time Machine backups
 - `mac_backup_find_excluded_paths.sh` - does a deep search for macOS Time Machine excluded backup paths on file/folder attributes. See [HariSekhon/Knowledge-Base Mac page](https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md#time-machine) for why
 - `mac_charging.sh` - checks if the Mac is charging. Requires Charging to be Yes, and Wattage to be 45W+ otherwise exits with an error. See also the [HariSekhon/Hammerspoon](https://github.com/HariSekhon/Hammerspoon) automated monitoring with desktop notifications
+- `mac_charging_stats.sh` - outputs the Mac charging status and charging Watts, used by `mac_charging.sh` above
 - `mac_command_return_to_current_window.sh` - runs a Mac command that opens a window and then switches back to the original foreground window
 - `mac_find_intel_apps.sh` - finds Intel-based apps that will not work in macOS 28 onwards due to the removal of the Rosetta translation layer
 - `mac_gif_preview.sh` - opens Gif in the Mac Finder file viewer preview because the Preview app doesn't show the animation
