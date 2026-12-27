@@ -47,7 +47,7 @@ num_args 1 "$@"
 
 filepath_substring="$1"
 
-github_url="$("kb_file.sh" "$filepath_substring")"
+github_url="$("github_file_link.sh" "$filepath_substring")"
 
 sed '
     s|https://github.com/|:octocat: |;
