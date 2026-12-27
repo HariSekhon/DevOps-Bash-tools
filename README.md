@@ -439,6 +439,7 @@ Mac automation scripts to automate the Mac UI and settings
 - `mac_charging.sh` - checks if the Mac is charging. Requires Charging to be Yes, and Wattage to be 45W+ otherwise exits with an error. See also the [HariSekhon/Hammerspoon](https://github.com/HariSekhon/Hammerspoon) automated monitoring with desktop notifications
 - `mac_command_return_to_current_window.sh` - runs a Mac command that opens a window and then switches back to the original foreground window
 - `mac_find_intel_apps.sh` - finds Intel-based apps that will not work in macOS 28 onwards due to the removal of the Rosetta translation layer
+- `mac_gif_preview.sh` - opens Gif in the Mac Finder file viewer preview because the Preview app doesn't show the animation
 - `mac_rmdir.sh` - safely delete a directory on Mac only if it is empty of actual data, by first removing macOS hidden metadata files and dirs such as `.fseventsd/`, `.Spotlight-V100/` and `.DS_Store` - straight `rmdir` fails otherwise
 - `mac_iso_to_usb.sh` - converts a given ISO file to a USB bootable image and burns it onto a given or detected inserted USB drive
 - `mac_ramdisk.sh` - creates a mac ramdisk of given MB size. Useful for performance, or even testing disk write scripts such as `disk_speed_write_*.sh` without wearing out your SSD
