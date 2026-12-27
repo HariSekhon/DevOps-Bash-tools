@@ -63,7 +63,7 @@ tr '\n' ' ' |
 # In order to not remove the common etc. midway through sentences I double dot it up front to balance it out
 # Finally remove trailing period and whatspace I don't use in README.md bullet points
 sed '
-   s/etc. \([a-z]\)/etc.. \1/;
+   s/etc\. \([a-z]\)/etc.. \1/;
    s/\. \([a-z]\)/ \1/g;
 ' |
 if [ "$clipboard" = 1 ]; then
