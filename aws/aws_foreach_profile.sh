@@ -73,7 +73,7 @@ i=0
 while read -r profile; do
     (( i += 1 ))
     echo "# ============================================================================ #" >&2
-    echo "# ($i/$total_profiles) AWS profile = $profile" >&2
+    echo "# ($i/$total_profiles)  AWS profile = $profile" >&2
     echo "# ============================================================================ #" >&2
     export AWS_PROFILE="$profile"
     cmd=("$@")
