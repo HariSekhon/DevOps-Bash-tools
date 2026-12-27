@@ -30,9 +30,9 @@ $HOME/git
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Quick prints the GitHub URL to a file in the path by finding its repo under ~/git or ~/github
-and then constructing the URL to it from the repo remote GitHub origin, printing and
-copying it to clipboard for fast pasting
+Quick prints the GitHub URL to a file or directory in the path by finding its repo under ~/git or ~/github
+and then constructing the URL to it from the repo remote GitHub origin, printing and copying it to clipboard
+for fast pasting
 
 
 Requires GitHub CLI to be in the \$PATH
@@ -40,33 +40,25 @@ Requires GitHub CLI to be in the \$PATH
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<filepath_substring>"
+usage_args="<path_substring>"
 
 help_usage "$@"
 
 num_args 1 "$@"
 
-filepath_substring="$1"
+path_substring="$1"
 
-find_filepath(){
+find_path(){
     local search_term="$1"
     shift || :
     # search for exact dir + file name first because it's cheaper and faster
     while read -r dir; do
-        [ -z "$dir" ] && continue
-        if [ -x "$dir/$search_term" ]; then
-            readlink -f "$dir/$search_term"
-            return 0
-        fi
-    done < <(sed '/^[[:space:]]*$/d' <<< "$search_bases")
-    # fall back to substring search
-    while read -r dir; do
         local result
         result="$(
             # silence some \$PATH we might not have permission to read eg. /usr/sbin
-            find "$dir" -maxdepth 4 -type f -path "*${search_term}*" 2>/dev/null |
+            find "$dir" -maxdepth 4 -type d -path "*${search_term}*" -o \
+                                    -type f -path "*${search_term}*" 2>/dev/null |
             sed '
-                /\/\.[^\/]*$/d;
                 /\.swp$/d;
                 /#$/d;
             ' |
@@ -83,14 +75,14 @@ find_filepath(){
     die "FAILED to find matching file: $search_term"
 }
 
-file_path="$(find_filepath "$filepath_substring")"
-file_dir="$(dirname "$file_path")"
-file_basename="${file_path##*/}"
+path="$(find_path "$path_substring")"
+dir="$(dirname "$path")"
+basename="${path##*/}"
 
-cd "$file_dir"
+cd "$dir"
 
 if ! is_in_git_repo; then
-    die "ERROR: $file_dir is not in a Git repo"
+    die "ERROR: $dir is not in a Git repo"
 fi
 
 #github_repo_url="$(gh repo view --json url --jq .url)" ||
@@ -104,13 +96,13 @@ default_branch="$(default_branch)"
 
 git_root="$(git_root)"
 
-file_path_from_git_root="${file_path#"$git_root"}"
-file_path_from_git_root="${file_path_from_git_root##/}"
+path_from_git_root="${path#"$git_root"}"
+path_from_git_root="${path_from_git_root##/}"
 
-if ! is_file_tracked_in_git "${file_basename}"; then
-    die "ERROR: file '$file_basename' is not tracked in Git"
+if ! is_file_tracked_in_git "${basename}"; then
+    die "ERROR: file '$basename' is not tracked in Git"
 fi
 
-echo -n "https://github.com/$github_repo/blob/$default_branch/$file_path_from_git_root" |
+echo -n "https://github.com/$github_repo/blob/$default_branch/$path_from_git_root" |
 tee >("$srcdir/../bin/copy_to_clipboard.sh")
 echo
