@@ -112,7 +112,7 @@ export PASSWORD="${SOLR_PASSWORD:-}"
 export TOKEN="${SOLR_TOKEN:-${TOKEN:-}}"
 
 if not_blank "$PASSWORD" || not_blank "$TOKEN"; then
-    "$srcdir/curl_auth.sh" "$url" ${CURL_OPTS:+"${CURL_OPTS[@]}"} "$@"
+    "$srcdir/../bin/curl_auth.sh" "$url" ${CURL_OPTS:+"${CURL_OPTS[@]}"} "$@"
 else
     # CURL_OPTS adds -H 'Accept: application/json' -H 'Content-Type: application/json' and other defaults from lib/utils.sh
     curl "$url" ${CURL_OPTS:+"${CURL_OPTS[@]}"}  "$@"

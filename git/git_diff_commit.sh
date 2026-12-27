@@ -60,7 +60,7 @@ resolve_symlinks(){
     if is_mac; then
         readlink=greadlink
         if ! type -P greadlink >&/dev/null; then
-            "$srcdir/../packages/brew_install_package.sh" coreutils  # for greadlink
+            "$srcdir/../packages/brew_install_packages.sh" coreutils  # for greadlink
         fi
     fi
     for x in "$@"; do

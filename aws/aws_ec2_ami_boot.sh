@@ -185,7 +185,7 @@ if ! is_blank "$instance_profile"; then
     fi
 fi
 
-"$srcdir/aws_ec2_wait_for_instance_ready.sh" "$instance_id"
+"$srcdir/aws_ec2_instance_wait_for_ready.sh" "$instance_id"
 
 timestamp "EC2 instance running: $instance_name"
 echo "$instance_id"

@@ -79,5 +79,5 @@ for arg in "$@"; do
         die "Failed to find generated image for: $filename"
     fi
     timestamp "Opening: $generated_image"
-    "$srcdir/imageopen.sh" "$generated_image"
+    "$srcdir/../media/imageopen.sh" "$generated_image"
 done
