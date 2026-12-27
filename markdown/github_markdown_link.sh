@@ -52,6 +52,6 @@ github_url="$("kb_file.sh" "$filepath_substring")"
 sed '
     s|https://github.com/|:octocat: |;
     s|/blob/[^/]*/| |;
-' <<< "$github_url" |
+' <<< "[$github_url]($github_url)" |
 tee >("$srcdir/../bin/copy_to_clipboard.sh")
 echo
