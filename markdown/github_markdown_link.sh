@@ -33,8 +33,6 @@ for fast pasting
 Uses adjacent script:
 
     ../github/github_link.sh
-
-Requires GitHub CLI to be in the \$PATH
 "
 
 # used by usage() in lib/utils.sh
