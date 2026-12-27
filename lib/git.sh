@@ -159,7 +159,7 @@ default_branch(){
     # much faster
     git symbolic-ref --short refs/remotes/origin/HEAD |
     sed 's|^origin/||' ||
-    die "ERROR: failed to determin default branch - is $PWD in a Git repo?"
+    die "ERROR: failed to determine default branch - is $PWD in a Git repo?"
 }
 
 allbranches(){
