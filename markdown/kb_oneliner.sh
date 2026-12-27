@@ -64,7 +64,10 @@ fi
     # so it'll never match this unicode char
     perl -0777 -pe 's/\n\n\n.*//s' |
     "$srcdir/../bin/oneline.sh" |
-    sed 's/^[[:upper:]]/\L&/'
+    sed '
+        s/^[[:upper:]]/\L&/;
+        s/\.[[:space:]]*$//;
+    '
 } |
 tee >("$srcdir/../bin/copy_to_clipboard.sh")
 echo
