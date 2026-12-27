@@ -24,7 +24,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Opens Gif in the Mac Finder file viewer preview because the Preview app doesn't show the animation
 
-You can also open it in a web browser to render the animation if you prefer:
+
+You can also open it in a web browser to render the animation if you prefer, it's just heavier:
 
     open -a Safari \"\$file\"
 
