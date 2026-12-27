@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #  vim:ts=4:sts=4:sw=4:et
-#  args: <<< $'line1\nline2\nline3'
+#  args: <<< $'line1\nline2 etc.\nline3\nNew\nsentence'
 #
 #  Author: Hari Sekhon
 #  Date: 2026-12-08 20:19:55 +0700 (Tue, 08 Dec 2026)
@@ -59,7 +59,13 @@ sed '/^[[:space:]]*$/d' |
 sed 's/\([^\.,]\)$/\1./g' |
 # collapse lines
 tr '\n' ' ' |
-sed 's/\.[[:space:]]*$//' |
+# Removes periods where the next line starts in lowercase indicating it was a line continuation and not a new sentence
+# In order to not remove the common etc. midway through sentences I double dot it up front to balance it out
+# Finally remove trailing period and whatspace I don't use in
+sed '
+   s/etc. \([a-z]\)/etc.. \1/;
+   s/\. \([a-z]\)/ \1/g;
+' |
 if [ "$clipboard" = 1 ]; then
     copy_to_clipboard.sh
 else
