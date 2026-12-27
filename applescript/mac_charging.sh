@@ -47,7 +47,7 @@ if ! is_int "$min_watts"; then
     usage "Invalid watts argument given, must be an integer: $min_watts"
 fi
 
-output="$("$srcdir/mac_charging.sh")"
+output="$("$srcdir/mac_charging_stats.sh")"
 
 echo "$output"
 echo
