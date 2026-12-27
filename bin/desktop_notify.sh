@@ -28,6 +28,7 @@ and calling the right notifier
 
 Only supports macOS at this time
 
+
 Usees adjacent script:
 
     ../applescript/macnotify.sh
