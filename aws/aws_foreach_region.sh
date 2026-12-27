@@ -92,7 +92,7 @@ i=0
 while read -r region; do
     (( i += 1 ))
     echo "# ============================================================================ #" >&2
-    echo "# ($i/$total_regions) AWS region = $region" >&2
+    echo "# ($i/$total_regions)  AWS region = $region" >&2
     echo "# ============================================================================ #" >&2
     export AWS_DEFAULT_REGION="$region"
     export AWS_REGION="$region"
