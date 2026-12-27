@@ -1155,6 +1155,7 @@ See also [Knowledge Base notes for Hadoop](https://github.com/HariSekhon/Knowled
   - `github_user_repos_forks.sh` - fetches the total number of forks for all original source public repos for a given user
   - `github_user_repos_count.sh` - fetches the total number of original source public repos for a given username
   - `github_user_followers.sh` - fetches the number of followers for a given username
+  - `github_file_link.sh` - quick prints the GitHub URL to a file in the path by finding its repo under ~/git or ~/github and then constructing the URL to it from the repo remote GitHub origin, printing and copying it to clipboard for fast pasting
   - `github_url_to_raw_url.sh` - converts a given GitHub file URL to the raw content URL for other scripts to pull the raw code or markdown. If a local filename is passed then extracts the first GitHub file URL from its contents
   - `github_url_clipboard.sh` - copies a GitHub URL file's contents to the system clipboard, converting the URL to a raw GitHub content URL where necessary using `github_url_to_raw_url.sh`
 - `gitlab/*.sh` - [GitLab](https://gitlab.com/) API scripts:
