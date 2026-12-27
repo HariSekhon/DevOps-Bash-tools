@@ -32,7 +32,7 @@ copying it to clipboard for fast pasting
 
 Uses adjacent script:
 
-    kb_file.sh
+    github_file_link.sh
 
 Requires GitHub CLI to be in the \$PATH
 "
