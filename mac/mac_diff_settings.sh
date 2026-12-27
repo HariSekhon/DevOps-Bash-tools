@@ -24,7 +24,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Takes snapshots of before and after a settings change to find which 'defaults write' settings
 
-to use in $srcdir/../settings/mac_settings.sh
+to use in $srcdir/../setup/mac_settings.sh
 
 Takes an initial snapshot to /tmp
 

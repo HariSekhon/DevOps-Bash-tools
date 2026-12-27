@@ -65,7 +65,7 @@ clearspace(){
     echo
     emptytrash.sh &&
     echo &&
-    mac_delete_local_snapshots.sh
+    "$bash_tools/mac/mac_delete_local_snapshots.sh"
 }
 alias clsp=clearspace
 

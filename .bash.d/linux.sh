@@ -48,7 +48,7 @@ open(){
 clearspace(){
     emptytrash.sh ## &&
     # TODO: add Linux snapshot removal if necessary to ensure space reclaim
-    #mac_delete_local_snapshots.sh
+    #"$bash_tools/mac/mac_delete_local_snapshots.sh"
 }
 alias clsp=clearspace
 

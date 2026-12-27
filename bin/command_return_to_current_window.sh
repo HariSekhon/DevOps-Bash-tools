@@ -35,7 +35,7 @@ help_usage "$@"
 min_args 1 "$@"
 
 if is_mac; then
-    "$srcdir/mac_command_return_to_current_window.sh"
+    "$srcdir/../mac/mac_command_return_to_current_window.sh"
 elif is_linux; then
     "$srcdir/linux_command_return_to_current_window.sh"
 else

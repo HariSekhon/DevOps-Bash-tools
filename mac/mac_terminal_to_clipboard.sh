@@ -46,10 +46,10 @@ help_usage "$@"
 
 "$srcdir/mac_terminal_to_stdout.sh" "$@" |
 if [ "${NO_ANONYMIZE:-}" = 1 ];  then
-    "$srcdir/anonymize.sh"
+    "$srcdir/../bin/anonymize.sh"
 else
     cat
 fi |
-"$srcdir/copy_to_clipboard.sh"
+"$srcdir/../bin/copy_to_clipboard.sh"
 
 timestamp "Copied macOS Terminal contents to Clipboard"
