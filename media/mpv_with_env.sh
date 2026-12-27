@@ -30,9 +30,9 @@ we run with all the video's local environment settings
 
 This picks up environment variables that trigger MPV scripts such as
 auto-deleting downloaded YouTube videos after they've been watching once to completion
-because I am never to rewatch them
+because I am never going to rewatch them
 
-The MPV code which is trigger for all the customizations and auto-deletion of YouTube videos
+The MPV code which is triggered by the custom environment variables including auto-deletion of YouTube videos
 can be found in the HariSekhon/MPV-Scripts repo here:
 
     https://github.com/HariSekhon/MPV-Scripts
