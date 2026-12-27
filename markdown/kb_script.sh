@@ -25,7 +25,7 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Quick prints the GitHub URL to a script in the path by finding its repo from \$PATH
-and then constructing the URL to it from the repos's remote GitHub origin, printing and
+and then constructing the URL to it from the repo's remote GitHub origin, printing and
 copying it to clipboard for fast pasting
 
 You can combine this with the adjacent script ../github/github_url_to_raw_url.sh
