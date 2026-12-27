@@ -61,7 +61,7 @@ sed 's/\([^\.,]\)$/\1./g' |
 tr '\n' ' ' |
 # Removes periods where the next line starts in lowercase indicating it was a line continuation and not a new sentence
 # In order to not remove the common etc. midway through sentences I double dot it up front to balance it out
-# Finally remove trailing period and whatspace I don't use in
+# Finally remove trailing period and whatspace I don't use in README.md bullet points
 sed '
    s/etc. \([a-z]\)/etc.. \1/;
    s/\. \([a-z]\)/ \1/g;
