@@ -21,6 +21,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/utils.sh"
 
+LOGFILE=~/Library/Logs/mpv_with_env.log
+
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Runs MPV video player against each of the video file args given
@@ -56,6 +58,8 @@ min_args 1 "$@"
 # on macOS mpv is installed here but it's not in the default Quick Actions $PATH
 export PATH+=":/opt/homebrew/bin"
 
+mkdir -pv "$(dirname "$LOGFILE")"
+
 {
 for filename; do
     timestamp "Entering directory of video: $filename"
@@ -75,4 +79,4 @@ for filename; do
     echo
 done
 } |
-tee /tmp/mpv_with_env.log
+tee "$LOGFILE"
