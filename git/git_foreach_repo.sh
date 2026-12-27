@@ -90,6 +90,8 @@ else
     )"
 fi
 
+total_repos="$(tr ' ' '\n' <<< "$repolist" | sed '/^[[:space:]]*$/d' | grep -c .)"
+
 execute_repo(){
     local owner_repo="$1"
     shift || :
@@ -118,7 +120,7 @@ execute_repo(){
     repo_dir="$PWD"
     if [ -z "${GIT_FOREACH_REPO_NO_HEADERS:-}" ]; then
         echo "# ============================================================================ #" >&2
-        echo "# $owner_repo - $repo_dir" >&2
+        echo "# ($i/$total_repos)  $owner_repo - $repo_dir" >&2
         echo "# ============================================================================ #" >&2
     fi
     cmd=("${cmd[@]//\{owner\}/$owner}")
@@ -137,6 +139,9 @@ execute_repo(){
     fi
 }
 
+i=0
+
 for repo in $repolist; do
+    (( i += 1 ))
     execute_repo "$repo" "$@"
 done
