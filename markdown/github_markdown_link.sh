@@ -25,14 +25,14 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # one per line for parsing further down
 # shellcheck disable=SC2034,SC2154
 usage_description="
-Quick prints the markdown link to a GitHub file by finding its repo under ~/git or ~/github
-and then constructing the URL to it from the repo remote GitHub origin, printing and
-copying it to clipboard for fast pasting
+Quick prints the markdown link to a GitHub file or directory by finding its repo under ~/git or ~/github
+and then constructing the URL to it from the repo remote GitHub origin, printing and copying it to clipboard
+for fast pasting
 
 
 Uses adjacent script:
 
-    ../github/github_file_link.sh
+    ../github/github_link.sh
 
 Requires GitHub CLI to be in the \$PATH
 "
@@ -45,9 +45,9 @@ help_usage "$@"
 
 num_args 1 "$@"
 
-filepath_substring="$1"
+path_substring="$1"
 
-github_url="$("$srcdir/../github/github_file_link.sh" "$filepath_substring")"
+github_url="$("$srcdir/../github/github_link.sh" "$path_substring")"
 
 sed '
     s|https://github.com/|:octocat: |;
