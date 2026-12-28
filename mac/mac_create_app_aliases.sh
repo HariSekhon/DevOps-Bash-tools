@@ -22,6 +22,12 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1090,SC1091
 . "$srcdir/lib/utils.sh"
 
+paths=(
+    /Applications
+    /System/Applications
+    /System/Applications/Utilities
+)
+
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Creates Application aliases in the current directory for all apps given as args
@@ -32,7 +38,9 @@ Useful to quickly create a Dock Folder as described in HariSekhon/Knowledge-Base
 
 Uses AppleScript
 
-Each app must exist under /Applications
+Each app must exist under one of:
+
+$(tr '[:space:]' '\n' <<< "${paths[*]}")
 "
 
 # used by usage() in lib/utils.sh
@@ -46,17 +54,26 @@ min_args 1 "$@"
 # pre-flight check that each app exists
 for app; do
     app="${app%.app}"
-    if ! [ -e "/Applications/$app.app" ]; then
-        die "Application not found under /Applications: $app"
-    fi
+    for path in "${paths[@]}"; do
+        if [ -e "$path/$app.app" ]; then
+            continue 2
+        fi
+    done
+    die "Application not found under /Applications or /System/Applications or /System/Applications/Utilities: $app"
 done
 
 timestamp "Creating App Aliases in folder: $PWD"
 echo >&2
 for app; do
     app="${app%.app}"
+    for path in "${paths[@]}"; do
+        if [ -e "$path/$app.app" ]; then
+            app="$path/$app.app"
+            break
+        fi
+    done
     timestamp "Creating App Alias for: $app"
-    osascript - "$PWD" "/Applications/$app.app" <<APPLESCRIPT
+    osascript - "$PWD" "$app" <<APPLESCRIPT
     on run argv
         set destinationFolder to POSIX file (item 1 of argv) as alias
         set appFile to POSIX file (item 2 of argv) as alias
