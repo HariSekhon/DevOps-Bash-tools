@@ -24,6 +24,10 @@
 # this is sourced in .bashrc before .bash.d/*.sh because add_PATH() is used extensively everywhere to deduplicate
 # $PATHs across disparate code and also reloads before it gets to this point in the .bash.d/*.sh lexically ordered list
 
+# expand now
+# shellcheck disable=SC2139
+alias repath="unset PATHS_SET; source ${BASH_SOURCE[0]}"
+
 if type add_PATH &>/dev/null && [ -n "${PATHS_SET:-}" ]; then
     return
 fi
