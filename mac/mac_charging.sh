@@ -52,7 +52,8 @@ output="$("$srcdir/mac_charging_stats.sh")"
 echo "$output"
 echo
 
-if ! grep -Fxq "Charging: Yes" <<< "$output"; then
+if ! grep -Fxq "Charging: Yes" <<< "$output" &&
+   ! grep -Fxq 'State of Charge (%): 100' <<< "$output"; then
     die "WARNING: Mac is not charging!"
 fi
 
