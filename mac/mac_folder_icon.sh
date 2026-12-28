@@ -25,11 +25,15 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC2034,SC2154
 usage_description="
 Sets the folder icon to be the icon of the given app using Swift
+
+Useful to easily customize the icon of a Dock folder described in HariSekhon/Knowledge-Base's Mac page:
+
+    https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md
 "
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<folder> <app>"
+usage_args="</path/to/folder> </Applications/NAME.app>"
 
 help_usage "$@"
 
