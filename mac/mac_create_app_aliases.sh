@@ -68,5 +68,4 @@ for app; do
 APPLESCRIPT
     echo >&2
 done
-echo >&2
 timestamp "App Aliases Created"
