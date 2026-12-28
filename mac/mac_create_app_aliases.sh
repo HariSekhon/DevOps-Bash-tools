@@ -30,7 +30,9 @@ Useful to quickly create a Dock Folder as described in HariSekhon/Knowledge-Base
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md
 
-Uses AppleScript - each app must exist under /Applications
+Uses AppleScript
+
+Each app must exist under /Applications
 "
 
 # used by usage() in lib/utils.sh
