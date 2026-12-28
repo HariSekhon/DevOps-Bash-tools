@@ -44,12 +44,6 @@ github="${github:-$HOME/github}"
 
 # ============================================================================ #
 
-repaths(){
-    unset PATHS_SET
-    # shellcheck disable=SC1091
-    source "$bash_tools/.bash.d/paths.sh"
-}
-
 #export PATH="${PATH%%:~/github*}"
 add_PATH(){
     local new_dir="$1"
