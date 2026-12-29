@@ -39,6 +39,8 @@ help_usage "$@"
 
 num_args 2 "$@"
 
+mac_only
+
 export folder_path="$1"
 export app_path="$2"
 
