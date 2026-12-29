@@ -88,16 +88,16 @@ and https://github.com/HariSekhon/Knowledge-Base is checked out to ~/github/know
 
     ${0##*/} travel korea
 
-        Resolves to the AI prompt template ~/github/ai/prompts/travel_review.md AI and the
-        Knowledge-Base local repo checkout file ~/github/knowledge/travel/south-korea.md
-        which gets injected into the template before it's copied into the clipboard for AI pasting
+        Resolves to the AI prompt template: ~/github/ai/prompts/travel_review.md
+        and the Knowledge-Base local repo checkout file: ~/github/knowledge/travel/south-korea.md
+        which both get injected into the template before it's copied into the clipboard for AI pasting
 
     ${0##*/} push
 
         Generates an AI prompt for pasting to an agent instructing it to generate the outgoing Git
-        push changeset for the current repo and review it according to the instructions at
-        ~/github/ai/prompts/git_push_review.md
-        and fills in the local repo directory into the template from environment variable PWD
+        push changeset for the current repo and review it according to the instructions at:
+        ~/github/ai/prompts/git_push_review.md.
+        Fills in the local repo directory into the template from environment variable PWD
 
 
 See Also - the HariSekhon/Knowledge-Base AI section starting here:
