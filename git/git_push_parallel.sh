@@ -41,7 +41,8 @@ help_usage "$@"
 
 #min_args 1 "$@"
 
-remotes=""
+remotes_all="$(git remote)"
+remotes="$remotes_all"
 if [ $# -gt 0 ]; then
     remotes=""
     for arg; do
@@ -57,7 +58,7 @@ if [ $# -gt 0 ]; then
 fi
 
 if [ -z "$remotes" ]; then
-    remotes="$(git remote)"
+    remotes="$remotes_all"
 fi
 
 git_args=("$@")
