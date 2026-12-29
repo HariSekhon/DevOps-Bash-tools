@@ -54,6 +54,8 @@ help_usage "$@"
 
 num_args 1 "$@"
 
+mac_only
+
 dir="$1"
 
 metadata_dirs="
