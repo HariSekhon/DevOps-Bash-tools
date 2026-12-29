@@ -83,19 +83,20 @@ $(
 )
 
 
-Examples:
+Examples, assuming https://github.com/HariSekhon/AI-Configs is checked out to ~/github/ai
+and https://github.com/HariSekhon/Knowledge-Base is checked out to ~/github/knowledge:
 
     ${0##*/} travel korea
 
-        Resolves to the $srcdir/prompts/travel.md AI prompt template and
-        /Users/hari/github/knowledge/travel/south-korea.md from my Knowledge-Base local repo checkout
+        Resolves to the AI prompt template ~/github/ai/prompts/travel_review.md AI and the
+        Knowledge-Base local repo checkout file ~/github/knowledge/travel/south-korea.md
         which gets injected into the template before it's copied into the clipboard for AI pasting
 
     ${0##*/} push
 
         Generates an AI prompt for pasting to an agent instructing it to generate the outgoing Git
         push changeset for the current repo and review it according to the instructions at
-        https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/ai/prompts/git_push_review.md
+        ~/github/ai/prompts/git_push_review.md
         and fills in the local repo directory into the template from environment variable PWD
 
 
