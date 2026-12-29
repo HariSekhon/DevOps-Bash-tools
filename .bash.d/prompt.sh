@@ -102,6 +102,7 @@ if is_mac; then
         # this unsets direnv's hook
         #unset PROMPT_COMMAND
         PROMPT_COMMAND="${PROMPT_COMMAND//update_terminal_cwd;/}"
+        PROMPT_COMMAND="${PROMPT_COMMAND//update_terminal_cwd/}"
     fi
     # stripping update_terminal_cwd can leave some weird broken PROMPT_COMMAND start due to interaction with direnv, so strip it without forking to sed/perl
     while [[ "${PROMPT_COMMAND:-}" =~ ^[[:space:]]|^\; ]]; do
@@ -112,6 +113,7 @@ if is_mac; then
 
     export SHELL_SESSION_HISTORY=0
 
-    # prevent macOS Terminal from adding update_terminal_cwd to PROMPT_COMMAND
-    export INSIDE_EMACS=1
+    # prevent macOS Terminal from adding update_terminal_cwd to PROMPT_COMMAND in future
+    # but it's already been added at profile level by this point so we need the strip above
+    #export INSIDE_EMACS=1
 fi
