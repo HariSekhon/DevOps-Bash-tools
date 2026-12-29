@@ -29,9 +29,10 @@ and calling the right notifier
 Supports Linux and macOS
 
 
-Uses adjacent script:
+Uses adjacent scripts:
 
-    ../applescript/mac_notify.sh
+    ../mac/mac_notify.sh
+    ../bin/linux_notify.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -48,7 +49,7 @@ if is_mac; then
     "$srcdir/../mac/mac_notify.sh" "$@"
 elif is_linux; then
     timestamp "OS is Linux, sending desktop notification"
-    "$srcdir/linux_desktop_notify.sh" "$@"
+    "$srcdir/linux_notify.sh" "$@"
 else
     die "OS not supported: $(uname)"
 fi
