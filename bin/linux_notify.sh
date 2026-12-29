@@ -27,6 +27,7 @@ Sends a desktop notification on Linux
 
 Tested on Gnome, KDE Plasma and Xfce4
 
+
 Used by adjacent script if Linux is detected:
 
     desktop_notify.sh
