@@ -45,5 +45,8 @@ max_args 3 "$@"
 
 if is_mac; then
     timestamp "OS is macOS, sending desktop notification"
-    "$srcdir/../applescript/mac_notify.sh" "$@"
+    "$srcdir/../mac/mac_notify.sh" "$@"
+elif is_linux; then
+    timestamp "OS is Linux, sending desktop notification"
+    "$srcdir/linux_desktop_notify.sh" "$@"
 fi
