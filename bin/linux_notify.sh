@@ -30,6 +30,10 @@ Tested on Gnome, KDE Plasma and Xfce4
 Used by adjacent script if Linux is detected:
 
     desktop_notify.sh
+
+See Also:
+
+    mac_notify.sh
 "
 
 # used by usage() in lib/utils.sh
