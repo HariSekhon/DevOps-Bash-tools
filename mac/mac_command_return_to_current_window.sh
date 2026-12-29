@@ -42,6 +42,8 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+mac_only
+
 if ! is_mac; then
     die "ERROR: only supported on Mac"
 fi
