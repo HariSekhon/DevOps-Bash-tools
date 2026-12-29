@@ -76,7 +76,7 @@ parallel \
     --tagstring '[{1}]' \
     --halt never \
     "
-        git push ${git_args[*]} {}
+        git push {} ${git_args[*]}
         #printf '%s  Push Completed: %s\n' \"$(date "+%F %T")\" '{}'
     " \
     ::: $remotes ||
