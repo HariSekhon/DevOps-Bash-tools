@@ -44,6 +44,8 @@ usage_args="[<tmux_options>]"
 
 help_usage "$@"
 
+mac_only
+
 "$srcdir/mac_terminal_to_stdout.sh" "$@" |
 if [ "${NO_ANONYMIZE:-}" = 1 ];  then
     "$srcdir/../bin/anonymize.sh"
