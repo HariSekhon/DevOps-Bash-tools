@@ -111,4 +111,7 @@ if is_mac; then
     export PROMPT_COMMAND
 
     export SHELL_SESSION_HISTORY=0
+
+    # prevent macOS Terminal from adding update_terminal_cwd to PROMPT_COMMAND
+    export INSIDE_EMACS=1
 fi
