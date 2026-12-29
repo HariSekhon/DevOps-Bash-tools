@@ -430,7 +430,8 @@ Mac automation scripts to automate the Mac UI and settings
 
 `mac/` directory:
 
-- `macnotify.sh` - generates a macOS Desktop temporary pop-up notification in the top right corner. Useful to call from scripts to notify you of actions such as a scheduled backup run or awaiting a user input such as verifying a Git commit review or Git push review
+- `mac_notify.sh` - generates a macOS Desktop temporary pop-up notification in the top right corner. Useful to call from scripts to notify you of actions such as a scheduled backup run or awaiting a user input such as verifying a Git commit review or Git push review
+- `mac_alert.sh` - generates a persistent macOS pop-up alert in the middle of the screen that requires clicking OK to dismiss
 - `mac_diff_settings.sh` - takes before and after snapshots of UI setting changes and diffs them to make it easy to find `defaults` keys to add to `setup/mac_settings.sh` to save settings
 - `mac_restore_file.sh` - checks all the backup mount points for the latest backup that has a given file and then restores it
 - `mac_backup_du_in_progress.sh` - find large files in the currently in-progress Time Machine backup to find out what is taking so long and racking up so many more GB of changes than you expect. This helps discover large but unnecessary files that you might want to exclude using the adjacent script `mac_backup_exclude_paths.sh`
