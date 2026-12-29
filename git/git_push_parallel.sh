@@ -47,6 +47,7 @@ if [ $# -gt 0 ]; then
     remotes=""
     for arg; do
         if [ "$arg" == "--" ]; then
+            shift || :
             break
         fi
         if ! grep -Fxq "$arg" <<< "$remotes_all"; then
