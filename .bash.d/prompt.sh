@@ -115,5 +115,6 @@ if is_mac; then
 
     # prevent macOS Terminal from adding update_terminal_cwd to PROMPT_COMMAND in future
     # but it's already been added at profile level by this point so we need the strip above
+    # so not using this
     #export INSIDE_EMACS=1
 fi
