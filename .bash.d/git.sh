@@ -738,37 +738,45 @@ gituu(){
 #    fi
 #}
 
+#push(){
+#    # shellcheck disable=SC2119
+#    pull || return 1
+#    if isGit .; then
+#        echo "> git push $*"
+#        #for remote in $(git remote); do
+#        #    git push -v $remote $@
+#        #done
+#        # can't be sure where we're pushing without parsing the command args, so omit for now
+#        if [ $# -eq 0 ]; then
+#            echo "pushing to:"
+#            # uniq_ordered.pl from my DevOps-Perl-tools repo or
+#            # uniq2 from my DevOps-Golang-tools repo would be better here
+#            # but not sure I want to create a dependency on that
+#            # unix's standard uniq unfortnately will only deduplicate adjacent lines but should be good enough in most cases
+#            git remote -v | awk '/^origin/{print $1"\t"$2}' | sed 's,://.*@,://,' | uniq
+#            echo
+#        fi
+#        # exposes your Github / GitLab / Bitbucket tokens on the screen, not secure, use printing above instead
+#        #git push -v "$@"
+#        git push "$@"
+#        echo
+#        st
+#    elif type isHg &>/dev/null && isHg .; then
+#        echo "> hg push $*"
+#        hg push "$@"
+#    else
+#        echo "not in a Git or Mercurial controlled directory"
+#        return 1
+#    fi
+#}
 push(){
-    # shellcheck disable=SC2119
-    pull || return 1
-    if isGit .; then
-        echo "> git push $*"
-        #for remote in $(git remote); do
-        #    git push -v $remote $@
-        #done
-        # can't be sure where we're pushing without parsing the command args, so omit for now
-        if [ $# -eq 0 ]; then
-            echo "pushing to:"
-            # uniq_ordered.pl from my DevOps-Perl-tools repo or
-            # uniq2 from my DevOps-Golang-tools repo would be better here
-            # but not sure I want to create a dependency on that
-            # unix's standard uniq unfortnately will only deduplicate adjacent lines but should be good enough in most cases
-            git remote -v | awk '/^origin/{print $1"\t"$2}' | sed 's,://.*@,://,' | uniq
-            echo
-        fi
-        # exposes your Github / GitLab / Bitbucket tokens on the screen, not secure, use printing above instead
-        #git push -v "$@"
-        git push "$@"
-        echo
-        st
-    elif type isHg &>/dev/null && isHg .; then
-        echo "> hg push $*"
-        hg push "$@"
+    if type -P git_push_parallel.sh &>/dev/null; then
+        git_push_parallel.sh "$@"
     else
-        echo "not in a Git or Mercurial controlled directory"
-        return 1
+        git push "$@"
     fi
 }
+
 unalias pushu 2>/dev/null || :
 pushu(){
     if git remote -v | grep -qi '^origin[[:space:]].*gitlab\.'; then
