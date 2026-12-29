@@ -47,13 +47,13 @@ Prints and clipboards an AI prompt from template for pasting straight into an AI
 
 Uses simple substitution of tags like:
 
-- <FILENAMES> - all args passed before --
-- <FILE1>, <FILE2> .. <FILEn> - first, second or Nth file arg passed before --
+- {{FILENAMES}} - all args passed before --
+- {{FILE1}}, {{FILE2}} .. {{FILEn}} - first, second or Nth file arg passed before --
   These can be partial file basename substring matches
   Find the code file from \$PATH or markdown template from a list of adjacent directories
-- <ARG1>, <ARG2> .. <ARGn> - first, second or Nth explicit arg passed after --
-- <ENV_NAME> - replaced with the value of the exported environment variable \$NAME
-  eg. <ENV_PWD> is replaced with the contents of \$PWD
+- {{ARG1}}, {{ARG2}} .. {{ARGn}} - first, second or Nth explicit arg passed after --
+- {{ENV_NAME}} - replaced with the value of the exported environment variable \$NAME
+  eg. {{ENV_PWD}} is replaced with the contents of \$PWD
 
 Encountering a token for which no matching file, arg or environment variable is set causes an error
 
@@ -205,7 +205,7 @@ echo >&2
 
 # collect the template in a variable rather than piping it directly so that if there is a failure
 # a partial result is not copied to the system clipboard as we now error out
-# on <ENV_VAR> if $VAR is missing in the environment
+# on {{ENV_VAR}} if $VAR is missing in the environment
 # discards trailing blank lines
 completed_template="$(
 
@@ -237,8 +237,8 @@ Instructions for this chat:
 
 EOF
 
-    # efficient one-shot way to do all <ENV_VAR> replacements with contents of $VAR
-    # and <ARGn> with position args
+    # efficient one-shot way to do all {{ENV_VAR}} replacements with contents of $VAR
+    # and {{ARGn}} with position args
     perl -pe '
         BEGIN {
             @args = @ARGV[0..$#ARGV - 1];
@@ -259,7 +259,7 @@ EOF
             print STDERR $filenames[2] . "\n";
         }
 
-        s{<ARG([1-9][0-9]*)>}{
+        s{\{\{ARG([1-9][0-9]*)\}\}\}}{
             # @args is being 1 indexed instead of zero indexed
             #my $index = $1 - 1;
             my $index = $1;
@@ -270,18 +270,18 @@ EOF
             exists $args[$index] ? $args[$index] : die "Missing argument number $1 to this script\n"
         }gex;
 
-        s{<ENV_([A-Za-z_][A-Za-z0-9_]*)>}{
+        s{\{\{ENV_([A-Za-z_][A-Za-z0-9_]*)\}\}\}}{
             exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
         }gex;
 
-        s{<FILE([1-9][0-9]*)>}{
+        s{\{\{FILE([1-9][0-9]*)\}\}\}}{
             exists $filenames[$1] ? $filenames[$1] : die "Missing filename arg: $1\n"
         }gex;
 
         $filenames =~ s/^\s+//;
         $filenames =~ s/\s+$//;
         $filenames =~ s/\t+/\n/g;
-        s/<FILENAMES>/$filenames/;
+        s/\{\{FILENAMES\}\}/$filenames/;
 
 
     ' -- "${quoted_filepaths:-}" "$@" "$template"
