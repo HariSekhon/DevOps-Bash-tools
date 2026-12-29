@@ -298,4 +298,7 @@ echo >&2
 timestamp "AI prompt copied to clipboard for"
 timestamp "Template: $template"
 timestamp "Args: $*"
-timestamp "Files: ${quoted_filepaths[*]:-}"
+while read -r filepath; do
+    [ -z "$filepath" ] && continue
+    timestamp "Files: $filepath"
+done < <(tr '\t' '\n' <<< "$quoted_filepaths")
