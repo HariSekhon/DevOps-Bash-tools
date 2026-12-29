@@ -74,6 +74,8 @@ help_usage "$@"
 
 max_args 1 "$@"
 
+mac_only
+
 # any non blank value enables this
 include_all_apps="${1:-}"
 
