@@ -40,4 +40,6 @@ usage_args=""
 
 help_usage "$@"
 
+mac_only
+
 osascript -e 'tell application "Terminal" to get contents of selected tab of front window'
