@@ -278,6 +278,9 @@ EOF
             exists $filenames[$1] ? $filenames[$1] : die "Missing filename arg: $1\n"
         }gex;
 
+        $filenames =~ s/^\s+//;
+        $filenames =~ s/\s+$//;
+        $filenames =~ s/\"\s+\"/\"\n\"/g;
         s/<FILENAMES>/$filenames/;
 
 
