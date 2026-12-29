@@ -34,6 +34,8 @@ help_usage "$@"
 
 num_args 0 "$@"
 
+mac_only
+
 # what it's actually drawing
 #ioreg -rc AppleSmartBattery |
 #awk -F' = ' '
