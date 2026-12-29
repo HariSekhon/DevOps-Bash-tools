@@ -51,6 +51,8 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+mac_only
+
 # pre-flight check that each app exists
 for app; do
     app="${app%.app}"
