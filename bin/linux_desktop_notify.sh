@@ -25,6 +25,8 @@ srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 usage_description="
 Sends a desktop notification on Linux
 
+Tested on Gnome, KDE Plasma and Xfce4
+
 Used by adjacent script if Linux is detected:
 
     desktop_notify.sh
@@ -37,6 +39,11 @@ usage_args="<title> [<message>]"
 help_usage "$@"
 
 min_args 1 "$@"
+# although we could pass extra --switches to notify-send, the basic compatibility
+# it breaks if we send 3 args so either silently discard the 3rd arg or raise this max args error
+# or let it pass all args and just hope for the best that the user knows what they're doing
+# this is the safest option IMO. If we need fancy settings revise this later
+max_args 2 "$@"
 
 title="$1"
 message="${2:-}"
