@@ -772,7 +772,8 @@ gituu(){
 push(){
     pull || return 1
     if type -P git_push_parallel.sh &>/dev/null; then
-        git_push_parallel.sh -- "$@"  # passing all args as git args
+        # -- passing all args after it as plain git args, not remotes, on purpose to maintain compatibility
+        git_push_parallel.sh -- "$@"
     else
         git push "$@"
     fi
