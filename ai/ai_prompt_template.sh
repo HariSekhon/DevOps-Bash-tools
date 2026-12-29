@@ -259,7 +259,7 @@ EOF
             print STDERR $filenames[2] . "\n";
         }
 
-        s{\{\{ARG([1-9][0-9]*)\}\}\}}{
+        s{\{\{ARG([1-9][0-9]*)\}\}}{
             # @args is being 1 indexed instead of zero indexed
             #my $index = $1 - 1;
             my $index = $1;
@@ -270,11 +270,11 @@ EOF
             exists $args[$index] ? $args[$index] : die "Missing argument number $1 to this script\n"
         }gex;
 
-        s{\{\{ENV_([A-Za-z_][A-Za-z0-9_]*)\}\}\}}{
+        s{\{\{ENV_([A-Za-z_][A-Za-z0-9_]*)\}\}}{
             exists $ENV{$1} ? $ENV{$1} : die "Missing environment variable: $1\n"
         }gex;
 
-        s{\{\{FILE([1-9][0-9]*)\}\}\}}{
+        s{\{\{FILE([1-9][0-9]*)\}\}}{
             exists $filenames[$1] ? $filenames[$1] : die "Missing filename arg: $1\n"
         }gex;
 
