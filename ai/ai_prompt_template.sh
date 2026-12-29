@@ -100,7 +100,7 @@ and https://github.com/HariSekhon/Knowledge-Base is checked out to ~/github/know
         and fills in the local repo directory into the template from environment variable PWD
 
 
-See the HariSekhon/Knowledge-Base pages on AI and the best AI Agents I used this with:
+See Also - the HariSekhon/Knowledge-Base AI section starting here:
 
     https://github.com/HariSekhon/Knowledge-Base/blob/main/ai.md
 "
