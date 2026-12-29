@@ -62,7 +62,11 @@ if [ -z "$remotes" ]; then
     remotes="$remotes_all"
 fi
 
-git_args=("$@")
+# quote git args safely for inclusion in the parallel command string below
+git_args_str=""
+if [ $# -gt 0 ]; then
+    printf -v git_args_str '%q ' "$@"
+fi
 
 # deduplicate remotes in case CLI given args contain dups
 remotes="$(tr '[:space:]' '\n' <<< "$remotes" | sort -u | tr '\n' ' ')"
@@ -76,7 +80,7 @@ parallel \
     --tagstring '[{1}]' \
     --halt never \
     "
-        git push {} ${git_args[*]}
+        git push {} $git_args_str
         #printf '%s  Push Completed: %s\n' \"$(date "+%F %T")\" '{}'
     " \
     ::: $remotes ||
