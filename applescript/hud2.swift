@@ -20,7 +20,7 @@
 //
 // This is sample code only, for reference, I am not using this regularly
 //
-// Use instead macnotify.sh or macalert.sh
+// Use instead mac_notify.sh or mac_alert.sh
 //
 // See the HariSekhon/Knowledge-Base page on Mac for more details
 // on the different types of desktop notifications and alerts that can be done
