@@ -37,6 +37,8 @@ help_usage "$@"
 
 num_args 1 "$@"
 
+mac_only
+
 MB="$1"
 
 if ! is_int "$MB"; then
