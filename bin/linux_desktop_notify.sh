@@ -43,5 +43,5 @@ message="${2:-}"
 
 check_bin notify-send
 
-# TODO: add detection and support of other desktop notifiers specific to other desktop environments
+# works on Gnome, KDE and Xfce
 notify-send "$title" "$message"
