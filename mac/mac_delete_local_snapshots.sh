@@ -48,6 +48,8 @@ help_usage "$@"
 
 max_args 1 "$@"
 
+mac_only
+
 export path="${1:-.}"
 
 if ! [ -d "$path" ]; then
