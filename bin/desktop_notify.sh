@@ -31,7 +31,7 @@ Only supports macOS at this time
 
 Uses adjacent script:
 
-    ../applescript/macnotify.sh
+    ../applescript/mac_notify.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -45,5 +45,5 @@ max_args 3 "$@"
 
 if is_mac; then
     timestamp "OS is macOS, sending desktop notification"
-    "$srcdir/../applescript/macnotify.sh" "$@"
+    "$srcdir/../applescript/mac_notify.sh" "$@"
 fi
