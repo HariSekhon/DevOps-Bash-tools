@@ -280,7 +280,7 @@ EOF
 
         $filenames =~ s/^\s+//;
         $filenames =~ s/\s+$//;
-        $filenames =~ s/\"\s+\"/\"\n\"/g;
+        $filenames =~ s/\t+/\n/g;
         s/<FILENAMES>/$filenames/;
 
 
