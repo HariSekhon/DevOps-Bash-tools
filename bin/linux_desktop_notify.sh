@@ -43,5 +43,10 @@ message="${2:-}"
 
 check_bin notify-send
 
+# alternatives like gdbus are ugly
+# if we find any good ones we can add them here abstracted depending on availability
+
+# the desktop environment is responsible for how this pop-up is rendered
+
 # works on Gnome, KDE and Xfce
 notify-send "$title" "$message"
