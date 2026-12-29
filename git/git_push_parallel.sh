@@ -62,14 +62,14 @@ if [ -z "$remotes" ]; then
     remotes="$remotes_all"
 fi
 
+# deduplicate remotes in case CLI given args contain dups
+remotes="$(tr '[:space:]' '\n' <<< "$remotes" | sort -u | tr '\n' ' ')"
+
 # quote git args safely for inclusion in the parallel command string below
 git_args_str=""
 if [ $# -gt 0 ]; then
     printf -v git_args_str '%q ' "$@"
 fi
-
-# deduplicate remotes in case CLI given args contain dups
-remotes="$(tr '[:space:]' '\n' <<< "$remotes" | sort -u | tr '\n' ' ')"
 
 timestamp "Parallel Git Push to Remotes: $remotes"
 echo
