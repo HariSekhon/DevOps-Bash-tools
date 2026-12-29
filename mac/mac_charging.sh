@@ -41,6 +41,8 @@ help_usage "$@"
 
 max_args 1 "$@"
 
+mac_only
+
 min_watts="${1:-45}"
 
 if ! is_int "$min_watts"; then
