@@ -154,7 +154,7 @@ bindkey -k F1 prev      # F11 = previous
 #       splitonly (default - only shows during splits - but we want always to replace hardline and standardize look with or without splits)
 #
 # Screen 5.0+ - no seconds, no load, changed the color shortcodes, inverted foreground/background
-caption always "%{= 10;;}[ %{= 5;;}%H %{-}| %-Lw%?%{= 1;;}[%{= 12;;}%n%f* %t%{-}]%{-}%?%+Lw %= | %s | %c %D %d/%M/%Y %{= 10;;}]"
+caption always "%{= 10;;}[ %{= 5;;}%H %{-}| %-Lw%?%{= 1;;}[%{= 15;;}%n%f %t%{-}]%{-}%?%+Lw %= | %s | %c %D %d/%M/%Y %{= 10;;}]"
 
 # ============================================================================ #
 
