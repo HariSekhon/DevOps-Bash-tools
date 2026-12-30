@@ -55,6 +55,7 @@ for filename; do
     fi
     if [ "$height" -gt 720 ]; then
         format=720
+        # prevent video_to_720p_mp4 from receiving this higher scale environment variable as it defeats the purpose
         unset FORMAT_1080
         if [ -n "${FORMAT_480:-}" ]; then
             format=480
