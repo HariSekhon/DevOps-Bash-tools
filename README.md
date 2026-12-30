@@ -374,6 +374,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `linux_distro_versions.sh` - quickly returns the list of major versions for a given Linux distro
 - `linux_command_return_to_current_window.sh` - runs a Linux command that opens a window and then switches back to the original foreground window
 - `linux_notify.sh` - sends a desktop notification on Linux. Tested on Gnome, KDE Plasma and Xfce4
+- `linux_trash.sh` - moves a file to Trash on Linux. Useful to have staged deletion from the command line. Uses Gnome's mechanism first if it's installed, or KDE Plasma. Only supports Gnome and KDE at this time
 - `lockdir.sh` - creates a portable atomic lock using a given directory. Useful for a script to prevent two instances from running at the same time to avoid either data corruption or API rate limits. If you're on Linux you should use `flock` if available for its enhanced kernel integration
 - `mv.sh` - moves directory trees resumably and removes the source files as they're copied over. Useful to migrate data from one disk to another, optionally with checksums. Uses rsync and shows the overall % of files transferred and the MB/s data transfer rate
 - `network_gateway.sh` - get the network gateway IP address on Linux or Mac
@@ -406,6 +407,7 @@ Top-level `.bashrc` and `.bash.d/` directory:
 - `ssl_verify_cert_by_ip.sh` - verifies SSL certificates on specific IP addresses, useful to test SSL source addresses for CDNs, such as Cloudflare Proxied sources before enabling SSL Full-Strict Mode for end-to-end, or Kubernetes ingresses (see also `curl_k8s_ingress.sh`)
 - `string_replace_in_git_files.sh` - replaces a string in all Git files which have it. Must be run inside a Git repo and only edits unmodified Git tracked files for safety. Useful to fix something in many files at once such as a header, URL or function call
 - `text_filter_ending_substrings.sh` - for a given patterns file of substring endings, print all lines that match in the following files. Uses awk to safely handle all characters as literals, unlike grep, while also maintaining end anchoring which you cannot do using `grep -F`. Optimized awk code uses a bucketing hash for performance to not attempt matching lines which are shorter than patterns, reducing the number of match attempts
+- `trash.sh` - moves a file to Trash portably on Linux or Mac. Useful to have staged deletion from the command line
 - `tmux_buffer_to_stdout.sh` - dumps the Tmux copy mode buffer content to stdout. First use the standard `Ctrl-B + [` mode to select the text to copy into the Tmux copy buffer. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before sending to stdout
 - `tmux_buffer_to_clipboard.sh` - dumps the Tmux copy mode buffer content to clipboard for debug paste sharing. First use the standard `Ctrl-B + [` mode to select the text to copy into the Tmux copy buffer. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard
 - `tmux_terminal_to_stdout.sh` - dumps the Tmux terminal contents to stdout. Anonymizes sensitive contents like FQDNs, IPs, API Keys and Tokens before copying to clipboard. You can pass tmux options as args
