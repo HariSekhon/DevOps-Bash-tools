@@ -38,6 +38,8 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+mac_only
+
 exitcode=0
 
 for file in "$@"; do
