@@ -4,7 +4,7 @@
 #  Author: Hari Sekhon
 #  Date: 2026-12-31 00:50:09 +0800 (Thu, 31 Dec 2026)
 #
-#  https///github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/DevOps-Bash-tools
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
@@ -26,6 +26,12 @@ usage_description="
 Downscales any videos passed on the command line if their resolution is greater than 720p
 
 This is a good trade off between size and graphics
+
+Uses adjacent scripts:
+
+    video_resolution.sh
+
+    video_to_720p_mp4.sh
 "
 
 # used by usage() in lib/utils.sh
@@ -38,17 +44,30 @@ min_args 1 "$@"
 
 for filename; do
     output="$("$srcdir/video_resolution.sh" "$filename")"
-    resolution="${output%%[[:space:]]*}"
+    read -r resolution _ <<< "$output"
     height="${resolution#*x}"
     if ! is_int "$height"; then
         die "ERROR: failed to determine resolution height for file '$filename', got: $height from $resolution"
     fi
     if [ "$height" -gt 720 ]; then
+        unset FORMAT_1080
+        if [ -n "${FORMAT_480:-}" ]; then
+            format=480
+        fi
+        output_file="${filename%.*}.${format}p.mp4"
+        output_existed=0
+        if [ -e "$output_file" ]; then
+            output_existed=1
+        fi
         timestamp "Downscaling file ($resolution): $filename"
         "$srcdir/video_to_720p_mp4.sh" "$filename"
         mtime_epoch="$(file_mtime "$filename")"
-        set_file_mtime "${filename%.*}.720p.mp4" "$mtime_epoch"
-        rm -vf -- "$filename"
+        set_file_mtime "$output_file" "$mtime_epoch"
+        if [ "$output_existed" -eq 0 ]; then
+            rm -vf -- "$filename"
+        else
+            timestamp "Keeping source because output already existed: $filename"
+        fi
         echo
     fi
 done
