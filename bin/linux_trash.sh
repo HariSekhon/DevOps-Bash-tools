@@ -49,12 +49,14 @@ for file in "$@"; do
         continue
     fi
 
-    if type -P gvfs-trash &> /dev/null; then
+    if type -P gio &> /dev/null; then
+        gio trash "$file"
+    elif type -P gvfs-trash &> /dev/null; then
         gvfs-trash "$file"
     elif type -P kioclient &> /dev/null; then
         kioclient move "$file" trash:/
     else
-        die "Neither 'gvfs-trash' nor 'kioclient' is available"
+        die "None of 'gio' (GNOME/gvfs), 'gvfs-trash' nor 'kioclient' (KDE) is available"
     fi
 done
 
