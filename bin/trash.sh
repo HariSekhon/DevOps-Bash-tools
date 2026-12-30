@@ -55,9 +55,9 @@ for file in "$@"; do
     fi
 
     if is_linux; then
-        "$srcdir/linux_trash.sh"
+        "$srcdir/linux_trash.sh" "$@"
     elif is_mac; then
-        "$srcdir/../mac/mac_trash.sh"
+        "$srcdir/../mac/mac_trash.sh" "$@"
     else
         die "Neither Linux nor Mac detected late"
     fi
