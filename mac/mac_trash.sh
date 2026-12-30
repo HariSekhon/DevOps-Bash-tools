@@ -49,13 +49,16 @@ for file in "$@"; do
         continue
     fi
 
-    # Determine the Trash directory based on the file's location
-    if [[ "$file" =~ ^/Volumes/[^/]+/.* ]]; then
-        # file is on a non-startup volume
-        volume_name=$(printf "%s" "$file" | sed -E 's|^/Volumes/([^/]+)/.*|\1|')
+    # Determine the Trash directory based on the file's location.
+    # Note: the startup volume can also appear under /Volumes/<name> on modern
+    # macOS, so compare device IDs rather than relying on the path prefix alone
+    if [[ "$file" =~ ^/Volumes/([^/]+)/ ]] &&
+       [ "$(stat -f '%d' "$file")" != "$(stat -f '%d' /)" ]; then
+        # file is on an external volume
+        volume_name="${BASH_REMATCH[1]}"
         trash_dir="/Volumes/$volume_name/.Trashes/$UID"
         # create the .Trashes/ directory if it doesn't exist
-        mkdir -p "$trash_dir" 2>/dev/null
+        mkdir -p "$trash_dir" || die "Failed to create Trash directory '$trash_dir' on external volume"
     else
         # file is on the startup volume
         trash_dir="$HOME/.Trash"
@@ -66,12 +69,14 @@ for file in "$@"; do
     dest_path="$trash_dir/$filename"
     counter=1
     while [ -e "$dest_path" ]; do
-        if [[ "$filename" == *.* ]]; then
-            dest_path="$trash_dir/${filename%.*} ($counter).${filename##*.}"
-        else
+        base="${filename%.*}"
+        if [[ "$filename" == .* || "$base" == "$filename" ]]; then
+            # dotfile or no extension: append counter without altering the name
             dest_path="$trash_dir/$filename ($counter)"
+        else
+            dest_path="$trash_dir/$base ($counter).${filename##*.}"
         fi
-        ((counter++))
+        counter=$((counter + 1))
     done
 
     mv "$file" "$dest_path"
