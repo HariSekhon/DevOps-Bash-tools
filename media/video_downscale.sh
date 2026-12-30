@@ -66,6 +66,7 @@ for filename; do
         fi
         echo >&2
         timestamp "Downscaling file ($resolution): $filename"
+        echo >&2
         "$srcdir/video_to_720p_mp4.sh" "$filename"
         mtime_epoch="$(file_mtime "$filename")"
         echo >&2
