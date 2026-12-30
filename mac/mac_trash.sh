@@ -66,7 +66,11 @@ for file in "$@"; do
     dest_path="$trash_dir/$filename"
     counter=1
     while [ -e "$dest_path" ]; do
-        dest_path="$trash_dir/${filename%.*} ($counter).${filename##*.}"
+        if [[ "$filename" == *.* ]]; then
+            dest_path="$trash_dir/${filename%.*} ($counter).${filename##*.}"
+        else
+            dest_path="$trash_dir/$filename ($counter)"
+        fi
         ((counter++))
     done
 
