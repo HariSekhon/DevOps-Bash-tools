@@ -46,6 +46,7 @@ help_usage "$@"
 min_args 1 "$@"
 
 for filename; do
+    timestamp "Checking resolution of: $filename"
     output="$("$srcdir/video_resolution.sh" "$filename")"
     read -r resolution _ <<< "$output"
     height="${resolution#*x}"
@@ -63,17 +64,27 @@ for filename; do
         if [ -e "$output_file" ]; then
             output_existed=1
         fi
+        echo >&2
         timestamp "Downscaling file ($resolution): $filename"
         "$srcdir/video_to_720p_mp4.sh" "$filename"
         mtime_epoch="$(file_mtime "$filename")"
+        echo >&2
+        timestamp "Setting downscaled file's timestamp to same as original"
         set_file_mtime "$output_file" "$mtime_epoch"
-        "$srcdir/video_resolution.sh" "$output_file"
+        echo >&2
+        timestamp "Compare resolution and size for both files:"
+        echo >&2
+        "$srcdir/video_resolution.sh" "$filename" "$output_file"
+        echo >&2
         if [ "${DELETE_VIDEO_AFTER_DOWNSCALE:-}" = true ] &&
            [ "$output_existed" -eq 0 ]; then
             "$srcdir/../bin/trash.sh" "$filename"
         else
             timestamp "Keeping source because output already existed: $filename"
         fi
-        echo
+        echo >&2
+        echo >&2
+    else
+        timestamp "Resolution of file <= 720p, skipping: $filename"
     fi
 done
