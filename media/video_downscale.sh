@@ -27,6 +27,9 @@ Downscales any videos passed on the command line if their resolution is greater 
 
 This is a good trade off between size and graphics
 
+If the environment variable DELETE_VIDEO_AFTER_DOWNSCALE=true then moves the origin file to Trash
+to save space on the next emptytrash.sh
+
 Uses adjacent scripts:
 
     video_resolution.sh
@@ -50,6 +53,7 @@ for filename; do
         die "ERROR: failed to determine resolution height for file '$filename', got: $height from $resolution"
     fi
     if [ "$height" -gt 720 ]; then
+        format=720
         unset FORMAT_1080
         if [ -n "${FORMAT_480:-}" ]; then
             format=480
@@ -63,8 +67,10 @@ for filename; do
         "$srcdir/video_to_720p_mp4.sh" "$filename"
         mtime_epoch="$(file_mtime "$filename")"
         set_file_mtime "$output_file" "$mtime_epoch"
-        if [ "$output_existed" -eq 0 ]; then
-            rm -vf -- "$filename"
+        "$srcdir/video_resolution.sh" "$output_file"
+        if [ "${DELETE_VIDEO_AFTER_DOWNSCALE:-}" = true ] &&
+           [ "$output_existed" -eq 0 ]; then
+            "$srcdir/../bin/trash.sh" "$filename"
         else
             timestamp "Keeping source because output already existed: $filename"
         fi
