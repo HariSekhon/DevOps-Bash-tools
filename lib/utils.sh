@@ -289,9 +289,9 @@ is_directory_populated(){
 file_mtime(){
     local file="$1"
     if is_mac; then
-        mtime=$(stat -f %m "$file")
+        stat -f %m "$file"
     else  # assume Linux GNU stat
-        mtime=$(stat -c %Y "$file")
+        stat -c %Y "$file"
     fi
 }
 
