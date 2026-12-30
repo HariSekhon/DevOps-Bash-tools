@@ -68,7 +68,7 @@ for file in "$@"; do
         ((counter++))
     done
 
-    mv -v "$file" "$dest_path"
+    mv "$file" "$dest_path"
     echo "Moved '$file' to '$dest_path'"
 done
 
