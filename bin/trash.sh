@@ -58,8 +58,6 @@ for file in "$@"; do
         "$srcdir/linux_trash.sh" "$file"
     elif is_mac; then
         "$srcdir/../mac/mac_trash.sh" "$file"
-    else
-        die "Neither Linux nor Mac detected late"
     fi
 done
 
