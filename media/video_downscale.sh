@@ -45,6 +45,7 @@ help_usage "$@"
 
 min_args 1 "$@"
 
+# any value supresses automatic video open, important when iterating over lots of files to prevent spamming desktop
 export NO_VIDEO_OPEN='true'
 
 for filename; do
