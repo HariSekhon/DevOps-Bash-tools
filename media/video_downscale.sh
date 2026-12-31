@@ -61,10 +61,6 @@ for filename; do
             format=480
         fi
         output_file="${filename%.*}.${format}p.mp4"
-        output_existed=0
-        if [ -e "$output_file" ]; then
-            output_existed=1
-        fi
         echo >&2
         timestamp "Downscaling file ($resolution): $filename"
         echo >&2
@@ -78,8 +74,7 @@ for filename; do
         echo >&2
         "$srcdir/video_resolution.sh" "$filename" "$output_file"
         echo >&2
-        if [ "${DELETE_VIDEO_AFTER_DOWNSCALE:-}" = true ] &&
-           [ "$output_existed" -eq 0 ]; then
+        if [ "${DELETE_VIDEO_AFTER_DOWNSCALE:-}" = true ]; then
             "$srcdir/../bin/trash.sh" "$filename"
         else
             timestamp "Keeping source because output already existed: $filename"
