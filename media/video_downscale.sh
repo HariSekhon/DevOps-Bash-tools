@@ -45,7 +45,7 @@ help_usage "$@"
 
 min_args 1 "$@"
 
-export NO_VIDEO_OPEN=1
+export NO_VIDEO_OPEN='true'
 
 for filename; do
     timestamp "Checking resolution of: $filename"
