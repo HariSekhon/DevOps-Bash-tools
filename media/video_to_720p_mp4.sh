@@ -79,14 +79,13 @@ SECONDS=0
 FFMPEG_LOGLEVEL="${FFMPEG_LOGLEVEL:-info}"
 
 format=720
-scale="-1:$format"
+# -2 forces the auto-calculated width to be divisible by 2 to avoid breaking libx264
+scale="-2:$format"
 if [ -n "${FORMAT_480:-}" ]; then
     format=480
-    # -2 forces the auto-calculated width to be divisible by 2 to avoid breaking libx264
     scale="-2:$format"
 elif [ -n "${FORMAT_1080:-}" ]; then
     format=1080
-    # -2 forces the auto-calculated width to be divisible by 2 to avoid breaking libx264
     scale="-2:$format"
 fi
 
