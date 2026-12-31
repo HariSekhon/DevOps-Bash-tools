@@ -28,9 +28,11 @@ Prints resolution and size of given video files
 
 Output:
 
-<HxV>   <size>  <filename1>
-<HxV>   <size>  <filename2>
+<WxH>   <size>  <filename1>
+<WxH>   <size>  <filename2>
 
+
+(Width x Height pixels)
 
 Uses ffmpeg and attempts to install it if it's not already installed
 
