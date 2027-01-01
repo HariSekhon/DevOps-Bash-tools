@@ -154,7 +154,7 @@ f(){
     # shellcheck disable=SC2013
     for x in "${@//[^A-Za-z0-9_-]/.}"; do
         if [[ "$x" =~ [a-zA-Z0-9._-] ]]; then
-            grep="$grep | grep -i --color=auto $x"
+            grep="$grep | grep -i --color=auto -- $x"
         fi
     done
     # times about the same
