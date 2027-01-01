@@ -149,7 +149,6 @@ cicd octopus_api.sh
 cicd run_latest_tests.sh
 cicd run_tests.sh
 cicd selenium_hub_wait_ready.sh
-cicd sync_bootstraps_to_adjacent_repos.sh
 cicd sync_ci_to_adjacent_repos.sh
 cicd sync_configs_to_adjacent_repos.sh
 
