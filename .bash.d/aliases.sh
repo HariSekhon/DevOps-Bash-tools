@@ -244,6 +244,11 @@ aliasdir(){
 for basedir in "$github" "$gitlab" "$bitbucket" "$azure_devops"; do
     if [ -d "$basedir" ]; then
         for directory in "$basedir/"*; do
+            # prevents illegal variable names like '3rdparty' from ~/github/3rdparrty directory from being tried
+            # as well as directories which have spaces in the names which would also cause breakage
+            if ! [[ "$directory" =~ /[A-Za-z][[:alnum:]-]+$ ]]; then
+                continue
+            fi
             aliasdir "$directory"
             if [[ "$directory" =~ /work$ ]]; then
                 for workdir in "$directory/"*; do
