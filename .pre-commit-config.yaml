@@ -38,17 +38,37 @@ repos:
         language: ruby
         files: \.(md|mdown|markdown)$
 
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+        args: [-x]  # match checks/check_shellcheck.sh so the hook sees what CI sees
+
     # will accept anything that 'git clone' understands
     # this means you can set this to a local git repo to develop your own hook repos interactively
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v6.0.0
     hooks:
-      - id: check-yaml
-      # Common errors
 
       #- id: end-of-file-fixer  # ruins .gitignore Icon\r
-      - id: trailing-whitespace
-        args: [--markdown-linebreak-ext=md]
+
+      #- id: trailing-whitespace
+      #  args: [--markdown-linebreak-ext=md,mdown,markdown]
+
+      # ============================================================================ #
+      # File formats
+
+      - id: check-yaml
+        args: [--multi]
+      # Common errors
+
+      - id: check-json
+      - id: check-toml
+      - id: check-xml
+      - id: check-ast
+
+      # Shell scripts
+      - id: check-executables-have-shebangs
 
       # Git style
       - id: check-added-large-files
@@ -57,15 +77,21 @@ repos:
 
       #- id: forbid-new-submodules
 
+      # ============================================================================ #
       # Cross platform
+
       - id: check-case-conflict
 
       - id: mixed-line-ending
         args: [--fix=lf]
 
+      # ============================================================================ #
       # Security
+
       - id: detect-aws-credentials
         args: ['--allow-missing-credentials']
+
+      - id: detect-private-key
 
   # rewrites python files with useless changes like changing single quotes to double quotes
   #- repo: https://github.com/psf/black
