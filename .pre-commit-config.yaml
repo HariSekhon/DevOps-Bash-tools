@@ -52,8 +52,8 @@ repos:
 
       #- id: end-of-file-fixer  # ruins .gitignore Icon\r
 
-      #- id: trailing-whitespace
-      #  args: [--markdown-linebreak-ext=md,mdown,markdown]
+      - id: trailing-whitespace
+        args: ['--markdown-linebreak-ext=md,mdown,markdown']
 
       # ============================================================================ #
       # File formats
