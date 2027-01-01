@@ -39,17 +39,19 @@ Tips:
 
 # used by usage() in lib/utils.sh
 # shellcheck disable=SC2034
-usage_args="<filename>"
+usage_args=""
 
 help_usage "$@"
 
-num_args 1 "$@"
+num_args 0 "$@"
 
-trace_file="$1"
+trace_file="$(mktemp)"
 
-timestamp "Running bash interactive with shell tracing - output results to '$trace_file'"
+timestamp "Running bash interactive with shell tracing - output results to: $trace_file:"
 # the 'time' command outputs a separating space line already
 #echo >&2
 time bash -ix -c 'exit' 2>&1 | logger -s 2>"$trace_file"
 echo >&2
-timestamp "Bash profile trace can now be found in the trace file '$trace_file'"
+timestamp "Bash profile trace can now be found in the trace file: $trace_file"
+
+exec less "$trace_file"
