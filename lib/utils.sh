@@ -299,10 +299,10 @@ set_file_mtime(){
     local file="$1"
     local epoch="$2"
     local time_string
-    # set environment variable TZ=UTC if you need the epoch conversion and touch set in not your local timezone
     # uses GNU date even on macOS as it is function wrapped for compatibility
     time_string="$(date -u -d "@$epoch" +"%Y%m%d%H%M.%S")"
-    touch -m -t "$time_string" "$file"
+    # set touch's timestamp parsing to UTC to match the date conversion above
+    TZ=UTC touch -m -t "$time_string" "$file"
 }
 
 file_newer_than_mins(){
