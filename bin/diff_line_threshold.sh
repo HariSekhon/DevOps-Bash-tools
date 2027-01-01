@@ -30,8 +30,9 @@ The max_line_diff threshold is 100 if not specified
 
 Used by the following scripts to avoid overwriting configs in adjacent repos:
 
-../cicd/sync_ci_to_adjacent_repos.sh
-../cicd/sync_configs_to_adjacent_repos.sh
+    ../cicd/sync_ci_to_adjacent_repos.sh
+
+    HariSekhon/Configs - setup/sync_configs_to_adjacent_repos.sh
 
 to avoid overwriting master templates in the Templates repo with CI/CD configs from this repo
 
