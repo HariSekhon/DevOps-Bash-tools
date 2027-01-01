@@ -8,7 +8,8 @@
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
-#  If you're using my code you're welcome to connect with me on LinkedIn and optionally send me feedback to help steer this or other code I publish
+#  If you're using my code you're welcome to connect with me on LinkedIn
+#  and optionally send me feedback
 #
 #  https://www.linkedin.com/in/HariSekhon
 #
@@ -17,11 +18,25 @@
 #                              P r e - C o m m i t
 # ============================================================================ #
 
+# Cost-to-Failure Optimization: I'm putting the checks that fail most often first with fail
+# fast to save both my time and battery life when committing out and about as I often do
+
 ---
-fail_fast: false
+fail_fast: true
 #exclude: *.tmp$
 
 repos:
+
+  - repo: https://github.com/markdownlint/markdownlint
+    rev: v0.12.0
+    hooks:
+      - id: markdownlint
+        name: Markdownlint
+        description: Run markdownlint on your Markdown files
+        entry: mdl
+        args: [-s, .mdl.rb]
+        language: ruby
+        files: \.(md|mdown|markdown)$
 
     # will accept anything that 'git clone' understands
     # this means you can set this to a local git repo to develop your own hook repos interactively
@@ -30,18 +45,24 @@ repos:
     hooks:
       - id: check-yaml
       # Common errors
+
       #- id: end-of-file-fixer  # ruins .gitignore Icon\r
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+
       # Git style
       - id: check-added-large-files
       - id: check-merge-conflict
       - id: check-vcs-permalinks
+
       #- id: forbid-new-submodules
+
       # Cross platform
       - id: check-case-conflict
+
       - id: mixed-line-ending
         args: [--fix=lf]
+
       # Security
       - id: detect-aws-credentials
         args: ['--allow-missing-credentials']
@@ -61,14 +82,3 @@ repos:
     rev: 5357e18
     hooks:
       - id: git-secrets
-
-  - repo: https://github.com/markdownlint/markdownlint
-    rev: v0.12.0
-    hooks:
-      - id: markdownlint
-        name: Markdownlint
-        description: Run markdownlint on your Markdown files
-        entry: mdl
-        args: [-s, .mdl.rb]
-        language: ruby
-        files: \.(md|mdown|markdown)$
