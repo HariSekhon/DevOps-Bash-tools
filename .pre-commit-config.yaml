@@ -46,6 +46,16 @@ repos:
       - id: shellcheck
         args: [-x]
 
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.20.0
+    hooks:
+      - id: hadolint
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -81,6 +91,7 @@ repos:
       # Cross platform
 
       - id: check-case-conflict
+      - id: check-illegal-windows-names
 
       - id: mixed-line-ending
         args: [--fix=lf]
