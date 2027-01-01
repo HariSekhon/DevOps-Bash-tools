@@ -64,23 +64,25 @@ for filename; do
             format=480
         fi
         output_file="${filename%.*}.${format}p.mp4"
-        echo >&2
-        timestamp "Downscaling file ($resolution): $filename"
-        echo >&2
-        "$srcdir/video_to_720p_mp4.sh" "$filename"
-        mtime_epoch="$(file_mtime "$filename")"
-        echo >&2
-        timestamp "Setting downscaled file's timestamp to same as original"
-        set_file_mtime "$output_file" "$mtime_epoch"
-        echo >&2
-        timestamp "Compare resolution and size for both files:"
-        echo >&2
-        "$srcdir/video_resolution.sh" "$filename" "$output_file"
-        echo >&2
-        if [ "${DELETE_VIDEO_AFTER_DOWNSCALE:-}" = true ]; then
-            "$srcdir/../bin/trash.sh" "$filename"
+        if [ -s "$output_file" ]; then
+            timestamp "Output already exists, keeping source: $filename"
         else
-            timestamp "Keeping source because output already existed: $filename"
+            echo >&2
+            timestamp "Downscaling file ($resolution): $filename"
+            echo >&2
+            "$srcdir/video_to_720p_mp4.sh" "$filename"
+            mtime_epoch="$(file_mtime "$filename")"
+            echo >&2
+            timestamp "Setting downscaled file's timestamp to same as original"
+            set_file_mtime "$output_file" "$mtime_epoch"
+            echo >&2
+            timestamp "Compare resolution and size for both files:"
+            echo >&2
+            "$srcdir/video_resolution.sh" "$filename" "$output_file"
+            echo >&2
+            if [ "${DELETE_VIDEO_AFTER_DOWNSCALE:-}" = true ]; then
+                "$srcdir/../bin/trash.sh" "$filename"
+            fi
         fi
         echo >&2
         echo >&2
