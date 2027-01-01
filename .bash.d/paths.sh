@@ -154,6 +154,7 @@ add_PATH "/bin"
 add_PATH "/usr/bin"
 add_PATH "/sbin"
 add_PATH "/usr/sbin"
+add_PATH "$HOME/.local/bin"
 add_PATH "/usr/local/sbin"
 add_PATH "/usr/local/bin"
 add_PATH "/usr/local/opt/python/libexec/bin"  # Mac brew installed Python, must be ahead of ~/anaconda/bin below
