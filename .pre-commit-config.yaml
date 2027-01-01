@@ -25,6 +25,8 @@
 fail_fast: true
 #exclude: *.tmp$
 
+# accepts anything that can 'git clone'
+# can use a local git repo to develop your own hook repos interactively
 repos:
 
   - repo: https://github.com/markdownlint/markdownlint
@@ -42,10 +44,8 @@ repos:
     rev: v0.12.0.1
     hooks:
       - id: shellcheck
-        args: [-x]  # match checks/check_shellcheck.sh so the hook sees what CI sees
+        args: [-x]
 
-    # will accept anything that 'git clone' understands
-    # this means you can set this to a local git repo to develop your own hook repos interactively
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
