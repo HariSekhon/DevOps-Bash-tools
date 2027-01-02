@@ -34,7 +34,7 @@ alias ssc="screen_terminal_to_clipboard.sh"
 # before the Terminal response can make it back through screen
 if [ -n "${STY:-}" ]; then
     # inside screen, disable fancy terminal effects
-    export TERMINAL=dumb
+    export TERM=dumb
 fi
 
 sc(){
