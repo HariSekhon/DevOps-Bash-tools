@@ -32,3 +32,9 @@ export AI_MODEL_VERSION_DEFAULT="35b-a3b-nvfp4"
 export AI_MODEL_DEFAULT="$AI_MODEL_NAME_DEFAULT:$AI_MODEL_VERSION_DEFAULT"
 
 export AI_MODEL="$AI_MODEL_DEFAULT"
+
+# Devin suffers from the same issue as Ollama in terminal escape sequence leakage in Screen
+# this is the workaround
+devin(){
+    TERM=dumb command devin
+}
