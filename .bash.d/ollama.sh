@@ -31,9 +31,9 @@ if [ -n "${AI_MODEL:-}" ]; then
     export OLLAMA_AIDER_MODEL="$OLLAMA_CHAT_MODEL"
 fi
 
+# workaround for OSC keystrokes leak in GNU screen after ollama requests terminal colour coding but stops reading
+# before the Terminal response can make it back through screen
 ollama(){
-    # workaround for OSC keystrokes leak in GNU screen after ollama requests terminal colour coding but stops reading
-    # before the Terminal response can make it back through screen
     TERM=dumb command ollama "$@"
 }
 
