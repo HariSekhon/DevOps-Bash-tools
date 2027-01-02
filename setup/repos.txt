@@ -57,6 +57,7 @@ lib-java:libj
 Nagios-Plugin-Kafka:nagios-plugin-kafka
 
 Ansible:ansible
+Prometheus:prom
 Diagrams-as-Code:diagrams
 DevOps-Golang-tools:go-tools
 DevOps-Perl-tools:perl-tools
