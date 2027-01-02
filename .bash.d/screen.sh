@@ -30,6 +30,8 @@ alias ssc="screen_terminal_to_clipboard.sh"
 #
 #   https://github.com/HariSekhon/Knowledge-Base/blob/main/screen.md
 #
+# workaround for OSC keystrokes leak in GNU screen after ollama requests terminal colour coding but stops reading
+# before the Terminal response can make it back through screen
 if [ -n "${STY:-}" ]; then
     # inside screen, disable fancy terminal effects
     export TERMINAL=dumb
