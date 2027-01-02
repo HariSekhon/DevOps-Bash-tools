@@ -39,6 +39,10 @@ alias ssc="screen_terminal_to_clipboard.sh"
 #    export TERM=dumb
 #fi
 
+is_in_screen(){
+    [ -n "${STY:-}" ]
+}
+
 sc(){
     checkprog screen || return 1
     isscreen && { echo "I am already in a screen, aborting"; return 1; }
