@@ -33,6 +33,9 @@ export AI_MODEL_DEFAULT="$AI_MODEL_NAME_DEFAULT:$AI_MODEL_VERSION_DEFAULT"
 
 export AI_MODEL="$AI_MODEL_DEFAULT"
 
+# for devin-desktop command
+add_PATH ~.codeium/windsurf/bin
+
 # Devin suffers from the same issue as Ollama in terminal escape sequence leakage in Screen
 # this is the workaround
 devin(){
