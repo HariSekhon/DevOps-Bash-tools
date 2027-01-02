@@ -23,11 +23,6 @@
 
 bash_tools="${bash_tools:-$(dirname "${BASH_SOURCE[0]}")/..}"
 
-if [ -f ~/.github_token  ]; then
-    GITHUB_TOKEN="$(cat ~/.github_token)"
-    export GITHUB_TOKEN
-fi
-
 if [ -f ~/.gitlab_token  ]; then
     GITLAB_API_PRIVATE_TOKEN="$(cat ~/.gitlab_token)"
     export GITLAB_API_PRIVATE_TOKEN
@@ -41,21 +36,10 @@ if ! type basedir &>/dev/null; then
     . "$bash_tools/.bash.d/functions.sh"
 fi
 
-if type -P gh &>/dev/null; then
-    autocomplete gh -s
-fi
-
 # shellcheck disable=SC1091
 #type add_PATH &>/dev/null || . "$bash_tools/.bash.d/paths.sh"
 
 #add_PATH ~/bin/codeql
-
-# find out who your 'gh' CLI is authenticating as - useful if you have multiple Personal Access Tokens for different environments
-alias githubwhoami='github_api.sh /user | jq -r .login'
-alias ghwhoami='github_api.sh /user | jq -r .login'
-
-# set location where you check out all the github repos
-export github=~/github
 
 export GIT_PAGER="less ${LESS:-}"
 # shellcheck disable=SC2230
@@ -112,8 +96,6 @@ alias um=git_submodules_update.sh
 #type browse &>/dev/null || alias browse=gbrowse
 alias gbrowse=gitbrowse
 alias gb='gitbrowse'
-alias prbrowse='gh pr view --web'  # uses GitHub CLI
-alias prb=prbrowse
 #alias gh='gitbrowse github'  # clashes with GitHub CLI
 alias gl='gitbrowse gitlab'
 alias bb='gitbrowse bitbucket'
@@ -128,17 +110,6 @@ alias gfrur='git_foreach_repo_update_readme.sh'
 alias gfrrra='git_foreach_repo_replace_readme_actions.sh'
 alias remotes='git remote -v'
 alias remote='remotes'
-# much quicker to just 'cd $github; f <pattern>'
-#githubls(){
-#    # GitHub is svn compatible, use this to list files remotely
-#    svn ls "https://github.com/$1.git/branches/master/"
-#}
-#githubgrep(){
-#    for repo in $(sed 's/#.*//;s/:.*//;/^[[:space:]]*$/d' "$srcdir/setup/repos.txt"); do
-#        githubls "HariSekhon/$repo"
-#    done |
-#    grep "$@"
-#}
 
 # git fetch -p or git remote prune origin
 #alias prune="co master; git pull --no-edit; git remote prune origin; git branch --merged | grep -v -e '^\\*' -e 'master' | xargs git branch -d"
@@ -165,7 +136,7 @@ alias dev="switchbranch dev"
 alias develop="switchbranch develop"
 alias grp="git_review_push.sh"
 
-# edit all GitHub READMEs
+# edit all README.md files
 alias readmes='$EDITOR $(git_foreach_repo.sh '"'"'echo $PWD/README.md'"')"
 alias readmesi='idea $(git_foreach_repo.sh '"'"'echo $PWD/README.md'"')"
 alias ureadmes='git_foreach_repo.sh '"'"'gitu README.md || :'"'"
@@ -338,17 +309,6 @@ git_user_repo(){
 
 git_repo(){
     git_user_repo | sed 's|.*/||'
-}
-
-github_owner_repo(){
-    git remote -v | awk '/github.com/{print $2}' | head -n1 | git_repo_strip
-}
-github_user_repo(){
-    github_owner_repo
-}
-
-github_repo(){
-    github_user_repo | sed 's|.*/||'
 }
 
 git_repo_strip(){
@@ -607,7 +567,7 @@ git_pull(){
     echo
     git pull --no-edit "$@"
     echo
-    if ! [[ "$PWD" =~ "$HOME/github/clean" ]]; then
+    if ! [[ "$PWD" =~ "$HOME"/github/clean ]]; then
         git submodule update --init --recursive
     fi
     echo
@@ -814,8 +774,6 @@ pushr(){
         echo
     done
 }
-
-alias pr=github_pull_request_create.sh
 
 alias mup=masterupdateprune
 masterupdateprune(){
