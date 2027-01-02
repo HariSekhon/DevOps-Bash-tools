@@ -31,14 +31,18 @@ prompt_template_locations=(
 
 # we also search the \$PATH as this is an easy way to find scripts to QA
 filename_locations=(
-    "$PWD"
     "$srcdir/../"
+    "$PWD"
     "$srcdir/../../knowledge"
     "$srcdir/../../knowledge/travel"
 )
 
+for ((i=0; i < "${#prompt_template_locations[@]}"; i++)); do
+    prompt_template_locations["$i"]="$(readlink -f "${prompt_template_locations[$i]}")" || :
+done
+
 for ((i=0; i < "${#filename_locations[@]}"; i++)); do
-    filename_locations["$i"]="$(readlink -f "${filename_locations[$i]}")"
+    filename_locations["$i"]="$(readlink -f "${filename_locations[$i]}")" || :
 done
 
 # shellcheck disable=SC2034,SC2154
@@ -65,6 +69,7 @@ Written primarily for the AI prompts I keep here:
 
 Searches for the fully qualified template and filename paths in \$PWD,
 then the following directories,
+then the prompt template directories,
 then all directories in \$PATH (on the assumption we want QA code scripts in our \$PATH):
 
 $(
@@ -187,7 +192,7 @@ if [ $# -gt 0 ]; then
             break
         fi
         timestamp "Looking for file matching search term: *${arg}*"
-        filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${paths[@]}")"
+        filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${prompt_template_locations[@]}" "${paths[@]}")"
         timestamp "Found file path: $filepath"
         quoted_filepaths+=$'\t'"\"$filepath\""
         file_basenames+=( "$( basename "$filepath" )" )
