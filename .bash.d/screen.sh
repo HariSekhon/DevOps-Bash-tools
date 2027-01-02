@@ -32,10 +32,12 @@ alias ssc="screen_terminal_to_clipboard.sh"
 #
 # workaround for OSC keystrokes leak in GNU screen after ollama requests terminal colour coding but stops reading
 # before the Terminal response can make it back through screen
-if [ -n "${STY:-}" ]; then
-    # inside screen, disable fancy terminal effects
-    export TERM=dumb
-fi
+#
+# Too widespread impact - this causes even things like Ctrl-l to no longer work
+#if [ -n "${STY:-}" ]; then
+#    # inside screen, disable fancy terminal effects
+#    export TERM=dumb
+#fi
 
 sc(){
     checkprog screen || return 1
