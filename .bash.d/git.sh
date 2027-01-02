@@ -101,8 +101,6 @@ alias gl='gitbrowse gitlab'
 alias bb='gitbrowse bitbucket'
 alias azd='gitbrowse azure'
 alias gha='gitbrowse github actions'
-alias ghw='github_workflows'
-alias wf='cd $(git_root)/.github/workflows/'
 alias ggrep="git grep"
 alias gfr='git_foreach_repo.sh'
 alias cgfr='GIT_BASE_DIR=~/github/clean git_foreach_repo.sh'
