@@ -31,8 +31,8 @@ prompt_template_locations=(
 
 # we also search the \$PATH as this is an easy way to find scripts to QA
 filename_locations=(
-    "$srcdir/../"
     "$PWD"
+    "$srcdir/../"
     "$srcdir/../../knowledge"
     "$srcdir/../../knowledge/travel"
 )
