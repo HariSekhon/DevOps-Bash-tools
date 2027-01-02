@@ -38,6 +38,15 @@ add_PATH ~.codeium/windsurf/bin
 
 # Devin suffers from the same issue as Ollama in terminal escape sequence leakage in Screen
 # this is the workaround
+#
+# See HariSekhon/Knowledge-Base page on GNU screen:
+#
+#   https://github.com/HariSekhon/Knowledge-Base/blob/main/screen.md
+#
 devin(){
-    TERM=dumb command devin
+    if is_in_screen; then
+        TERM=dumb command devin "$@"
+    else
+        command devin "$@"
+    fi
 }
