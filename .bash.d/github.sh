@@ -36,7 +36,11 @@ fi
 # workaround for OSC keystrokes leak in GNU screen after ollama requests terminal colour coding but stops reading
 # before the Terminal response can make it back through screen
 gh(){
-    TERM=dumb command gh "$@"
+    if is_in_screen; then
+        TERM=dumb command gh "$@"
+    else
+        command gh "$@"
+    fi
 }
 
 # find out who your 'gh' CLI is authenticating as - useful if you have multiple Personal Access Tokens for different environments
