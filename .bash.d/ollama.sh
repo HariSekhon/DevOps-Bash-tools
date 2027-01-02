@@ -33,8 +33,17 @@ fi
 
 # workaround for OSC keystrokes leak in GNU screen after ollama requests terminal colour coding but stops reading
 # before the Terminal response can make it back through screen
+#
+# See HariSekhon/Knowledge-Base page on GNU screen:
+#
+#   https://github.com/HariSekhon/Knowledge-Base/blob/main/screen.md
+#
 ollama(){
-    TERM=dumb command ollama "$@"
+    if is_in_screen; then
+        TERM=dumb command ollama "$@"
+    else
+        command ollama "$@"
+    fi
 }
 
 # stop all models
