@@ -235,7 +235,8 @@ SESSION_NAME="$short_template ${file_basenames[*]:-$short_pwd}"
 
 Set the current conversation's title to the complete quoted value of SESSION_NAME or as close to it as you can.
 You can use an increment of ' #<number>' if the session name is already taken.
-If you cannot rename the current session, explicitly report that limitation and why.
+If the session is already named correctly, do not mention session naming at all.
+Only report a limitation if you cannot rename the session AND it is not already named correctly.
 
 
 Instructions for this chat:
