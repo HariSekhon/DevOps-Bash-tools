@@ -128,6 +128,8 @@ awkward URLs more nicely replaced with shields.io
 
 <!-- TODO: https://codecov.io, https://coveralls.io -->
 
+[![DeepWiki](https://img.shields.io/badge/DeepWiki-Documentation-0052CC?logo=googledocs&logoColor=white)](https://deepwiki.com/HariSekhon/DevOps-Bash-tools)
+
 [git.io/bash-tools](https://git.io/bash-tools)
 
 1200+ DevOps Shell Scripts and Advanced Bash environment.
