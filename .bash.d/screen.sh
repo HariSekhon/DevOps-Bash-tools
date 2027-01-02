@@ -24,6 +24,17 @@ alias scbash="screen bash"
 alias ssb="screen_buffer_to_clipboard.sh"
 alias ssc="screen_terminal_to_clipboard.sh"
 
+# Screen 5 breaks terminal keystrokes for GitHub CLI, Ollama and Devin
+#
+# See HariSekhon/Knowledge-Base page on GNU Screen:
+#
+#   https://github.com/HariSekhon/Knowledge-Base/blob/main/screen.md
+#
+if [ -n "${STY:-}" ]; then
+    # inside screen, disable fancy terminal effects
+    export TERMINAL=dumb
+fi
+
 sc(){
     checkprog screen || return 1
     isscreen && { echo "I am already in a screen, aborting"; return 1; }
